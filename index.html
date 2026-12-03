@@ -551,6 +551,79 @@ label:has(> #flt){min-width:0;max-width:100%}
 #sessbar .steps i{background:var(--fill2)}
 body.fbon .switch{display:none}
 .week7 .d{padding:4px 0}
+/* Karten wie BiWi II (Übernehmen 03.12.): Tippen dreht, Wischen bewertet nur aufgedeckt, auf Touch ohne Knöpfe,
+   Lernstand als fünf Punkte, Karte auf dem iPad mittig, Beispielzeilen abgesetzt */
+.card .tint{border-width:3px}
+.card .tint.ok{background:color-mix(in srgb,var(--good) 22%,transparent)}
+.card .tint.no{background:color-mix(in srgb,var(--bad) 20%,transparent)}
+.card.buzz{animation:buzz .4s cubic-bezier(.36,.07,.19,.97);box-shadow:var(--lift),inset 0 0 0 2.5px color-mix(in srgb,var(--bad) 75%,transparent)}
+@keyframes buzz{10%,90%{transform:translate3d(-2px,0,0)}20%,80%{transform:translate3d(5px,0,0)}30%,50%,70%{transform:translate3d(-9px,0,0)}40%,60%{transform:translate3d(9px,0,0)}}
+@media (prefers-reduced-motion:reduce){.card.buzz{animation:none}}
+.card .back,.card .front,.card .cctx,.card .cinfo{max-width:62ch}
+@media (prefers-color-scheme:dark){ .card{box-shadow:var(--lift),inset 0 0 0 .5px rgba(255,255,255,.07)} }
+.cb-ex{display:flex;flex-direction:column;gap:2px;margin:14px 0 0;padding:8px 0 8px 12px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);border-radius:0 8px 8px 0}
+.cb-ex .exl{font-size:.75rem;font-weight:650;color:var(--gold)}
+.cb-ex + .cb-ex{margin-top:8px}
+.lvl{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle;position:relative;top:-1px}
+.lvl i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--muted) 28%,transparent)}
+.lvl i.on{background:var(--accent)}
+.lvnew{margin-left:6px;padding:1px 7px;border-radius:999px;font-size:.72rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.ctop{align-items:center}
+.crt .cundo{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 10px;margin:-10px -10px -10px 0;font:600 .8125rem var(--sans);opacity:1}
+.grade.one{grid-template-columns:1fr}
+@media (min-width:768px){
+  main:has(#card){min-height:calc(100dvh - 72px);display:flex;flex-direction:column;justify-content:center;padding-bottom:20vh}
+}
+@media (pointer:coarse){
+  main .grade,main .fliprow{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+  body:has(#card),.swipewrap .card{touch-action:pan-y}
+}
+/* Auswahlkarten wie BiWi II (Übernehmen 03.12.): Fragen und „Wer sagt das?“ wie Lernkarten */
+.card.qc{position:relative}
+.card.qc .front{font-size:1.18rem}
+.card.qc .cctx{padding-right:40px}
+.card.qc.qcmp{min-height:0;padding-top:18px;padding-bottom:18px;justify-content:flex-start}
+.card.qc.qcmp .front{font-size:1.1rem}
+.qcopts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.qcopts.g2{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
+@media (min-width:768px){ .qcopts.g2w{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr} }
+.qcopts.g2 button,.qcopts.g2w button{min-height:64px}
+.qcopts button{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:10px 14px;border-radius:14px;border:1.5px solid transparent;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.06);color:var(--ink);font:inherit;font-size:1rem;line-height:1.35;cursor:pointer;transition:transform .1s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.qcopts button:active{transform:scale(.98);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+@media (hover:hover){ .qcopts button:hover{border-color:color-mix(in srgb,var(--accent) 35%,transparent)} }
+.qcopts .ql{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:650;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.qcopts .qt{min-width:0;overflow-wrap:break-word;hyphens:manual;-webkit-hyphens:manual}
+.qidk{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:color-mix(in srgb,var(--muted) 12%,transparent);color:var(--muted);cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.qidk:active{transform:scale(.94)}
+.card.qc:has(.qidk):not(:has(.cctx)) .front{padding-right:44px}
+@media (pointer:coarse){ main .qnext{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0} }
+.qnext .btn{display:block;width:100%;margin-top:16px;min-height:56px;font-size:1.06rem}
+.kzstem{font-family:var(--serif);font-size:1.05rem;color:var(--muted);margin:14px 0 8px;text-wrap:balance}
+.kzv{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding-top:12px;max-width:62ch}
+.kzv .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--surface)}
+.kzv.ok .ic{background:var(--good)}.kzv.no .ic{background:var(--bad)}.kzv.idk .ic{background:var(--gold)}
+.kzv b{display:block;font-size:1.1rem;line-height:1.3}.kzv.ok b{color:var(--good)}.kzv.no b{color:var(--bad)}.kzv.idk b{color:var(--gold)}
+.kzv span{display:block;margin-top:2px}
+.kzwhy{margin:0;max-width:62ch;color:var(--muted)}
+.kzwhy p{margin:0 0 6px}.kzwhy p:last-child{margin:0}
+.kzans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.kzans .btn{padding:16px 6px;font-size:1.06rem;min-height:56px}
+.card.qc.ok{box-shadow:var(--lift),inset 0 0 0 2.5px color-mix(in srgb,var(--good) 75%,transparent)}
+.card.qc.no{box-shadow:var(--lift),inset 0 0 0 2.5px color-mix(in srgb,var(--bad) 75%,transparent)}
+.card.qc.idk{box-shadow:var(--lift),inset 0 0 0 2.5px color-mix(in srgb,var(--gold) 60%,transparent)}
+/* Abkürzungen zum Antippen (wie BiWi II) */
+abbr.ab{text-decoration:underline dotted color-mix(in srgb,var(--accent) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;-webkit-tap-highlight-color:transparent;border-radius:3px}
+abbr.ab:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.abpop{position:absolute;z-index:60;padding:10px 12px;border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:0 8px 28px rgba(0,0,0,.18),0 0 0 .5px var(--line);font-family:var(--sans,inherit);font-size:.92rem;line-height:1.4;animation:abin .14s ease-out}
+.abpop b{color:var(--accent)}.abpop span{display:block;margin-top:2px;color:var(--muted)}
+@keyframes abin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.abpop{animation:none}}
+/* Platte „Heute“ ganz antippbar, „Nächster Schritt“ oben nur als Text (wie BiWi II) */
+.block.today{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease-out}
+.block.today:active{transform:scale(.985)}
+@media (prefers-reduced-motion:reduce){.block.today:active{transform:none}}
+#sessbar #sbNext{background:transparent;color:var(--accent);padding-inline:10px}
+.cinfo svg.ci{flex:none;width:18px;height:18px;margin-top:1px;color:var(--muted);border:0;border-radius:0;background:none}
 </style>
 </head>
 <body>
@@ -1823,7 +1896,7 @@ const BASE_SOZ = {
     {id:"soz1-k02",s:1,ctx:"Wofür sich die Soziologie interessiert",f:"Soziologie als Verhaltenswissenschaft",b:"Ziel: soziale Phänomene erklären und vorhersagen.\n| | Nicht | Sondern\n| Blick | Verhalten einzelner Menschen | strukturierende Einflüsse, die Handeln systematisch prägen\n| Beispiel | Warum läuft Herr K. Amok? | Welche Bedingungen fördern die Häufigkeit von Amokläufen?"},
     {id:"soz1-k03",s:1,ctx:"Was meint „Sozialstruktur“?",f:"Ziel jeder Sozialstrukturanalyse",b:"Faktoren bestimmen, die Verhalten **systematisch** beeinflussen.\n- Fokus: Muster, verursacht durch offene oder verdeckte soziale Regeln\n- kein Interesse am Einzelfall, sondern an Durchschnittswerten bzw. Wahrscheinlichkeiten\n- Soziale Regeln manifestieren sich in sozialen Strukturen.",i:"Manifestieren: von lateinisch manifestus, „handgreiflich, offenkundig“. Regeln werden in Strukturen sichtbar."},
     {id:"soz1-k04",s:1,ctx:"Wie man in der Sozialstrukturanalyse argumentiert",f:"Goldene Regel",b:"Keine Argumentation mit Einzelfällen!\n> Unzulässig: „Raucher sterben nicht früher“, weil Helmut Schmidt (ca. 40 Zigaretten am Tag) 96 wurde.\n> Zulässig: Überlebensraten britischer Ärzte, Raucher vs. Nichtraucher (Doll et al. 2004)."},
-    {id:"soz1-k05",s:1,ctx:"Was meint „Sozialstruktur“?",f:"Wie entsteht Sozialstruktur?",b:"- von Menschen gemacht: Grundlage **und** Ergebnis menschlichen Handelns\n- entsteht durch bewusst oder unbewusst geschaffene, dauerhafte, durchsetzbare Regeln\n- Regeln steuern, ordnen und stabilisieren soziale Prozesse\n- begrenzte Reichweite, historisch und kulturell wandelbar\n- Bestand und Wandel hängen von der Verteilung von Ressourcen (Macht) ab"},
+    {id:"soz1-k05",s:1,ctx:"Was meint „Sozialstruktur“?",f:"Wie entsteht Sozialstruktur? Die fünf Merkmale",b:"- von Menschen gemacht: Grundlage **und** Ergebnis menschlichen Handelns\n- entsteht durch bewusst oder unbewusst geschaffene, dauerhafte, durchsetzbare Regeln\n- Regeln steuern, ordnen und stabilisieren soziale Prozesse\n- begrenzte Reichweite, historisch und kulturell wandelbar\n- Bestand und Wandel hängen von der Verteilung von Ressourcen (Macht) ab"},
     {id:"soz1-k06",s:1,ctx:"Faktor 1 von 3",f:"Restriktionen",b:"Beschränkungen des individuellen Handlungsspielraums.\n- können enger oder weiter sein\nNatürlich: z. B. Schwerkraft, Klima\nSozial: soziale Regeln, also Normen und Gesetze",i:"Restriktion: von lateinisch restringere, „zurückbinden, einschränken“."},
     {id:"soz1-k07",s:1,ctx:"Faktor 2 von 3",f:"Ressourcen",b:"- mehr (weniger) Ressourcen = mehr (weniger) Macht\n- Restriktionen wirken **in Kombination** mit Ressourcen auf den Handlungsspielraum"},
     {id:"soz1-k08",s:1,ctx:"Faktor 3 von 3",f:"Lebensverlaufsansatz: drei Wechselwirkungen",b:"1. Zwischen Lebensbereichen: Berufliche Entscheidungen fallen im Kontext familialer Entscheidungen.\n2. Vorher-nachher: Frühere Erfahrungen strukturieren aktuelles Verhalten (frühere Arbeitslosigkeit → Angst vor Jobverlust).\n3. Mit dem Verhalten anderer („linked lives“): Eine Partnerschaft besteht nur, wenn beide zustimmen.",i:"Interdependenz: wechselseitige Abhängigkeit.\nLinked lives: englisch für „verbundene Leben“."},
@@ -1847,11 +1920,12 @@ const BASE_SOZ = {
     {id:"soz2-k02",s:2,ctx:"Menschenbild 1",f:"Homo Oeconomicus",b:"- vollkommen **rationaler** Akteur, überschaut alle Konsequenzen seiner Handlung im Vorfeld\n- bei gleichen Rahmenbedingungen und Präferenzen verhält er sich unabhängig von Raum und Zeit immer gleich\n- daher ein vollkommen **„asoziales“** Wesen\nZiel: Maximierung des persönlichen Nutzens",i:"„Asozial“ ist nicht moralisch gemeint: Sein Handeln hängt nicht vom sozialen Kontext ab."},
     {id:"soz2-k03",s:2,ctx:"Menschenbild 2",f:"Homo Sociologicus",b:"- Mensch als **Objekt** von außen angelegter, gesellschaftlich determinierter Rollenerwartungen\n- Individuen handeln nicht autark, Handlungen sind immer gesellschaftliches Produkt\n- daher ein vollkommen **„soziales“** Wesen\nZiel: Erfüllung der Rollenerwartungen"},
     {id:"soz2-k04",s:2,ctx:"Handlungstheoretische Grundlagen",f:"Grundproblem des Homo Sociologicus",b:"- Selbst wenn Individuen „Gefangene“ ihrer Rollenerwartungen sind: **Wie** wirken diese Erwartungen genau?\n- Auch der „ferngesteuerte“ Homo Sociologicus handelt und ist somit Akteur.\nFolgerung: methodologischer Individualismus, Individuen sind immer Akteure."},
-    {id:"soz2-k05",s:2,ctx:"Handlungstheoretische Grundlagen",f:"Methodologischer Individualismus (Popper 1980)",b:"Alle sozialen Phänomene, auch das Funktionieren sozialer Institutionen, sind als **Resultat** von Entscheidungen, Handlungen und Einstellungen **menschlicher Individuen** zu verstehen.\nNie zufriedengeben mit Erklärungen über „Kollektive“ (Staaten, Nationen usw.).\nOffene Frage der Folie: Was ist dann mit Klassen, Schichten, Milieus?"},
-    {id:"soz2-k06",s:2,ctx:"Was heißt „Rationalität“?",f:"Subjektive Rationalität",b:"- Der Akteur handelt **intentional (subjektiv) rational**.\n- Für einen neutralen Beobachter muss das nicht rational erscheinen.\n- Subjektive Rationalität ist immer **eingeschränkte** Rationalität: Entscheidungen unter Unsicherheit, von durch Betrug oder Benachteiligung bedrohten, geistig limitierten Menschen.\n- Kann sich im Nachhinein auch für den Akteur selbst als Fehleinschätzung herausstellen."},
-    {id:"soz2-k07",s:2,ctx:"Was heißt „Rationalität“?",f:"Homo Socio-Oeconomicus",b:"Übernimmt vom Homo Oeconomicus die **rationalen Akteure** und vom Homo Sociologicus die **soziale Einbettung**.\nMenschen …\n1. verfügen über Ressourcen,\n2. sind Restriktionen durch ihre Umwelt ausgesetzt,\n3. richten ihr Handeln an **Erwartungen** (nicht Wissen!) aus,\n4. bewerten Chancen und Risiken ihres Handelns,\n5. wollen unter diesen Voraussetzungen ihren Nutzen maximieren.",i:"Eselsbrücke: „Haben – Dürfen – Erwarten – Abwägen – Maximieren“."},
-    {id:"soz2-k08",s:2,ctx:"Was heißt „Rationalität“?",f:"Rational-Choice-„Theorie“",b:"- sagt zunächst nur: Individuen handeln intentional rational. **Damit ist noch nichts erklärt.**\n- Wir müssen selbst konkretisieren, wie die Entscheidung als Effekt der Lebenssituation zustande kommt.\n- Interesse am **Durchschnitt**: Wie verhalten sich Männer/Frauen, Junge/Alte unter bestimmten Restriktionen in der Regel?\n- Es gibt nur **Partialtheorien**, keine einheitliche soziologische Theorie.",i:"Deshalb setzt Erlinghagen „Theorie“ in Anführungszeichen."},
-    {id:"soz2-k09",s:2,ctx:"Was heißt „Rationalität“?",f:"Definition der Situation und Frameselektion",b:"1. **Situation** → der Akteur trifft eine **erste rationale Entscheidung**: Er definiert die Situation, wählt also den „richtigen“ Handlungsrahmen (**Frameselektion**).\n2. Dann entweder\n- **Reflex**: keine weitere Entscheidung nötig → Handlung a\n- **Reflexion**: **zweite rationale Entscheidung**, reflektiertes Handeln → Handlung b",i:"Schaubild der Vorlesung (eigene Darstellung). Hintergrund: Essers Modell der Frame-Selektion."},
+    {id:"soz2-k05",s:2,ctx:"Handlungstheoretische Grundlagen",f:"Methodologischer Individualismus (Popper 1980)",b:"Was: Soziale Phänomene, auch Institutionen, sind **Resultat** von Entscheidungen, Handlungen und Einstellungen **einzelner Menschen**.\nRegel: Nie mit Erklärungen über „Kollektive“ (Staaten, Nationen) zufriedengeben.\nOffene Frage der Folie: Was ist dann mit Klassen, Schichten, Milieus?\nBeispiel: Nicht „die Schule“ senkt Fehlzeiten, sondern viele Lehrkräfte und Schüler, die einzeln anders entscheiden."},
+    {id:"soz2-k06",s:2,ctx:"Was heißt „Rationalität“?",f:"Subjektive Rationalität",b:"Was: Der Akteur handelt **intentional (subjektiv) rational**.\nAußensicht: Einem neutralen Beobachter muss das nicht rational erscheinen.\nImmer eingeschränkt: Entscheidung unter Unsicherheit, von bedrohten, geistig begrenzten Menschen.\nRückblick: Kann sich später auch für den Akteur als Fehleinschätzung zeigen.\nBeispiel: Ein Schüler lernt kaum, weil er die Klausur für unwichtig hält. Aus seiner Sicht rational, später vielleicht ein Irrtum."},
+    {id:"soz2-k07",s:2,ctx:"Was heißt „Rationalität“?",f:"Homo Socio-Oeconomicus: die fünf Annahmen",b:"Menschen …\n1. verfügen über **Ressourcen**,\n2. sind **Restriktionen** durch ihre Umwelt ausgesetzt,\n3. richten ihr Handeln an **Erwartungen** (nicht Wissen!) aus,\n4. bewerten **Chancen und Risiken** ihres Handelns,\n5. wollen unter diesen Voraussetzungen ihren **Nutzen maximieren**.",i:"Eselsbrücke: „Haben – Dürfen – Erwarten – Abwägen – Maximieren“."},
+    {id:"soz2-k25",s:2,ctx:"Was heißt „Rationalität“?",f:"Homo Socio-Oeconomicus: Was übernimmt er von welchem Menschenbild?",b:"Vom Homo Oeconomicus: **rationale Akteure**\nVom Homo Sociologicus: **soziale Einbettung**"},
+    {id:"soz2-k08",s:2,ctx:"Was heißt „Rationalität“?",f:"Rational-Choice-„Theorie“: Was leistet sie und was nicht?",b:"Kernaussage: Individuen handeln intentional rational. **Damit ist noch nichts erklärt.**\nAufgabe: selbst konkretisieren, wie die Entscheidung aus der Lebenssituation entsteht\nInteresse: der **Durchschnitt**, etwa wie sich Junge oder Alte unter bestimmten Restriktionen meist verhalten\nErgebnis: nur **Partialtheorien**, keine einheitliche soziologische Theorie\nBeispiel: „Arbeiterkinder entscheiden rational“ erklärt noch nichts; erst Kosten, Erwartungen und Risiken in ihrer Lage erklären die Studienwahl.",i:"Deshalb setzt Erlinghagen „Theorie“ in Anführungszeichen."},
+    {id:"soz2-k09",s:2,ctx:"Was heißt „Rationalität“?",f:"Definition der Situation und Frameselektion",b:"1. **Situation** → **erste rationale Entscheidung**: Der Akteur definiert die Situation, wählt den „richtigen“ Handlungsrahmen (**Frameselektion**).\n2. Dann entweder\n- **Reflex**: keine weitere Entscheidung → Handlung a\n- **Reflexion**: **zweite rationale Entscheidung** → Handlung b\nBeispiel: Es klingelt zur Pause: Alle gehen raus (Reflex). Regnet es, überlegt man erst (Reflexion).",i:"Schaubild der Vorlesung (eigene Darstellung). Hintergrund: Essers Modell der Frame-Selektion."},
     {id:"soz2-k10",s:2,ctx:"Exkurs: Modelle sind keine Theorien",f:"Modell (Esser)",b:"Deutlich stilisiertes, stark vereinfachtes Muster für typische Fälle ganzer Klassen von Situationen oder Prozessen.\n- dient der **Komplexitätsreduktion**\n- bezieht sich auf **formale** Eigenschaften, unabhängig vom inhaltlichen Vorgang",i:"Folie zitiert Esser 1996, die Quellenangabe nennt Esser 1999."},
     {id:"soz2-k11",s:2,ctx:"Exkurs: Modelle sind keine Theorien",f:"Theorie (Hillmann 2007)",b:"Theorien **erklären** Zusammenhänge bzw. Kausalitäten.\nExplicandum: der Sachverhalt, der erklärt werden soll\nExplicans: die Aussagen, die ihn erklären\nModelle können das Verständnis von Theorien vereinfachen oder erst möglich machen.",i:"Explicandum = „das zu Erklärende“, Explicans = „das Erklärende“ (lateinisch explicare, erklären)."},
     {id:"soz2-k12",s:2,ctx:"Exkurs: Modelle sind keine Theorien",f:"Beispiel Flugzeugmodell",b:"> Modell: zeigt die Struktur (Rumpf, Flügel, Motor)\n> Theorie: Aerodynamik erklärt, warum Flugzeuge fliegen\n> Zusammenspiel: Am Modell lässt sich die Theorie besser veranschaulichen"},
@@ -1861,7 +1935,7 @@ const BASE_SOZ = {
     {id:"soz2-k16",s:2,ctx:"Was strukturiert menschliches Handeln?",f:"Beispiele für Restriktionen",b:"- Gesetze & Normen\n- Nachfrage auf Märkten\n- räumliche Situation\nRessourcen und Restriktionen bestimmen zusammen den **Handlungsspielraum**, der sich im **Lebensverlauf** verändert."},
     {id:"soz2-k17",s:2,ctx:"Exkurs: Soziale Ungleichheit und Gerechtigkeit",f:"Thomas Hobbes (1651)",b:"Wenn zwei dasselbe wollen, werden sie Feinde. Aus Furcht unterwirft einer den anderen durch List und Gewalt.\nOhne einschränkende Macht: **Krieg aller gegen alle**.\nIm Staat: Der andere kann gezwungen werden, sein Wort zu halten."},
     {id:"soz2-k18",s:2,ctx:"Exkurs: Soziale Ungleichheit und Gerechtigkeit",f:"Jean-Jacques Rousseau (1762)",b:"Der Gesellschaftsvertrag zerstört die natürliche Gleichheit nicht, sondern setzt an die Stelle der **physischen** Ungleichheit eine **moralische und gesetzmäßige Gleichheit**.\nUngleich an Kräften, werden Menschen durch Übereinkunft und Recht einander gleich."},
-    {id:"soz2-k19",s:2,ctx:"Exkurs: Soziale Ungleichheit und Gerechtigkeit",f:"Gleichheit im Grundgesetz (Art. 3)",b:"(1) Alle Menschen sind vor dem Gesetz gleich.\n(2) Männer und Frauen sind gleichberechtigt.\n(3) Keine Benachteiligung oder Bevorzugung wegen Geschlecht, Abstammung, Rasse, Sprache, Heimat und Herkunft, Glauben, religiöser oder politischer Anschauungen. Keine Benachteiligung wegen Behinderung.\nDeutung der Vorlesung: **Gleichheit als Chancengleichheit**"},
+    {id:"soz2-k19",s:2,ctx:"Exkurs: Soziale Ungleichheit und Gerechtigkeit",f:"Gleichheit im Grundgesetz: die drei Absätze von Art. 3",b:"Abs. 1: Alle Menschen sind vor dem Gesetz gleich.\nAbs. 2: Männer und Frauen sind gleichberechtigt.\nAbs. 3: Keine Benachteiligung oder Bevorzugung wegen Geschlecht, Abstammung, Rasse, Sprache, Heimat und Herkunft, Glauben, religiöser oder politischer Anschauungen; keine Benachteiligung wegen Behinderung.\nDeutung der Vorlesung: **Gleichheit als Chancengleichheit**"},
     {id:"soz2-k20",s:2,ctx:"Exkurs: Soziale Ungleichheit und Gerechtigkeit",f:"Drei Formen von Chancengleichheit",b:"| Form | Beispiel\n| Zugangschancen | gleicher Zugang zu Bildungseinrichtungen durch kostenlosen Schulbesuch\n| Erfolgschancen | gleiche Bewertung von Leistungen durch standardisierte Tests\n| Verwertungschancen | gleicher Zugang zum Arbeitsmarkt ohne Diskriminierung",i:"Reihenfolge wie ein Bildungsweg: reinkommen – bestehen – verwerten."},
     {id:"soz2-k21",s:2,ctx:"Zusammenfassung",f:"Drei Prämissen der Neuen Sozialstrukturanalyse",b:"1. Individuen sind immer handelnde Akteure (**methodologischer Individualismus**).\n2. Makrophänomene sind nur über individuelle Entscheidungen auf der Mikroebene zu erklären (**Coleman'sche Badewanne**).\n3. Der Mensch handelt als **Homo Socio-Oeconomicus**."},
     {id:"soz2-k22",s:2,ctx:"Organisatorisches",f:"Literatur zu Sitzung 2",b:"Grundlage: Erlinghagen & Hank (2018), Neue Sozialstrukturanalyse, Kapitel 1, S. 28–61.\nVertiefung: Esser (1999), Soziologie. Allgemeine Grundlagen (Kap. 6 und 13–15); Klein (2005), Sozialstrukturanalyse (Kap. 1.2.1)."},
@@ -1873,8 +1947,8 @@ const BASE_SOZ = {
     {id:"soz3-k06",s:3,ctx:"Ordnungsprinzipien",f:"Planwirtschaft vs. Marktwirtschaft",b:"| | Planwirtschaft | Marktwirtschaft\n| Steuerung | Planungsbehörde ermittelt Bedarf und ordert | Konsumenten fragen nach, Anbieter konkurrieren\n| Preis | fest | Wettbewerb über Preise\n| Anbieter | liefern auf Anweisung | kalkulieren Kosten und Gewinn"},
     {id:"soz3-k07",s:3,ctx:"Vorteile der Koordination durch Märkte",f:"Antworten des Marktkonzepts auf die drei Fragen",b:"Was: Konsumenten entscheiden **dezentral** durch ihre Ausgaben.\nWie: **Wettbewerb** der Anbieter sorgt für effiziente Produktionstechnik.\nFür wen: individuelle Zuordnung von Leistung (**Markterfolg**) sorgt für (leistungs)gerechte Verteilung.",i:"„Auf den ersten Blick“ – die Grenzen folgen bei externen Effekten und öffentlichen Gütern."},
     {id:"soz3-k08",s:3,ctx:"Gibt es den Kapitalismus?",f:"Gründe für das reale Scheitern von Planwirtschaften",b:"- Ineffizienz durch hohe **Verwaltungskosten**\n- fehlende Anreize für **Innovationen**\n- starke Einschränkung individueller **Freiheiten** (Meinung, Mobilität, Beruf)\n- soziale Ungerechtigkeit wird **nicht überwunden**: Verteilung nach systemkonformem Verhalten, also auch nach „Leistung“ und nicht nach Bedarf"},
-    {id:"soz3-k09",s:3,ctx:"Gibt es den Kapitalismus?",f:"Bilanz des „globalen Kapitalismus“",b:"- In den vergangenen 50 Jahren insgesamt **enorme Verbesserung** der Lebensverhältnisse weltweit (z. B. sinkende Kindersterblichkeit, weniger Armut).\n- Zugleich **Ungleichverteilung** von Lebenschancen und -risiken.\nFolgerung: Es gibt nicht **DEN** Kapitalismus. Kapitalistische Ordnungen sind **politisch gestaltbar**: Vorteile stärken, Nachteile durch Regulierung reduzieren.",i:"Grafiken: Kindersterblichkeit sinkt in allen Regionen (Afrika weiter am höchsten), Lebenserwartung Ost lag bis 1990 unter West."},
-    {id:"soz3-k10",s:3,ctx:"Gibt es den Kapitalismus?",f:"Kapitalismus nach Kocka (2014)",b:"1. **Individuelle Eigentumsrechte** und dezentrale Entscheidungen; Gewinne und Verluste werden Individuen zugeschrieben.\n2. Koordination über **Märkte und Preise**; **Kommodifizierung** („zur Ware werden“) von Ressourcen, Produkten, Funktionen, Chancen; setzt Arbeitsteilung und Geldwirtschaft voraus.\n3. **Kapital**: Investition und Reinvestition von Ersparnissen und Erträgen für künftige Vorteile."},
+    {id:"soz3-k09",s:3,ctx:"Gibt es den Kapitalismus?",f:"Bilanz des „globalen Kapitalismus“",b:"Fortschritt: in 50 Jahren **enorme Verbesserung** der Lebensverhältnisse weltweit (sinkende Kindersterblichkeit, weniger Armut)\nAber: **Ungleichverteilung** von Lebenschancen und -risiken\nFolgerung: Es gibt nicht **DEN** Kapitalismus; er ist **politisch gestaltbar** (Vorteile stärken, Nachteile durch Regulierung verringern)",i:"Grafiken: Kindersterblichkeit sinkt in allen Regionen (Afrika weiter am höchsten), Lebenserwartung Ost lag bis 1990 unter West."},
+    {id:"soz3-k10",s:3,ctx:"Gibt es den Kapitalismus?",f:"Kapitalismus nach Kocka (2014): die drei Merkmale",b:"1. **Individuelle Eigentumsrechte**, dezentrale Entscheidungen; Gewinne und Verluste tragen Individuen.\n2. Koordination über **Märkte und Preise**; **Kommodifizierung** (Dinge „werden zur Ware“), setzt Arbeitsteilung und Geld voraus.\n3. **Kapital**: Ersparnisse und Erträge werden für künftige Vorteile (re-)investiert."},
     {id:"soz3-k11",s:3,ctx:"Wohlfahrtsstaatsregime",f:"Kulturelle Wurzeln der Regime",b:"Drei historisch und kulturell geformte Prinzipien:\n- **Verteilungsgerechtigkeit**: Leistung vs. Bedürftigkeit\n- **Verantwortungszuordnung**: Individuum vs. Familie vs. Staat\n- **Primäres Gesellschaftsziel**: Freiheit vs. Sicherheit vs. Gleichheit"},
     {id:"soz3-k12",s:3,ctx:"Wohlfahrtsstaatsregime",f:"Typen nach Esping-Andersen (1990)",b:"- **Liberal**: USA, CAN, AUS, CH, UK\n- **Konservativ**: D, AUT, F, I\n- **Sozialdemokratisch**: NOR, SWE, DK\nErgänzt durch:\n- **Mediterran**: ESP, I, GR\n- **Transformation**: POL, TCH, HUN",i:"Italien steht auf der Folie bei konservativ und bei mediterran."},
     {id:"soz3-k13",s:3,ctx:"Wohlfahrtsstaatsregime",f:"Prinzipielle Unterschiede der drei Regimetypen",b:"| | Liberal | Konservativ | Sozialdemokratisch\n| Verteilung | Leistung | Leistung | Bedarf\n| Verantwortung | Individuum | Familie | Staat\n| Oberstes Ziel | individuelle Freiheit | Sicherheit | Gleichheit",i:"Daraus folgt eine unterschiedliche Ausgestaltung praktischer Sozialpolitik."},
@@ -1883,12 +1957,12 @@ const BASE_SOZ = {
     {id:"soz3-k16",s:3,ctx:"Externe Effekte und öffentliche Güter",f:"Externe Effekte (Nowotny/Zagler 2009)",b:"Die Lage eines Wirtschaftssubjekts wird durch Aktionen eines anderen **positiv oder negativ** beeinflusst, **ohne Gegenleistung** (Bezahlung, Entschädigung).\nFolge: Differenz zwischen **privaten** und **sozialen** Kosten bzw. Nutzen.",i:"Bild der Folie: Der Nachbar grillt, der Rauch zieht rüber."},
     {id:"soz3-k17",s:3,ctx:"Externe Effekte und öffentliche Güter",f:"Ausschließbarkeit und Rivalität",b:"Ausschließbarkeit: Lässt sich jemand **wirkungsvoll** von der Nutzung ausschließen (keine Trittbrettfahrer)?\nRivalität: Sinkt der Nutzen, wenn andere das Gut **gleichzeitig** nutzen?\nBeides sind natürliche Eigenschaften des Guts."},
     {id:"soz3-k18",s:3,ctx:"Externe Effekte und öffentliche Güter",f:"Vier Güterarten",b:"| Ausschluss möglich? | Rivalität ja | Rivalität nein\n| ja | Privates Gut (Pizza) | Clubgut (Fußballspiel)\n| nein | Kollektivgut (Fische im Meer) | Öffentliches Gut (Deich)",i:"Weitere Bilder: Auto, Bier (privat); Leuchtturm, Bundeswehr (öffentlich)."},
-    {id:"soz3-k19",s:3,ctx:"Externe Effekte und öffentliche Güter",f:"Meritorische Güter",b:"Können auf dem Markt angeboten werden, doch die Nachfrage ist **kleiner**, als sie vom Standpunkt des **Gemeinwohls** sein sollte, weil die Bürger den Nutzen nicht „richtig“ einschätzen (Recktenwald 1990).\n**Öffentliche Güter zweiter Ordnung**: Die Nutzung eines privaten Guts bringt indirekt externe Effekte für die Allgemeinheit.\n> [Bildung] privates Gut, Nutzen für alle: höhere Produktivität, mehr Steuern, Wettbewerbsfähigkeit"},
+    {id:"soz3-k19",s:3,ctx:"Externe Effekte und öffentliche Güter",f:"Meritorische Güter",b:"Was: Güter, die der Markt anbietet, die aber **weniger nachgefragt** werden, als es dem **Gemeinwohl** entspräche\nUrsache: Bürger schätzen den Nutzen nicht „richtig“ ein (Recktenwald 1990)\nAuch: **öffentliche Güter zweiter Ordnung**: Ein privates Gut hat externe Effekte für alle.\nBeispiel Bildung: privates Gut mit Nutzen für alle (höhere Produktivität, mehr Steuern, Wettbewerbsfähigkeit)"},
     {id:"soz3-k20",s:3,ctx:"Externe Effekte und öffentliche Güter",f:"De-meritorische Güter",b:"Güter, die **„zu viel“** konsumiert werden.\nBeispiele der Folie: Zigaretten, Zucker, Joint."},
     {id:"soz3-k21",s:3,ctx:"Externe Effekte und öffentliche Güter",f:"Vermeidung oder Internalisierung externer Effekte",b:"| Mittel | Beispiel\n| Appelle und Information | Anti-Raucher-Kampagne\n| Staatliche Bereitstellung | kostenlose Schulen\n| Ge- und Verbote, Auflagen | Nachtflugverbot\n| Steuer bzw. Subvention | Kfz-Steuer bzw. Förderung alternativer Energien\nZiel: vom unregulierten („unwahren“) zum regulierten („wahren“) **Preis**; die Kosten-Nutzen-Struktur der Akteure ändert sich."},
-    {id:"soz3-k22",s:3,ctx:"Regulierung & Sozialpolitik",f:"Praktische Sozialpolitik (Althammer & Lampert 2014)",b:"Politisches Handeln, das darauf abzielt,\n1. die wirtschaftliche und soziale Stellung **schwacher** Gesellschaftsmitglieder zu **verbessern** (im Sinne von freier Entfaltung, sozialer Sicherheit, sozialer Gerechtigkeit, Gleichbehandlung),\n2. den **Eintritt** wirtschaftlicher oder sozialer Schwäche bei existenzgefährdenden Risiken zu **verhindern**."},
+    {id:"soz3-k22",s:3,ctx:"Regulierung & Sozialpolitik",f:"Praktische Sozialpolitik (Althammer & Lampert 2014): die zwei Ziele",b:"1. **Verbessern**: wirtschaftliche und soziale Stellung **schwacher** Gesellschaftsmitglieder (freie Entfaltung, soziale Sicherheit, soziale Gerechtigkeit, Gleichbehandlung)\n2. **Verhindern**: dass bei existenzgefährdenden Risiken wirtschaftliche oder soziale Schwäche **eintritt**"},
     {id:"soz3-k23",s:3,ctx:"Regulierung & Sozialpolitik",f:"Gerechtigkeit und Effizienz",b:"1. Oberstes Gesellschaftsziel: Herstellung und Bewahrung von **Gerechtigkeit**\n2. dazu: Aufstellung der **Gesellschaftsordnung** (in Deutschland u. a. im Grundgesetz)\n3. unter diesen Voraussetzungen: Erzeugung (ökonomischer) **Effizienz**"},
-    {id:"soz3-k24",s:3,ctx:"Zusammenfassung",f:"Sozialordnung – Kapitalismus – Gerechtigkeit",b:"- Sozialordnung: von Menschen geschaffenes Regelwerk aus **Institutionen** (Gesetze, Normen) und **Organisationen** (Sozialversicherungen, Gerichte) zur Herstellung von Gerechtigkeit.\n- Gerechtigkeit meint vor allem **Chancengleichheit**.\n- Marktwirtschaften unterscheiden sich im Umfang **zusätzlicher Regulierung**, damit Menschen ihr Recht auf Chancengleichheit tatsächlich nutzen können.\nDaher: „Spielarten des Kapitalismus“ (Hall & Soskice 2001), Wohlfahrtsstaatsregime (Esping-Andersen 1990)."},
+    {id:"soz3-k24",s:3,ctx:"Zusammenfassung",f:"Sozialordnung – Kapitalismus – Gerechtigkeit",b:"Sozialordnung: von Menschen geschaffenes Regelwerk aus **Institutionen** (Gesetze, Normen) und **Organisationen** (Sozialversicherungen, Gerichte), soll Gerechtigkeit herstellen\nGerechtigkeit: vor allem **Chancengleichheit**\nUnterschied: Marktwirtschaften regulieren **unterschiedlich viel**, damit Chancengleichheit tatsächlich nutzbar wird\nDaher: „Spielarten des Kapitalismus“ (Hall & Soskice 2001), Wohlfahrtsstaatsregime (Esping-Andersen 1990)"},
     {id:"soz3-k25",s:3,ctx:"Organisatorisches",f:"Literatur zu Sitzung 3",b:"Grundlage: Erlinghagen & Hank (2018), Neue Sozialstrukturanalyse, Kapitel 1, S. 58–64; Althammer & Lampert (2014), Lehrbuch der Sozialpolitik, Kap. 1.\nVertiefung u. a.: Esping-Andersen (1990), Hall & Soskice (2001), Kocka (2014), Fritsch (2011), Ullrich (2005)."},
     {id:"soz4-k01",s:4,ctx:"Rückblick",f:"Was Märkte zum Funktionieren brauchen",b:"- Drei Fragen des Wirtschaftens: Was, Wie, Für wen?\n- Zwei Ordnungsprinzipien: Plan- und Marktwirtschaft.\n- Im Idealfall: Preiswettbewerb → effiziente Produktion und gerechte Verteilung.\nVoraussetzungen: (a) **kulturelle Basis**, (b) ständiger Ausgleich realer **„Marktunvollkommenheiten“** (Regulierung)."},
     {id:"soz4-k02",s:4,ctx:"Gestaltungsprinzipien der sozialen Sicherung",f:"Begrenzte Rationalität und Risiko",b:"- Begrenzt rationale Akteure → **Unsicherheit** über die Zukunft.\n- Risiken unterscheiden sich in der Kalkulierbarkeit (a) des **Auftretens** und (b) des **Schadens**.\n- Rationale Akteure wollen sich absichern; theoretisch wären **freiwillige private Versicherungen** am besten.\n- Jedoch: Bei bestimmten Lebensrisiken **versagt der Markt**."},
@@ -1908,7 +1982,7 @@ const BASE_SOZ = {
     {id:"soz4-k16",s:4,ctx:"Gesetzliche Pflegeversicherung (GPV)",f:"GPV: Mitgliedschaft und Beiträge",b:"- Alle GKV-Versicherten sind auch in der GPV; **Träger ist die GKV** (eigene Organisationseinheit).\n- PKV-Versicherte: private Pflegeversicherung (Versicherungszwang).\n- Beiträge anteilig am Lohn bis zur Bemessungsgrenze der GKV.\n- Beitragssatz nach **Kinderzahl**: 3,6 % mit einem Kind, gestaffelt bis 2,6 %, Kinderlose 4,2 %.\n- Sach- und/oder Geldleistungen (z. B. Pflegegeld)"},
     {id:"soz4-k17",s:4,ctx:"Gesetzliche Pflegeversicherung (GPV)",f:"GPV: Budgetprinzip und Pflegegrade",b:"- Leistungen nach Hilfebedürftigkeit in **fünf Pflegegraden**\n- **Budgetprinzip**: je Pflegegrad gedeckelt → **hohe Selbstbeteiligung** ist die Regel\n- Geldleistung (Pflegegeld) **geringer** als Sachleistung beim gleichen Grad\n> [Pflegegrad 5] Pflegegeld 947 €, Sachleistung 2.200 €, vollstationär 2.106 € (2024)"},
     {id:"soz4-k18",s:4,ctx:"Gesetzliche Pflegeversicherung (GPV)",f:"Pflege: Versorgung und Eigenanteile",b:"Versorgung 2019:\n- rund **die Hälfte** zu Hause allein durch Angehörige\n- etwa ein Viertel zu Hause mit Pflegedienst\n- etwa ein Fünftel vollstationär im Heim\nEigenanteile im Heim (Pflege, Unterkunft und Verpflegung, Investitionskosten) sind 2017–2024 **deutlich gestiegen**."},
-    {id:"soz4-k19",s:4,ctx:"Gesetzliche Unfallversicherung (GUV)",f:"GUV: Rahmendaten",b:"Aufgaben: (1) **Prävention** von Unfällen und Berufserkrankungen, (2) **Rehabilitation und Renten** danach.\nTräger: branchenbezogene **Berufsgenossenschaften**; alle Unternehmen Pflichtmitglied.\nErsetzt die **einzelunternehmerische Haftung** durch kollektive Versicherung.\nBeiträge zahlen **nur die Unternehmen**, nach Lohnsumme und **Gefahrenklasse** (Ø ca. 1,3 %)."},
+    {id:"soz4-k19",s:4,ctx:"Gesetzliche Unfallversicherung (GUV)",f:"GUV: Rahmendaten",b:"Aufgaben: **Prävention** von Unfällen und Berufskrankheiten; **Rehabilitation und Renten** danach\nTräger: branchenbezogene **Berufsgenossenschaften**, alle Unternehmen Pflichtmitglied\nIdee: kollektive Versicherung statt **einzelunternehmerischer Haftung**\nBeiträge: **nur die Unternehmen**, nach Lohnsumme und **Gefahrenklasse** (Ø ca. 1,3 %)\nBeispiel: Ein Dachdecker stürzt vom Gerüst. Reha und Rente zahlt die Berufsgenossenschaft, nicht sein Chef persönlich."},
     {id:"soz4-k20",s:4,ctx:"Gesetzliche Arbeitslosenversicherung (GAV)",f:"GAV: Rahmendaten",b:"Aufgaben: (1) **Verhinderung** von Arbeitslosigkeit, (2) Zahlung von Arbeitslosenunterstützung.\nTräger: **Bundesagentur für Arbeit**.\nPflicht ab Lohn über 556 €/Monat; Beiträge bis zur Bemessungsgrenze (8.450 €); Beitragssatz 2,6 %, **50:50**."},
     {id:"soz4-k21",s:4,ctx:"Gesetzliche Arbeitslosenversicherung (GAV)",f:"ALG I vs. Grundsicherung",b:"| | ALG I | Grundsicherung („Bürgergeld“)\n| Art | Versicherungsleistung | keine Versicherungsleistung\n| Höhe | i. d. R. 60–67 % des Nettoentgelts | Pauschalbetrag\n| Finanzierung | Beiträge, Umlage | Steuern\n| Voraussetzung | 24 Beitragsmonate in 7 Jahren | Bedarfsprüfung, Arbeitsbereitschaft\n| Dauer | max. 12 Monate (Ältere 24) | –\nGrundsicherung auch zur **Aufstockung** von Niedriglöhnen („Kombilohn“).",i:"Vor 2023 hieß die Grundsicherung „Hartz IV“ bzw. ALG II."},
     {id:"soz4-k22",s:4,ctx:"Gesetzliche Arbeitslosenversicherung (GAV)",f:"Trends: Arbeitslosigkeit und Kurzarbeit",b:"- **Arbeitslosigkeit** 1950–2023: sehr niedrig in den 1960ern, Anstieg ab den 1970ern, Höhepunkt um **2005**, danach Rückgang; im Osten deutlich höher als im Westen.\n- **Kurzarbeit**: Spitzen in Rezessionen, nach der Wiedervereinigung, in der Finanzkrise; Höchststand **April 2020** mit rund 6 Mio. (Corona)."},
@@ -1953,7 +2027,7 @@ const BASE_SOZ = {
     {id:"soz6-k04",s:6,ctx:"Partnerschaft, Familie & Lebensformen",f:"Haushalt",b:"Was: Gruppe zusammen **wohnender** und zusammen **wirtschaftender** Personen\nNicht Wohnung: mehrere Haushalte in einer Wohnung möglich\nNicht Familie: eine Familie kann in mehreren Haushalten leben\nBeispiel: Eine WG mit getrennter Kasse sind mehrere Haushalte in einer Wohnung."},
     {id:"soz6-k05",s:6,ctx:"Partnerschaft, Familie & Lebensformen",f:"Familie und Lebensform",b:"Familie: in direkter Abstammungslinie verwandte Personen; Verwandtschaft durch **Abstammung oder Heirat**; Generationen biologisch, sozial und/oder rechtlich verbunden\nLebensform: fasst die Organisation sozialer Beziehungen zusammen; zentral sind **Haushaltstyp** und **Familienbeziehungen**"},
     {id:"soz6-k06",s:6,ctx:"Partnerschaft, Familie & Lebensformen",f:"Die vier Funktionen von Familien und Haushalten",b:"1. **Reproduktion & Sozialisation**: Nachwuchs sichern, Werte weitergeben\n2. **Versicherung**: gegenseitige Absicherung gegen Lebensrisiken\n3. **Konsum**: Größenvorteile bei gemeinsamer Infrastruktur (Wohnung)\n4. **Produktion**: Spezialisierungsgewinne durch Arbeitsteilung"},
-    {id:"soz6-k07",s:6,ctx:"Partnerschaft, Familie & Lebensformen",f:"Der Haushalt als „kleine Fabrik“",b:"- Haushalte produzieren mit **Zeit und Einkommen** arbeitsteilig Güter und Dienste zur gemeinsamen Nutzung.\n- Sie treffen **„Make-or-Buy“**-Entscheidungen.\n- Familiale Produktion lohnt v. a. bei hoch spezialisierten Gütern mit sehr langer Kooperation, z. B. **Kindererziehung**.\n- Familienhaushalt = langfristig angelegte **Austauschbeziehung**"},
+    {id:"soz6-k07",s:6,ctx:"Partnerschaft, Familie & Lebensformen",f:"Der Haushalt als „kleine Fabrik“",b:"- Haushalte produzieren mit **Zeit und Einkommen** arbeitsteilig Güter und Dienste zur gemeinsamen Nutzung.\n- Sie treffen **„Make-or-Buy“**-Entscheidungen.\n- Familiale Produktion lohnt v. a. bei hoch spezialisierten Gütern mit sehr langer Kooperation, z. B. **Kindererziehung**.\n- Familienhaushalt = langfristig angelegte **Austauschbeziehung**\nBeispiel: Selbst kochen oder Essen bestellen ist eine Make-or-Buy-Entscheidung."},
     {id:"soz6-k08",s:6,ctx:"Partnerschaft, Familie & Lebensformen",f:"Partnerwahl und Partnersuche",b:"Warum suchen: gemeinsame Produktion bringt **Wohlfahrtsgewinne** gegenüber dem Alleinleben → Suche auf **„Heiratsmärkten“**\nProblem 1: Markt **intransparent** („Drum prüfe, wer sich ewig bindet“)\nProblem 2: Suchkosten steigen („Zeit ist Geld“)\nAber: längere Suche verbessert den Match; Signale (biologisch, sozial) senken Unsicherheit"},
     {id:"soz6-k09",s:6,ctx:"Partnerschaft, Familie & Lebensformen",f:"Finden und Stabilität einer Partnerschaft",b:"| | Finden | Stabilität\n| Regeln | Partnerschaftsregeln | Trennungsregeln\n| Struktur | räumliche Gelegenheiten | Sterblichkeit des Partners\n| Markt | Angebot & Nachfrage | Angebot & Nachfrage\n| Person | Lebensverlauf | Lebensverlauf"},
     {id:"soz6-k10",s:6,ctx:"Partnerschaft, Familie & Lebensformen",f:"Warum gibt es eine geschlechtsspezifische Arbeitsteilung?",b:"Macht: Ausdruck (patriarchaler) **Machtstrukturen**, vermittelt durch Sozialisation\nEffizienz: Nutzung von **Spezialisierungsvorteilen**\nZusammen: im Haushalt **ausgehandelte** Aufgabenverteilung (Effizienz und Macht)"},
@@ -2268,6 +2342,9 @@ function cmpTable(rows){
   return `<table class="cmp${tight?" tight":""}"><thead><tr>${h.map(x=>`<th>${inl(x)}</th>`).join("")}</tr></thead><tbody>${body.map(r=>`<tr><th scope="row">${inl(r[0])}</th>${r.slice(1).map((c,j)=>`<td data-l="${esc(String(h[j+1]||"").replace(/\*\*/g,""))}"><span>${inl(c)}</span></td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 function termInline(x){ const m=x.match(TERM); return m?`<b>${inl(m[1])}:</b> ${inl(m[2])}`:inl(x); }
+/* Beispielzeilen abgesetzt mit Etikett (wie BiWi II), damit „drei Merkmale + Beispiel“ nicht wie vier Merkmale wirkt */
+const EXRE=/^(Beispiele?|Bsp\.|z\. ?B\.)(\s+[^:]{1,24})?:?\s+/i;
+function exHTML(l){ const m=l.match(EXRE), lab=(m[1]+(m[2]||"")).replace(/^Bsp\.$/i,"Beispiel").replace(/^z\. ?B\.$/i,"Beispiel"); return `<div class="cb-ex"><span class="exl">${inl(lab)}</span><span>${inl(l.slice(m[0].length))}</span></div>`; }
 function richText(b){
   const L=String(b).split("\n"); let out="", kind=null, items=[];
   const flush=()=>{ if(!kind) return;
@@ -2289,6 +2366,7 @@ function richText(b){
     if(l.startsWith("|")){ flush(); const rows=[];
       while(i<L.length&&L[i].trim().startsWith("|")){ rows.push(L[i].trim().replace(/^\||\|$/g,"").split("|").map(x=>x.trim())); i++; }
       i--; out+=cmpTable(rows); continue; }
+    if(EXRE.test(l)){ flush(); out+=exHTML(l); continue; }
     if((m=l.match(/^[-•] (.*)$/))){ open("ul"); items.push(termInline(m[1])); continue; }
     if((m=l.match(/^\d+[.)] (.*)$/))){ open("ol"); items.push(termInline(m[1])); continue; }
     if((m=l.match(TERM))){ open("dl"); items.push(`<b>${inl(m[1])}</b><span>${inl(m[2])}</span>`); continue; }
@@ -2300,7 +2378,7 @@ function richText(b){
 function infoHTML(t){
   if(!t) return "";
   const lines=String(t).split("\n").map(l=>{ const m=l.match(/^([^:]{1,32}): (.*)$/); return m?`<span class="cl"><b>${inl(m[1])}</b> ${inl(m[2])}</span>`:`<span class="cl">${inl(l)}</span>`; }).join("");
-  return `<div class="cinfo"><span class="ci" aria-hidden="true">i</span><div>${lines}</div></div>`;
+  return `<div class="cinfo"><svg class="ci" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="5.9" r="1.15" fill="currentColor"/><rect x="9.1" y="8.4" width="1.8" height="6.4" rx=".9" fill="currentColor"/></svg><div>${lines}</div></div>`;
 }
 /* Text in die Zwischenablage, sonst zum Markieren anzeigen */
 async function copyText(text,holder){
@@ -2846,7 +2924,7 @@ function renderWrite(){
       <button class="btn ghost" id="wEdit">Antwort überarbeiten</button>`;
     if(write.pen) bindPad("wpad2",wStrokes[a.id]=wStrokes[a.id]||[]);
     document.querySelectorAll("[data-c]").forEach(c=>c.onchange=()=>{ write.checks[+c.dataset.c]=c.checked; const y=window.scrollY; renderWrite(); window.scrollTo(0,y); });
-    $("#wSave").onclick=()=>{ wRes()[a.id]={p, max:a.k.length, date:Date.now()}; logDay(Date.now()).x=(logDay(Date.now()).x||0)+1; save(); toast(`Gespeichert: ${p} von ${a.k.length} Punkten`); write=null; if(sess) return sessNext(); renderWrite(); window.scrollTo(0,0); };
+    $("#wSave").onclick=()=>{ wRes()[a.id]={p, max:a.k.length, date:Date.now()}; logDay(Date.now()).x=(logDay(Date.now()).x||0)+1; save(); toast(`Gespeichert: ${p} von ${a.k.length} Punkten`); write=null; if(sess) return sessNext(true); renderWrite(); window.scrollTo(0,0); };
     $("#wEdit").onclick=()=>{ write.phase="schreiben"; renderWrite(); };
     $("#wClaude").onclick=async()=>{
       const prompt=`Bewerte bitte meine Übungsantwort für die Klausur „Sozialstruktur“ (Prof. Erlinghagen, UDE, Lehramt). Beziehe dich auf den Vorlesungsstoff.\n\nAufgabe (${a.k.length} Punkte):\n${a.q}\n\nErwartungshorizont (je 1 Punkt):\n${a.k.map(k=>"- "+k).join("\n")}\n\nMusterlösung:\n${plain(a.m)}\n\nMeine Antwort:\n${write.pen?"(handschriftlich, siehe angehängtes Foto bzw. Screenshot)":text}\n\nGib mir: Punkte pro Kriterium, Gesamtpunkte, eine Note (1,0 bis 5,0), was gut war und konkret, was ich besser formulieren oder ergänzen sollte.`;
@@ -2881,6 +2959,8 @@ function renderPractice(){
   const P=practice, L=P.list;
   if(P.i>=L.length) return renderRoundEnd();
   const p=L[P.i], ses=sessions()[p.q.s], showOpts=P.shown||P.done||!recallFirst(p.q);
+  const requeue=q=>{ if(P.req[q.id]) return; P.req[q.id]=1; L.splice(Math.min(L.length,P.i+4),0,Object.assign(prepQ(q),{st:"nochmal"})); };
+  P.qc=p.t==="sc"; if(P.qc) return renderPracticeQC(P,p,requeue);
   const title={due:"Fragen lernen",err:"Meine Fehler",free:"Frei üben"}[P.kind]||"Fragen";
   $("#app").innerHTML = `<h1>${sess?"Heute: ":""}${title}</h1>
     <p class="small muted">Zuletzt ${P.before.x} von ${P.before.y} Fragen richtig.</p>
@@ -2892,7 +2972,6 @@ function renderPractice(){
       ${P.done ? fbHTML(p, P.ans, P.idk) + `<button class="btn" id="nextQ" style="margin-top:14px">Weiter</button>`
         : `<div class="row" style="margin-top:12px">${!showOpts?`<button class="btn" id="show">Auswahl zeigen</button>`:p.t!=="sc"?`<button class="btn" id="check"${isAnswered(p,P.ans)?"":" disabled"}>Prüfen</button>`:""}<button class="btn ghost idk" id="idk">Weiß ich nicht</button></div>`}
     </div>`;
-  const requeue=q=>{ if(P.req[q.id]) return; P.req[q.id]=1; L.splice(Math.min(L.length,P.i+4),0,Object.assign(prepQ(q),{st:"nochmal"})); };
   const check=()=>{ P.done=true; P.n++; const r=isRight(p,P.ans);
     grade(p.q.id, r, P.kind==="free" && isSeen(p.q.id) && !isDue(p.q.id)); track(state.course, r);
     if(r) P.right++; else requeue(p.q); save(); renderPractice(); };
@@ -2964,21 +3043,25 @@ function renderWho(){
     if($("#wOut")) $("#wOut").onclick=()=>{ who=null; practice=null; view="practice"; render(); };
     return;
   }
-  const {x,o}=L[W.i], ses=sessions()[x.s], answered=W.a!==null||W.idk;
-  let fb="";
-  if(W.idk) fb=`<div class="fb idk"><p class="fh">Kein Problem, die Aussage kommt wieder.</p><div class="dlist"><b>Richtig</b><span>${esc(werName(x.a))}</span><b>Warum</b><span>${inl(x.ex)}</span></div></div>`;
-  else if(W.a===x.a) fb=`<div class="fb good"><p class="fh">Richtig.</p><p style="margin:0">${inl(x.ex)}</p></div>`;
-  else if(W.a!==null){ const why=(x.w||{})[W.a];
-    fb=`<div class="fb bad"><p class="fh">Nicht ganz.</p><div class="dlist">${why?`<b>Warum nicht</b><span>${inl(why)}</span>`:""}<b>Richtig</b><span>${esc(werName(x.a))}</span><b>${why?"Der Unterschied":"Warum"}</b><span>${inl(x.ex)}</span></div></div>`; }
-  $("#app").innerHTML=`<h1>${sess?"Heute: ":""}Wer sagt das?</h1>
-    <div class="block"><p class="eyebrow">Aussage ${W.i+1} von ${L.length} · Sitzung ${x.s}${ses?": "+esc(ses):""} · sinngemäß nach den Folien</p>
-      <p class="who">„${inl(x.t)}“</p>
-      <div class="opts">${o.map(k=>{ const c=!answered?"":(k===x.a?" right":(k===W.a?" wrong":"")); return `<button class="opt${c}" data-k="${k}"${answered?" disabled":""}>${esc(werName(k))}</button>`; }).join("")}</div>
-      ${answered?fb+`<button class="btn" id="wNext" style="margin-top:14px">Weiter</button>`:`<div class="row" style="margin-top:12px"><button class="btn ghost idk" id="wIdk">Weiß ich nicht</button></div>`}</div>`;
-  const rec=ok=>{ const h=state.who[x.id]||{n:0,r:0}; h.n++; if(ok) h.r++; h.last=ok; if(ok===false&&W.a) h.conf=W.a; state.who[x.id]=h; };
-  document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ if(answered) return; W.a=b.dataset.k; const ok=W.a===x.a; if(ok) W.right++; rec(ok); track(state.course, ok); save(); renderWho(); });
-  if($("#wIdk")) $("#wIdk").onclick=()=>{ W.idk=true; const h=state.who[x.id]||{n:0,r:0}; h.last=false; state.who[x.id]=h; track(state.course); logDay(Date.now()).x=(logDay(Date.now()).x||0)+1; save(); renderWho(); };
-  if($("#wNext")) $("#wNext").onclick=()=>{ W.i++; W.a=null; W.idk=false; renderWho(); window.scrollTo(0,0); };
+  /* Zuordnen als Auswahlkarte: Aussage auf der Karte, Namen als Kacheln, Urteil auf der Karte, weiter mit Tippen oder Wischen */
+  const {x,o}=L[W.i], ses=sessions()[x.s], done=W.a!==null||W.idk, ok=done&&W.a===x.a, why=W.a&&(x.w||{})[W.a];
+  const rec=good=>{ const h=state.who[x.id]||{n:0,r:0}; h.n++; if(good) h.r++; h.last=good; if(good===false&&W.a) h.conf=W.a; state.who[x.id]=h; };
+  qcRender({
+    eye:`Wer sagt das?${sess?"":` · ${W.i+1} von ${L.length}`}`,
+    ctx:`Sitzung ${x.s}${ses?": "+esc(ses):""} · sinngemäß nach den Folien`, front:`„${inl(x.t)}“`,
+    phase:done?"done":"open", idk:true,
+    opts:o.map(k=>({k,l:esc(werName(k))})),
+    ok:!done?undefined:W.idk?null:ok,
+    verdict:!done?null:ok?{t:"Richtig.",s:[esc(werName(x.a))]}
+      :W.idk?{t:"Nicht gewusst.",s:[`Richtig ist: ${esc(werName(x.a))}`,"Die Aussage kommt wieder."]}
+      :{t:"Falsch.",s:[`Du: ${esc(werName(W.a))}`,`Richtig: ${esc(werName(x.a))}`]},
+    why:done?`${why?`<p><b>Warum nicht:</b> ${inl(why)}</p>`:""}<p>${inl(x.ex)}</p>`:"",
+    next:W.i<L.length-1?"Weiter":"Auswertung",
+    pick:k=>{ if(W.a!==null||W.idk) return;
+      if(k==="__idk"){ W.idk=true; const h=state.who[x.id]||{n:0,r:0}; h.last=false; state.who[x.id]=h; track(state.course); logDay(Date.now()).x=(logDay(Date.now()).x||0)+1; save(); renderWho(); return; }
+      W.a=k; const good=k===x.a; if(good) W.right++; rec(good); track(state.course, good); save(); renderWho(); if(!good) wgBuzz(); },
+    go:()=>{ W.i++; W.a=null; W.idk=false; renderWho(); window.scrollTo(0,0); }
+  });
 }
 
 /* ===== Lexikon: alle Karten zum Nachschlagen ===== */
@@ -3047,42 +3130,57 @@ function renderCards(){
     return;
   }
   const c=D[cards.i], b=boxOf(c.id), esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const cnt=wgCount();
   $("#app").innerHTML=head+`
-    <div class="row between"><p class="eyebrow">${(k=>`Karte ${k.k} von ${k.n}${k.rep?(!isSeen(c.id)?" · Abfrage":" · nochmal"):""}`)(wgCount())}${cards.free?" · freiwillig":wgCount().rep?"":wgIsIntro(c)?" · neu · kennenlernen":isSeen(c.id)?" · fällig":(cards.introDone||{})[c.id]?"":" · neu"}</p><span class="crt">${cards.hist.length?`<button class="cundo" id="cprev" aria-label="Eine Karte zurück" title="Eine Karte zurück"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>`:""}<span class="dots" aria-label="Fach ${b} von 5">${[1,2,3,4,5].map(i=>`<i class="${i<=b?"on":""}"></i>`).join("")}</span></span></div>
+    <div class="row between ctop"><p class="eyebrow" style="margin:0">Karte ${cnt.k} von ${cnt.n}${cnt.rep?(!isSeen(c.id)?" · Abfrage":" · nochmal"):""}${cards.free?" · freiwillig":cnt.rep?"":wgIsIntro(c)?` <span class="lvnew">neu · kennenlernen</span>`:isSeen(c.id)?lvlDots(b):(cards.introDone||{})[c.id]?"":` <span class="lvnew">neu</span>`}</p><span class="crt">${cards.hist.length?`<button class="cundo" id="cprev" aria-label="Eine Karte zurück" title="Eine Karte zurück"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Zurück</span></button>`:""}</span></div>
     <div class="swipewrap">
     <div class="block card${cards.enter?" enter":""}" id="card" style="margin-top:8px" role="button" tabindex="0" aria-label="Karte umdrehen"><i class="tint" aria-hidden="true"></i>
       <p class="cctx">${inl(cardCtx(c))}</p><div class="front">${inl(c.f)}</div>
-      ${cards.flip?`${cards.typed.trim()?`<div class="typed"><span class="small muted">Deine Antwort</span><p>${esc(cards.typed)}</p></div>`:""}<div class="back">${richText(c.b)}</div>${infoHTML(c.i)}`:`<p class="tap">Tippen zum Umdrehen</p>`}</div></div>
+      ${cards.flip?`<div class="back">${richText(c.b)}</div>${infoHTML(c.i)}`:""}</div></div>
     ${cards.flip&&wgIsIntro(c)?`<div class="grade one"><button class="btn" id="g2">Weiter →</button></div>`:cards.flip?`<div class="grade"><button class="btn ghost" id="g1">← Nicht sicher</button><button class="btn" id="g2">Sicher →</button></div>`
-      :`${cards.tyOpen||cards.typed?`<textarea id="cty" class="cty" rows="1" placeholder="Deine Antwort …" aria-label="Antwort tippen">${esc(cards.typed)}</textarea>`:""}
-      <div class="row"><button class="btn" id="flip" style="flex:1">Antwort zeigen</button>${cards.tyOpen||cards.typed?"":`<button class="tylink" id="tyO">Tippen</button>`}</div><p class="hint">Erst antworten, dann aufdecken.</p>`}`;
+      :`<div class="row fliprow"><button class="btn" id="flip" style="flex:1">Antwort zeigen</button></div>`}`;
   cards.enter=false;
   bindHead();
-  if($("#tyO")) $("#tyO").onclick=()=>{ cards.tyOpen=true; renderCards(); $("#cty").focus(); };
-  const ta=$("#cty"); if(ta){ const fit=()=>{ ta.style.height="auto"; ta.style.height=ta.scrollHeight+"px"; }; fit(); ta.oninput=()=>{ cards.typed=ta.value; fit(); }; }
-  const cd=$("#card"); let moved=false;
+  const cd=$("#card"); let moved=false; cards.drag=null;
   cd.onclick=e=>{ if(e.target.closest("a,button,select")||moved) return; cards.flip=!cards.flip; renderCards(); };
   cd.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); cd.click(); } else if(cards.flip&&e.key==="ArrowRight") answer(2); else if(cards.flip&&e.key==="ArrowLeft") answer(1); };
   if($("#flip")) $("#flip").onclick=()=>{ cards.flip=true; renderCards(); };
-  /* Wischen nach dem Aufdecken: rechts sicher, links nicht sicher. Pro Bild nur transform und opacity (ruckelfrei). */
-  if(cards.flip){ const tint=cd.querySelector(".tint"); let x0=null, y0=0, dx=0, raf=0, w=360, dir=0;
-    const paint=()=>{ raf=0; const k=Math.min(1,Math.abs(dx)/(w*.35)), d=dx>0?1:-1;
+  /* Zugedeckt bewertet Wischen nicht: die Karte schüttelt kurz rot den Kopf (Android vibriert dazu) */
+  if(!cards.flip){ let fx=null,fy=0,shook=false;
+    cd.onpointerdown=e=>{ fx=e.clientX; fy=e.clientY; shook=false; };
+    cd.onpointermove=e=>{ if(fx===null||shook) return; const d=e.clientX-fx; if(Math.abs(d)>28&&Math.abs(d)>1.4*Math.abs(e.clientY-fy)){ shook=true; wgBuzz(); } };
+    cd.onpointerup=cd.onpointercancel=()=>{ if(shook) window.__noClick=Date.now(); fx=null; };
+  }
+  /* Aufgedeckt: rechts sicher, links nicht sicher. Weite oder schneller Schwung löst aus; nur transform und opacity je Bild. */
+  if(cards.flip){ const tint=cd.querySelector(".tint");
+    let x0=null, y0=0, dx=0, raf=0, w=360, dir=0, hist=[], done=false;
+    const paint=()=>{ raf=0; const k=Math.min(1,Math.abs(dx)/(w*.2)), d=dx>0?1:-1;
       if(d!==dir){ dir=d; tint.className="tint "+(d>0?"ok":"no"); }
-      cd.style.transform=`translate3d(${dx}px,0,0) rotate(${dx/45}deg)`; tint.style.opacity=wgIsIntro(c)?0:k; };
-    cd.onpointerdown=e=>{ if(e.target.closest("a,button,select")) return; x0=e.clientX; y0=e.clientY; dx=0; moved=false; w=cd.offsetWidth||360; };
+      cd.style.transform=`translate3d(${dx}px,0,0) rotate(${dx/40}deg)`; tint.style.opacity=wgIsIntro(c)?0:k; };
+    const trk=x=>{ const t=performance.now(); hist.push([t,x]); while(hist.length>2&&t-hist[0][0]>90) hist.shift(); };
+    const speed=()=>{ if(hist.length<2) return 0; const [t1,x1]=hist[0],[t2,x2]=hist[hist.length-1]; return t2>t1?(x2-x1)/(t2-t1):0; };
+    const begin=()=>{ dx=0; hist=[]; w=cd.offsetWidth||360; cd.style.transition="none"; tint.style.transition="none"; cd.classList.add("drag"); };
+    const release=()=>{ if(raf){ cancelAnimationFrame(raf); raf=0; paint(); }
+      const v=speed(), lim=Math.min(90,w*.22);
+      const fire=Math.abs(dx)>lim || (Math.abs(v)>.45 && Math.abs(dx)>24 && Math.sign(v)===Math.sign(dx));
+      if(fire&&!done){ done=true; const sgn=Math.sign(dx)||Math.sign(v), out=sgn*(window.innerWidth*.6+w);
+        const ms=Math.round(Math.max(160,Math.min(320,Math.abs(out-dx)/Math.max(1.4,Math.abs(v)))));
+        tint.style.opacity=wgIsIntro(c)?0:1; cd.style.transition=`transform ${ms}ms cubic-bezier(.25,.8,.35,1), opacity ${ms}ms linear`;
+        cd.style.transform=`translate3d(${out}px,0,0) rotate(${sgn*16}deg)`; cd.style.opacity="0";
+        let fired=false; const fin=()=>{ if(fired) return; fired=true; answer(sgn>0?2:1); };
+        cd.addEventListener("transitionend",fin,{once:true}); setTimeout(fin,ms+40); }
+      else { cd.classList.remove("drag"); cd.style.transition="transform .42s cubic-bezier(.2,1.5,.4,1)"; tint.style.transition="opacity .2s"; cd.style.transform=""; tint.style.opacity="0"; setTimeout(()=>{ moved=false; },0); } };
+    /* Wischen auch neben der Karte (iPad: Daumen rechts daneben) läuft über cards.drag */
+    cards.drag={start:begin, move:d=>{ dx=d; trk(d); if(!raf) raf=requestAnimationFrame(paint); }, end:()=>{ moved=true; release(); }};
+    cd.onpointerdown=e=>{ if(e.target.closest("a,button,select")||done) return; x0=e.clientX; y0=e.clientY; dx=0; moved=false; };
     cd.onpointermove=e=>{ if(x0===null) return; const d=e.clientX-x0;
-      if(!moved){ if(Math.abs(d)>6&&Math.abs(d)>Math.abs(e.clientY-y0)){ moved=true; x0+=d>0?6:-6; try{cd.setPointerCapture(e.pointerId);}catch(x){} cd.style.transition="none"; tint.style.transition="none"; } else return; }
-      e.preventDefault(); dx=e.clientX-x0; if(!raf) raf=requestAnimationFrame(paint); };
-    cd.onpointerup=cd.onpointercancel=()=>{ if(x0===null) return; x0=null; if(!moved) return; if(raf){ cancelAnimationFrame(raf); raf=0; }
-      const lim=Math.min(100,w*.25);
-      if(Math.abs(dx)>lim){ const out=(dx>0?1:-1)*(window.innerWidth+100);
-        cd.style.transition="transform .3s cubic-bezier(.2,.7,.3,1), opacity .3s ease-out"; cd.style.transform=`translate3d(${out}px,0,0) rotate(${dx>0?12:-12}deg)`; cd.style.opacity="0";
-        setTimeout(()=>answer(dx>0?2:1),220); }
-      else { cd.style.transition="transform .35s cubic-bezier(.3,1.4,.5,1)"; tint.style.transition="opacity .25s"; cd.style.transform=""; tint.style.opacity="0"; setTimeout(()=>{ moved=false; },0); } };
+      if(!moved){ if(Math.abs(d)>6&&Math.abs(d)>Math.abs(e.clientY-y0)){ moved=true; x0+=d>0?6:-6; try{cd.setPointerCapture(e.pointerId);}catch(x){} begin(); } else return; }
+      e.preventDefault(); dx=e.clientX-x0; trk(dx); if(!raf) raf=requestAnimationFrame(paint); };
+    cd.onpointerup=cd.onpointercancel=()=>{ if(x0===null) return; x0=null; if(!moved) return; release(); };
   }
   /* 2 sicher, 1 nicht sicher (morgen wieder, in dieser Runde noch einmal) */
   function answer(lv){
-    cards.hist.push({st:JSON.stringify(state), i:cards.i, deck:D.slice(), n:cards.n, right:cards.right, unsure:cards.unsure, req:Object.assign({},cards.req), idn:Object.assign({},cards.introDone), typed:cards.typed});
+    cards.hist.push({st:JSON.stringify(state), i:cards.i, deck:D.slice(), n:cards.n, right:cards.right, unsure:cards.unsure, req:Object.assign({},cards.req), idn:Object.assign({},cards.introDone)});
     if(wgIsIntro(c)){ cards.introDone[c.id]=true; D.splice(Math.min(D.length,cards.i+4),0,c); save(); cards.i++; cards.flip=false; cards.typed=""; cards.enter=true; renderCards(); window.scrollTo(0,0); return; }
     gradeCard(c,lv,cards.free); track(state.course, lv===2); cards.n++;
     if(lv===2) cards.right++;
@@ -3092,8 +3190,189 @@ function renderCards(){
   if($("#g2")) $("#g2").onclick=()=>answer(2);
   /* Eine Karte zurück: letzte Bewertung rückgängig */
   if($("#cprev")) $("#cprev").onclick=()=>{ const h=cards.hist.pop(); if(!h) return;
-    state=JSON.parse(h.st); cards.deck=h.deck; cards.i=h.i; cards.n=h.n; cards.right=h.right; cards.unsure=h.unsure; cards.req=h.req; cards.introDone=h.idn||{}; cards.typed=h.typed; cards.flip=true; cards.enter=true; save(); renderCards(); };
+    state=JSON.parse(h.st); cards.deck=h.deck; cards.i=h.i; cards.n=h.n; cards.right=h.right; cards.unsure=h.unsure; cards.req=h.req; cards.introDone=h.idn||{}; cards.flip=true; cards.enter=true; save(); renderCards(); };
 }
+
+const lvlDots=b=>`<span class="lvl" role="img" aria-label="Sitzt ${b} von 5" title="Sitzt ${b} von 5">${[1,2,3,4,5].map(k=>`<i class="${k<=b?"on":""}"></i>`).join("")}</span>`;
+function wgBuzz(){ const cd=$("#card"); if(!cd||cd.classList.contains("buzz")) return;
+  cd.classList.add("buzz"); try{ navigator.vibrate&&navigator.vibrate([18,40,18]); }catch(x){}
+  setTimeout(()=>cd.classList.remove("buzz"),420); }
+/* Touch neben der Karte: Tippen dreht, waagerechtes Wischen bewertet (aufgedeckt) bzw. schüttelt (zugedeckt) */
+(function(){ let x0=null,y0=0,t0=0,on=false,id=null,shook=false;
+  const ok=e=>view==="cards"&&e.pointerType!=="mouse"&&$("#card")&&!e.target.closest("#card,textarea,input,select,a,button,label,#sessbar,#focusbar,nav,.zoom");
+  document.addEventListener("pointerdown",e=>{ if(!ok(e)) return; x0=e.clientX; y0=e.clientY; t0=performance.now(); on=false; shook=false; id=e.pointerId; },{passive:true});
+  document.addEventListener("pointermove",e=>{ if(x0===null||e.pointerId!==id) return; const d=e.clientX-x0;
+    if(!cards||!cards.flip){ if(!shook&&Math.abs(d)>28&&Math.abs(d)>1.4*Math.abs(e.clientY-y0)){ shook=true; wgBuzz(); } return; }
+    if(!on){ if(Math.abs(d)>12&&Math.abs(d)>1.4*Math.abs(e.clientY-y0)){ on=true; x0+=d>0?12:-12; if(cards.drag) cards.drag.start(); } else return; }
+    if(cards.drag) cards.drag.move(e.clientX-x0); },{passive:true});
+  const up=e=>{ if(x0===null) return; if(shook){ x0=null; shook=false; window.__noClick=Date.now(); return; } const was=on, far=Math.hypot(e.clientX-x0,e.clientY-y0), quick=performance.now()-t0<500; x0=null; on=false;
+    if(was){ window.__noClick=Date.now(); if(cards.drag) cards.drag.end(); return; }
+    if(e.type==="pointerup"&&far<10&&quick&&cards){ window.__noClick=Date.now(); cards.flip=!cards.flip; renderCards(); } };
+  document.addEventListener("pointerup",up); document.addEventListener("pointercancel",up);
+  document.addEventListener("click",e=>{ if(window.__noClick&&Date.now()-window.__noClick<400){ e.stopPropagation(); e.preventDefault(); } },true);
+})();
+
+/* ===== Auswahlkarte (aus BiWi II `kreuz.js`, Übernehmen 03.12.) =====
+   Gilt für Single-Choice-Fragen (auch richtig/falsch) und „Wer sagt das?“. Gleiche Gesten wie bei den Karten:
+   Tippen (auf der Karte oder daneben) zeigt die Auswahl bzw. geht weiter; links wischen = „Weiß ich nicht“;
+   bei richtig/falsch rechts richtig, links falsch; nach der Antwort fliegt die Karte mit Tippen oder Wischen hinaus. */
+let QC=null;
+function qcRender(o){
+  const ph=o.phase, done=ph==="done";
+  const vcls=!done?"":o.ok===true?" ok":o.ok===null?" idk":" no";
+  const v=o.verdict, compact=!o.binary&&ph!=="front";
+  const plain=o.opts?o.opts.map(x=>String(x.l).replace(/<[^>]+>/g,"")):[], maxL=plain.length?Math.max(...plain.map(t=>t.length)):99,
+    maxW=plain.length?Math.max(...plain.map(t=>Math.max(...t.split(/[\s\/]+/).map(w=>w.length)))):99;
+  const grid=maxL<=24&&maxW<=11?" g2":maxL<=64&&maxW<=22?" g2w":"";
+  $("#app").innerHTML=`
+    <div class="row between ctop"><p class="eyebrow" style="margin:0">${o.eye}</p>${o.right||""}</div>
+    ${o.stem?`<p class="kzstem">${o.stem}</p>`:""}
+    <div class="swipewrap"><div class="block card qc${vcls}${compact?" qcmp":""}${QC&&QC.enter?" enter":""}" id="card" role="button" tabindex="0" aria-label="${ph==="front"?"Auswahl zeigen":done?"Weiter":"Karte"}"><i class="tint" aria-hidden="true"></i>
+      ${o.idk&&!done?`<button class="qidk" data-qk="__idk" aria-label="Weiß ich nicht" title="Weiß ich nicht"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4.5"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg></button>`:""}
+      ${o.ctx?`<p class="cctx">${o.ctx}</p>`:""}
+      <div class="front">${o.front}</div>
+      ${done?`<div class="kzv${vcls}"><span class="ic" aria-hidden="true">${o.ok===true?"✓":o.ok===null?"?":"✕"}</span><div><b>${v.t}</b>${v.s.map(x=>`<span>${x}</span>`).join("")}</div></div>${o.why?`<div class="kzwhy">${o.why}</div>`:""}`:""}
+    </div></div>
+    ${ph==="front"?`<div class="row fliprow"><button class="btn" id="qcShow" style="flex:1">Auswahl zeigen</button></div>`
+      :ph==="open"?(o.binary?`<div class="kzans" role="group" aria-label="Richtig oder falsch?">${o.opts.map(x=>`<button class="btn ghost" data-qk="${x.k}">${x.l}</button>`).join("")}</div>`
+          :`<div class="qcopts${grid}">${o.opts.map((x,i)=>`<button data-qk="${x.k}"><span class="ql" aria-hidden="true">${"ABCDEFGH"[i]}</span><span class="qt">${inl(String(x.l).replace(/ → /g," → "))}</span></button>`).join("")}</div>`)
+      :`<div class="qnext"><button class="btn" id="qcNext">${o.next||"Weiter"}</button></div>`}`;
+  const cd=$("#card");
+  QC={cd, enter:false,
+    tap:()=>{ if(ph==="front") o.reveal(); else if(ph==="open"&&o.reveal&&o.hide) o.hide(); else if(done) o.go(); },
+    can:d=>done?"fly":ph==="open"&&o.binary?"snap":ph!=="done"&&o.idk&&d<0&&!o.binary?"snap":false,
+    tint:d=>ph==="open"&&o.binary?(d>0?"ok":"no"):"",
+    swipe:d=>{ if(done){ QC.enter=true; o.go(); } else if(o.binary) o.pick(o.opts[d>0?1:0].k); else if(d<0&&o.idk) o.pick("__idk"); } };
+  document.querySelectorAll("[data-qk]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); o.pick(b.dataset.qk); });
+  if($("#qcShow")) $("#qcShow").onclick=o.reveal;
+  if($("#qcNext")) $("#qcNext").onclick=()=>{ QC.enter=true; o.go(); };
+  cd.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); QC.tap(); } };
+}
+/* Gesten für Auswahlkarten: auf der Karte und daneben, wie bei den Lernkarten */
+(function(){ let x0=null,y0=0,t0=0,id=null,on=false,shook=false,dx=0,hist=[],mouseOut=false;
+  const isQC=()=>(view==="practice"&&practice&&practice.qc)||view==="who";
+  const ok=e=>isQC()&&QC&&QC.cd&&document.body.contains(QC.cd)&&!e.target.closest("button,a,textarea,input,select,label,#sessbar,#focusbar,nav,details,.zoom");
+  const speed=()=>{ if(hist.length<2) return 0; const [t1,a]=hist[0],[t2,b]=hist[hist.length-1]; return t2>t1?(b-a)/(t2-t1):0; };
+  document.addEventListener("pointerdown",e=>{ if(!ok(e)) return; mouseOut=e.pointerType==="mouse"&&!e.target.closest("#card"); x0=e.clientX; y0=e.clientY; t0=performance.now(); id=e.pointerId; on=false; shook=false; dx=0; hist=[]; },{passive:true});
+  document.addEventListener("pointermove",e=>{ if(x0===null||e.pointerId!==id||mouseOut) return; const d=e.clientX-x0, cd=QC.cd;
+    if(!on){ if(Math.abs(d)>12&&Math.abs(d)>1.4*Math.abs(e.clientY-y0)){ if(!QC.can(d>0?1:-1)){ if(!shook){ shook=true; wgBuzz(); } return; } on=true; x0+=d>0?12:-12; cd.style.transition="none"; cd.classList.add("drag"); } else return; }
+    dx=e.clientX-x0; const t=performance.now(); hist.push([t,e.clientX]); while(hist.length>2&&t-hist[0][0]>90) hist.shift();
+    const tc=QC.tint(dx>0?1:-1), tint=cd.querySelector(".tint"); if(tint){ tint.className="tint "+tc; tint.style.opacity=tc?Math.min(1,Math.abs(dx)/(cd.offsetWidth*.2)):0; }
+    cd.style.transform=`translate3d(${dx}px,0,0) rotate(${dx/40}deg)`; },{passive:true});
+  const up=e=>{ if(x0===null||e.pointerId!==id) return; const cd=QC.cd, was=on, far=Math.hypot(e.clientX-x0,e.clientY-y0), quick=performance.now()-t0<500; x0=null; on=false;
+    if(shook){ window.__noClick=Date.now(); return; }
+    if(!was){ if(!mouseOut&&far<10&&quick&&e.type==="pointerup"){ window.__noClick=Date.now(); QC.tap(); } return; }
+    window.__noClick=Date.now(); const v=speed(), lim=Math.min(90,cd.offsetWidth*.22), d=Math.sign(dx)||Math.sign(v);
+    const go=Math.abs(dx)>lim||(Math.abs(v)>.45&&Math.abs(dx)>24&&Math.sign(v)===Math.sign(dx)), act=go&&QC.can(d);
+    const tint=cd.querySelector(".tint");
+    if(act==="fly"){ const out=d*(window.innerWidth*.6+cd.offsetWidth); cd.style.transition="transform .24s cubic-bezier(.25,.8,.35,1), opacity .24s linear"; cd.style.transform=`translate3d(${out}px,0,0) rotate(${d*16}deg)`; cd.style.opacity="0";
+      let f=false; const fin=()=>{ if(f) return; f=true; QC.swipe(d); }; cd.addEventListener("transitionend",fin,{once:true}); setTimeout(fin,300); return; }
+    cd.classList.remove("drag"); cd.style.transition="transform .42s cubic-bezier(.2,1.5,.4,1)"; cd.style.transform=""; if(tint){ tint.style.transition="opacity .2s"; tint.style.opacity=0; }
+    if(act==="snap") setTimeout(()=>QC.swipe(d),120); };
+  document.addEventListener("pointerup",up,{passive:true}); document.addEventListener("pointercancel",up,{passive:true});
+  /* Tastatur: Leertaste/Enter aufdecken bzw. weiter; ← „Weiß ich nicht“ bzw. falsch, → richtig; 1–8 oder A–H wählt, ? = „Weiß ich nicht“ */
+  document.addEventListener("keydown",e=>{
+    if(!isQC()||!QC||e.metaKey||e.ctrlKey||e.altKey||(e.target.closest&&e.target.closest("textarea,input,select"))||document.activeElement===QC.cd) return;
+    const k=e.key;
+    if(k===" "||k==="Enter"){ if(document.activeElement&&document.activeElement.tagName==="BUTTON") return; e.preventDefault(); QC.tap(); }
+    else if(k==="ArrowRight"||k==="ArrowLeft"){ const d=k==="ArrowRight"?1:-1, a=QC.can(d); if(a){ e.preventDefault(); if(a==="fly") QC.enter=true; QC.swipe(d); } }
+    else if(/^[1-8a-hA-H]$/.test(k)){ const ix=/\d/.test(k)?+k-1:"abcdefgh".indexOf(k.toLowerCase()), b=document.querySelectorAll(".qcopts [data-qk]")[ix]; if(b){ e.preventDefault(); b.click(); } }
+    else if(k==="?"){ const b=document.querySelector(".qidk"); if(b){ e.preventDefault(); b.click(); } }
+  });
+})();
+/* Single-Choice-Frage als Auswahlkarte; Mehrfachauswahl, Zuordnen und Rechnen bleiben in der bisherigen Ansicht */
+const isTF=q=>q.fix&&q.o&&q.o.length===2&&q.o.includes("Falsch")&&q.o.includes("Richtig");
+function renderPracticeQC(P,p,requeue){
+  const q=p.q, ses=sessions()[q.s], done=P.done, a=P.ans, ok=done&&!P.idk&&isRight(p,a), tf=isTF(q), w=q.w||{};
+  const st=boxOf(q.id), seen=isSeen(q.id);
+  const front=!done&&!P.shown&&recallFirst(q);
+  const rt=inl(correctText(p));
+  qcRender({
+    eye:`${sess?"Frage":`Frage ${P.i+1} von ${P.list.length}`}${p.st==="nochmal"?" · nochmal":seen?lvlDots(st):` <span class="lvnew">neu</span>`}`,
+    ctx:`Sitzung ${esc(q.s)}${ses?": "+esc(ses):""}`, front:inl(q.q),
+    phase:done?"done":front?"front":"open", idk:true, binary:tf,
+    opts:tf?[{k:String(q.o.indexOf("Falsch")),l:"falsch"},{k:String(q.o.indexOf("Richtig")),l:"richtig"}]:p.order.map(i=>({k:String(i),l:q.o[i]})),
+    ok:!done?undefined:P.idk?null:ok,
+    verdict:!done?null:ok?{t:"Richtig.",s:[rt]}
+      :P.idk?{t:"Nicht gewusst.",s:[`Richtig ist: ${rt}`,"Die Frage kommt gleich noch einmal."]}
+      :{t:"Falsch.",s:[`Du: ${inl(q.o[a])}`,`Richtig: ${rt}`]},
+    why:done?`${!ok&&!P.idk&&w[a]?`<p><b>Warum nicht:</b> ${inl(w[a])}</p>`:""}${q.e?`<p>${inl(q.e)}</p>`:""}`:"",
+    next:P.i<P.list.length-1?"Weiter":"Auswertung",
+    reveal:()=>{ P.shown=true; renderPractice(); }, hide:recallFirst(q)?()=>{ P.shown=false; renderPractice(); }:null,
+    pick:k=>{ if(P.done) return;
+      if(k==="__idk"){ P.done=true; P.idk=true; P.ans=null; P.idks++; gradeIdk(q.id); requeue(q); track(state.course); logDay(Date.now()).x=(logDay(Date.now()).x||0)+1; save(); renderPractice(); return; }
+      P.ans=+k; P.done=true; P.n++; const r=isRight(p,P.ans);
+      grade(q.id, r, P.kind==="free" && isSeen(q.id) && !isDue(q.id)); track(state.course, r);
+      if(r) P.right++; else requeue(q); save(); renderPractice(); if(!r) wgBuzz(); },
+    go:()=>{ P.i++; P.ans=null; P.shown=false; P.done=false; P.idk=false; renderPractice(); window.scrollTo(0,0); }
+  });
+}
+
+/* ===== Abkürzungen zum Antippen (aus BiWi II `glossary.js`, Übernehmen 03.12.) =====
+   Kürzel werden überall dezent gepunktet unterstrichen; Tippen zeigt Langform und einen Satz Bedeutung,
+   ohne die Karte zu drehen. In Antwortknöpfen wird nichts markiert. */
+const ABBR={
+ "GKV":["Gesetzliche Krankenversicherung","Zweig der Sozialversicherung, Beiträge AN und AG je zur Hälfte"],
+ "GRV":["Gesetzliche Rentenversicherung","Zweig der Sozialversicherung für Alter und Erwerbsminderung"],
+ "GPV":["Gesetzliche Pflegeversicherung","jüngster Zweig der Sozialversicherung (1995)"],
+ "GUV":["Gesetzliche Unfallversicherung","Arbeitsunfälle und Berufskrankheiten, Beiträge nur von den Arbeitgebern"],
+ "GAV":["Gesetzliche Arbeitslosenversicherung","Zweig der Sozialversicherung, Träger ist die Bundesagentur für Arbeit"],
+ "PKV":["Private Krankenversicherung","für Beamte, Selbstständige und Gutverdienende über der Versicherungspflichtgrenze"],
+ "KV":["Krankenversicherung","gesetzlich (GKV) oder privat (PKV)"],
+ "SV":["Sozialversicherung","die fünf Zweige: Kranken-, Renten-, Pflege-, Unfall- und Arbeitslosenversicherung"],
+ "ALG":["Arbeitslosengeld","ALG I ist Leistung der Arbeitslosenversicherung"],
+ "AN":["Arbeitnehmer","beschäftigte Person, zahlt ihren Beitragsanteil aus dem Bruttolohn"],
+ "AG":["Arbeitgeber","zahlt seinen Beitragsanteil zusätzlich zum Bruttolohn"],
+ "BA":["Bundesagentur für Arbeit","Träger der Arbeitslosenversicherung"],
+ "BG":["Berufsgenossenschaft","Träger der Unfallversicherung"],
+ "DGB":["Deutscher Gewerkschaftsbund","Dachverband der Gewerkschaften"],
+ "BDA":["Bundesvereinigung der Deutschen Arbeitgeberverbände","Dachverband der Arbeitgeberverbände"],
+ "FTV":["Flächentarifvertrag","gilt für eine ganze Branche in einer Region"],
+ "GKS":["Gesetzlicher Kündigungsschutz","schützt Beschäftigte vor sozial ungerechtfertigter Kündigung"],
+ "EPL":["Employment Protection Legislation","OECD-Index, wie streng der Kündigungsschutz ist"],
+ "WSI":["Wirtschafts- und Sozialwissenschaftliches Institut","Forschungsinstitut der Hans-Böckler-Stiftung"],
+ "OECD":["Organisation für wirtschaftliche Zusammenarbeit und Entwicklung","Zusammenschluss von Industriestaaten, liefert Vergleichsdaten"],
+ "GG":["Grundgesetz","Verfassung der Bundesrepublik"],
+ "SGB":["Sozialgesetzbuch","bündelt das Sozialrecht"],
+ "BIP":["Bruttoinlandsprodukt","Wert aller in einem Jahr im Inland hergestellten Güter und Dienstleistungen"],
+ "SSA":["Sozialstrukturanalyse","untersucht die Verteilung von Lebenschancen in einer Gesellschaft"],
+ "ESS":["European Social Survey","europaweite Befragung zu Einstellungen"],
+ "SOEP":["Sozio-oekonomisches Panel","Langzeitbefragung derselben Haushalte in Deutschland"],
+ "ALLBUS":["Allgemeine Bevölkerungsumfrage der Sozialwissenschaften","regelmäßige Befragung in Deutschland"],
+ "GEDA":["Gesundheit in Deutschland aktuell","Gesundheitsbefragung des Robert Koch-Instituts"],
+ "WHO":["Weltgesundheitsorganisation","Organisation der Vereinten Nationen für Gesundheit"],
+ "AOK":["Allgemeine Ortskrankenkasse","eine gesetzliche Krankenkasse"],
+ "DDR":["Deutsche Demokratische Republik","Ostdeutschland 1949–1990"],
+ "ZZ":["Zuzüge","in der Grundformel der Bevölkerungsentwicklung"],
+ "FZ":["Fortzüge","in der Grundformel der Bevölkerungsentwicklung"]
+};
+const ABBR_RE=new RegExp("(^|[^\\p{L}\\p{N}])("+Object.keys(ABBR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"[ \\u00a0]")).join("|")+")(s?)(?![\\p{L}\\p{N}])","gu");
+function abbrMark(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    const p=n.parentElement; if(!p||!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+    if(p.closest("abbr,button,textarea,input,select,option,script,style,.eq,#sessbar,#focusbar,nav,.abpop")) return NodeFilter.FILTER_REJECT;
+    ABBR_RE.lastIndex=0; return ABBR_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+  const L=[]; while(w.nextNode()) L.push(w.currentNode);
+  for(const n of L){ const t=n.nodeValue, f=document.createDocumentFragment(); let last=0; ABBR_RE.lastIndex=0; let m;
+    while((m=ABBR_RE.exec(t))){ const st=m.index+m[1].length, k=m[2].replace(/\u00a0/g," ");
+      f.append(t.slice(last,st)); const a=document.createElement("abbr"); a.className="ab"; a.dataset.ab=k; a.textContent=m[2]+m[3]; a.tabIndex=0; a.setAttribute("role","button"); a.setAttribute("aria-label",m[2]+": "+ABBR[k][0]); f.append(a); last=st+m[2].length+m[3].length; }
+    f.append(t.slice(last)); n.replaceWith(f); }
+}
+function abbrClose(){ document.querySelectorAll(".abpop").forEach(x=>x.remove()); }
+function abbrOpen(a){ abbrClose(); const [lang,txt]=ABBR[a.dataset.ab]||[]; if(!lang) return;
+  const p=document.createElement("div"); p.className="abpop"; p.setAttribute("role","tooltip");
+  p.innerHTML=`<b>${a.textContent}</b> · ${lang}<span>${txt}</span>`; document.body.appendChild(p);
+  const r=a.getBoundingClientRect(), pw=Math.min(300,window.innerWidth-24); p.style.width=pw+"px";
+  let x=r.left+r.width/2-pw/2; x=Math.max(12,Math.min(x,window.innerWidth-pw-12));
+  const below=r.bottom+8+p.offsetHeight<window.innerHeight; p.style.left=x+"px"; p.style.top=(below?r.bottom+8:r.top-8-p.offsetHeight)+window.scrollY+"px"; }
+["pointerdown","pointerup","click"].forEach(t=>document.addEventListener(t,e=>{
+  const a=e.target.closest&&e.target.closest("abbr.ab");
+  if(a){ e.stopPropagation(); e.preventDefault(); window.__noClick=Date.now(); if(t==="click") abbrOpen(a); return; }
+  if(t==="pointerdown"&&!e.target.closest(".abpop")) abbrClose();
+},true));
+document.addEventListener("keydown",e=>{ const a=e.target.closest&&e.target.closest("abbr.ab"); if(a&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); e.stopPropagation(); abbrOpen(a); } else if(e.key==="Escape") abbrClose(); },true);
+(function(){ const app=$("#app"); if(!app) return; let q=0;
+  new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; abbrMark(app); }); }).observe(app,{childList:true,subtree:true}); abbrMark(app); })();
 
 /* ===== Tägliche Einheit „Heute“: mischt Wiederholung, Neues, Zuordnen und Prüfungsformat (Spacing und Interleaving) ===== */
 const sessKey=()=>dayKey(Date.now())+":"+state.course;
@@ -3131,14 +3410,16 @@ function runStep(){
 }
 /* Schritt überspringen: eine laufende Mini-Simulation wird verworfen, nichts wird gewertet */
 function dropQuiz(){ if(quiz&&quiz.running){ clearInterval(timerId); } quiz=null; }
-function sessNext(){ if(!sess) return; dropQuiz(); sess.i++; runStep(); }
+/* done = Schritt bis zur Abschlussseite bearbeitet (bzw. gespeichert); „Nächster Schritt“ oben zählt als übersprungen */
+function sessNext(done){ if(!sess) return; dropQuiz(); (sess.done=sess.done||[])[sess.i]=done===true; sess.i++; runStep(); }
 function endSession(){ dropQuiz(); sess=null; practice=null; cards=null; who=null; write=null; view="home"; render(); window.scrollTo(0,0); }
 function finishSession(){
   dropQuiz();
-  const min=Math.max(1,Math.round((Date.now()-sess.t0)/60000)); state.sessions[sessKey()]=min; save();
-  sess=null; practice=null; cards=null; who=null; write=null; sessMin=min; view="sessdone"; render(); window.scrollTo(0,0);
+  const min=Math.max(1,Math.round((Date.now()-sess.t0)/60000)), n=sess.steps.length, d=(sess.done||[]).filter(Boolean).length;
+  if(d===n){ state.sessions[sessKey()]=min; save(); }
+  sess=null; practice=null; cards=null; who=null; write=null; sessMin=min; sessDone={d,n}; view="sessdone"; render(); window.scrollTo(0,0);
 }
-let sessMin=0;
+let sessMin=0, sessDone={d:0,n:0};
 
 /* ================= Gemeinsame Bausteine (wie status.js der modularen Apps, angepasst an diese Einzeldatei) =================
    Hochgeladen-Übersicht, Erledigt-Liste, Motivationssatz, Claude-Brücke, Abstände vor der Prüfung. Regeln: CLAUDE.md. */
@@ -3275,7 +3556,7 @@ new MutationObserver(()=>focusBar()).observe(document.getElementById("app"),{chi
 document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!document.body.classList.contains("fbon")) return;
   const a=document.activeElement; if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; const x=document.getElementById("fx"); if(x){ e.preventDefault(); x.click(); } });
 
-const BRUECKE=/*BRUECKE*/[{"d": "2026-12-03", "a": "W&G I", "w": "Update Sozialstruktur Sitzung 5 „Industrielle Beziehungen“ (45 Fragen, 23 Karten, 10 Wer sagt das?), 6 „Fertilität & Familie“ (45 Fragen, 21 Karten, 10 Wer) und 7 „Mortalität & Gesundheit“ (38 Fragen, 17 Karten, 8 Wer); alle Grafikfolien gedeutet und als Ergänzung markiert, Rechenfragen zu Lohnstückkosten, Grundformel und Lebenserwartung, Zuordnen-Fragen, je Sitzung „Alle genannten“ und Verbindungsfragen zu Sitzung 4–6; richtige Antwort bei keiner der 119 Auswahlfragen die längste; neue `werListe`-Gruppen `tarif`, `funktion`, `begriff`, `these`, `faktor`; Sitzung 4 war schon drin", "y": "Talib hat die Folien von Sitzung 4–7 geschickt"}, {"d": "2026-12-03", "a": "W&G I", "w": "Seitentitel „Lern-App Wirtschaft & Gesellschaft I“ → „W&G I“ (wie Symbolname und Manifest), damit der Browser-Tab so kurz heißt wie bei den anderen Apps", "y": "Talib: Tab hieß „Lern-A…“, die anderen zeigen den Fachnamen"}, {"d": "2026-12-03", "a": "Politik I, Wirtschaft II, W&G I", "w": "Übernommen aus BiWi II: „Runde gedeckelt“ (je Karte höchstens zweimal, insgesamt höchstens die Hälfte der Runde, Zähler wächst nicht) und „Lernen im Spiel“ (neue Karten erst kennenlernen ohne Bewertung, dann Abfrage; „Mehr dazu in der Lektion“ als Blatt; neue Karten auch ohne gelesene Lektion der Reihe nach, in Politik I bleiben Fragen, Gliederung und Alles aufschreiben bei begonnenen Sitzungen); W&G I ohne „Mehr dazu“ (keine Lektionen), Abfrage und Wiederholung dort vier Karten später wie bisher; Muster in BiWi II freigegeben", "y": "Talib: „passt“, beide Muster in alle Apps"}, {"d": "2026-11-17", "a": "W&G I", "w": "Sozialstruktur auf das Klausurformat geschärft: 66 Fragen mit erfundenen oder zu leichten falschen Antworten auf „knapp daneben“ umgeschrieben (IDs gleich), 33 neue Fragen (je Sitzung „Alle/Keine der genannten“ als richtige Antwort, Kombinationsfragen wie Beispielfrage 4, Verbindungsfragen, Deutung von Grafiken und Bildfolien), 10 Karten zu vermutlich mündlichen Inhalten als „Ergänzung“ markiert, soz2-k09 (Frameselektion) erstmals mit Inhalt; Unterlagen nach Vorlesungsplan (`SOZ_PLAN`)", "y": "Talib kann die Vorlesung nicht besuchen; „Alle/Keine“ war fast nie richtig, viele Ablenker verrieten sich"}, {"d": "2026-11-17", "a": "W&G I", "w": "Sozialstruktur Sitzung 3 „Soziale Ungleichheit und Sozialpolitik“ (42 Klausurfragen, 25 Karten, 11 Wer sagt das?) und Sitzung 4 „Sozialversicherungen“ (48 Klausurfragen, 24 Karten, 12 Wer sagt das?) eingebaut; Sitzung 4 aus der korrigierten Fassung (Bemessungsgrenzen 2026), neue `werListe`-Gruppen `ordnung`, `regime`, `prinzip`, `zweig`; Antwortlängen ausgeglichen", "y": "Folien lagen seit 10.11. im Projekt, Sitzung 4 wurde korrigiert neu hochgeladen"}, {"d": "2026-11-16", "a": "W&G I", "w": "Ökonomisches Denken ohne Lernen (`OD_KI` in der `index.html`): keine Tageseinheit, Übersicht zeigt nur Quiz-Stand mit Punkten und den Ablauf mit Claude, App startet auf Sozialstruktur; Karten und Fragen bleiben unter Üben", "y": "KI ist bei den Quizzen laut Talib erlaubt, der Stoff kommt in keiner Klausur vor (Erlinghagen prüft nur seine Vorlesung); Quiz 1 mit Claude 12/12"}]/*BRUECKE-ENDE*/;
+const BRUECKE=/*BRUECKE*/[{"d": "2026-12-03", "a": "W&G I", "w": "Übernommen aus BiWi II (Muster in W&G I gezeigt und freigegeben): Karten-Bedienung (Tippen dreht auch neben der Karte, Wischen bewertet nur aufgedeckt, auch neben der Karte, Schwung, rotes Kopfschütteln, auf Touch ohne Knöpfe, keine Hinweistexte, Link „Tippen“ weg), ruhige Ansicht (Karte auf dem iPad mittig, Lernstand als Punkte `lvlDots`, Etikett „neu“, „Zurück“ als Wort, i-Symbol als SVG), Beispielzeilen abgesetzt (`EXRE`/`exHTML` in `richText`), Auswahlkarten (`qcRender`, `renderPracticeQC`) für Single-Choice-Fragen (richtig/falsch mit Wischen) und Wer sagt das? (Mehrfachauswahl, Zuordnen, Rechnen und Probeklausur unverändert), Abkürzungen zum Antippen (33 Kürzel wie GKV, GRV, FTV, EPL, ZZ/FZ), Tageseinheit ehrlich (`sessNext(done)`, „Nächster Schritt“ oben nur als Text), Platte „Heute“ ganz antippbar; Karten nach Lernprinzip 10: die 38 längsten geprüft, 14 in Leitwort-Zeilen oder mit Anzahl vorne, soz2-k07 geteilt (neu soz2-k25), 7 Beispielzeilen; Alles aufschreiben passt nicht (Single Choice)", "y": "Talib: die neuen Funktionen der drei anderen Apps fehlten in W&G I"}, {"d": "2026-12-03", "a": "W&G I", "w": "Update Sozialstruktur Sitzung 5 „Industrielle Beziehungen“ (45 Fragen, 23 Karten, 10 Wer sagt das?), 6 „Fertilität & Familie“ (45 Fragen, 21 Karten, 10 Wer) und 7 „Mortalität & Gesundheit“ (38 Fragen, 17 Karten, 8 Wer); alle Grafikfolien gedeutet und als Ergänzung markiert, Rechenfragen zu Lohnstückkosten, Grundformel und Lebenserwartung, Zuordnen-Fragen, je Sitzung „Alle genannten“ und Verbindungsfragen zu Sitzung 4–6; richtige Antwort bei keiner der 119 Auswahlfragen die längste; neue `werListe`-Gruppen `tarif`, `funktion`, `begriff`, `these`, `faktor`; Sitzung 4 war schon drin", "y": "Talib hat die Folien von Sitzung 4–7 geschickt"}, {"d": "2026-12-03", "a": "W&G I", "w": "Seitentitel „Lern-App Wirtschaft & Gesellschaft I“ → „W&G I“ (wie Symbolname und Manifest), damit der Browser-Tab so kurz heißt wie bei den anderen Apps", "y": "Talib: Tab hieß „Lern-A…“, die anderen zeigen den Fachnamen"}, {"d": "2026-12-03", "a": "Politik I, Wirtschaft II, W&G I", "w": "Übernommen aus BiWi II: „Runde gedeckelt“ (je Karte höchstens zweimal, insgesamt höchstens die Hälfte der Runde, Zähler wächst nicht) und „Lernen im Spiel“ (neue Karten erst kennenlernen ohne Bewertung, dann Abfrage; „Mehr dazu in der Lektion“ als Blatt; neue Karten auch ohne gelesene Lektion der Reihe nach, in Politik I bleiben Fragen, Gliederung und Alles aufschreiben bei begonnenen Sitzungen); W&G I ohne „Mehr dazu“ (keine Lektionen), Abfrage und Wiederholung dort vier Karten später wie bisher; Muster in BiWi II freigegeben", "y": "Talib: „passt“, beide Muster in alle Apps"}, {"d": "2026-11-17", "a": "W&G I", "w": "Sozialstruktur auf das Klausurformat geschärft: 66 Fragen mit erfundenen oder zu leichten falschen Antworten auf „knapp daneben“ umgeschrieben (IDs gleich), 33 neue Fragen (je Sitzung „Alle/Keine der genannten“ als richtige Antwort, Kombinationsfragen wie Beispielfrage 4, Verbindungsfragen, Deutung von Grafiken und Bildfolien), 10 Karten zu vermutlich mündlichen Inhalten als „Ergänzung“ markiert, soz2-k09 (Frameselektion) erstmals mit Inhalt; Unterlagen nach Vorlesungsplan (`SOZ_PLAN`)", "y": "Talib kann die Vorlesung nicht besuchen; „Alle/Keine“ war fast nie richtig, viele Ablenker verrieten sich"}, {"d": "2026-11-17", "a": "W&G I", "w": "Sozialstruktur Sitzung 3 „Soziale Ungleichheit und Sozialpolitik“ (42 Klausurfragen, 25 Karten, 11 Wer sagt das?) und Sitzung 4 „Sozialversicherungen“ (48 Klausurfragen, 24 Karten, 12 Wer sagt das?) eingebaut; Sitzung 4 aus der korrigierten Fassung (Bemessungsgrenzen 2026), neue `werListe`-Gruppen `ordnung`, `regime`, `prinzip`, `zweig`; Antwortlängen ausgeglichen", "y": "Folien lagen seit 10.11. im Projekt, Sitzung 4 wurde korrigiert neu hochgeladen"}]/*BRUECKE-ENDE*/;
 function bridgeBlock(){
   if(!BRUECKE.length) return "";
   const f=s=>{ const [y,m,d]=s.split("-"); return +d+"."+(+m)+"."; };
@@ -3311,6 +3592,9 @@ document.addEventListener("keydown",e=>{
 });
 
 function renderSessDone(){
+  if(sessDone.d<sessDone.n){ $("#app").innerHTML=`<p class="eyebrow">Heute</p><h1>${sessDone.d?"Noch nicht ganz":"Nichts bearbeitet"}</h1><div class="block"><p>${sessDone.d} von ${sessDone.n} Schritten bearbeitet.</p>
+    <p class="small muted">Übersprungenes zählt nicht als gelernt und steht weiter unter „Heute“.</p>
+    <button class="btn" id="sdHome">Zur Übersicht</button></div>`; $("#sdHome").onclick=()=>go("home"); return; }
   $("#app").innerHTML=`<p class="eyebrow">Heute</p><h1>Geschafft</h1><div class="block"><p>Deine Einheit ist fertig, etwa ${sessMin}&nbsp;Minuten.</p>
     <p class="small muted">Morgen stellt die App eine neue Einheit zusammen. Was du heute nicht sicher wusstest, ist dann wieder dabei.${new Date().getHours()>=18?" Abends gelernt? Dann mach morgen früh kurz die fälligen Karten: Mit Schlaf zwischen zwei Runden sitzt der Stoff schneller und länger.":""}</p>
     <button class="btn" id="sdHome">Zur Übersicht</button></div>`;
@@ -3321,12 +3605,12 @@ function updateSessBar(){
   if(!sess||!sess.steps[sess.i]){ b.hidden=true; b.innerHTML=""; return; }
   const s=sess.steps[sess.i];
   b.hidden=false;
-  b.innerHTML=`<div class="sbin"><span class="sbt"><b>Heute ${sess.i+1}/${sess.steps.length}</b> · ${esc(s.t)}</span><button class="btn small" id="sbNext">${sess.i<sess.steps.length-1?"Nächster Schritt":"Abschließen"}</button><button class="btn ghost small" id="sbEnd" aria-label="Einheit beenden">✕</button></div>
+  b.innerHTML=`<div class="sbin"><span class="sbt"><b>Heute ${sess.i+1}/${sess.steps.length}</b> · ${esc(s.t)}</span><button class="btn ghost small" id="sbNext">${sess.i<sess.steps.length-1?"Nächster Schritt":"Abschließen"}</button><button class="btn ghost small" id="sbEnd" aria-label="Einheit beenden">✕</button></div>
     <div class="steps" aria-hidden="true">${sess.steps.map((_,i)=>`<i class="${i<=sess.i?"on":""}"></i>`).join("")}</div>`;
-  $("#sbNext").onclick=sessNext; $("#sbEnd").onclick=endSession;
+  $("#sbNext").onclick=()=>sessNext(false); $("#sbEnd").onclick=endSession;
 }
 const sessBtn=()=>`<button class="btn" id="sessGo">${sess&&sess.i<sess.steps.length-1?"Weiter zum nächsten Schritt":"Einheit abschließen"}</button>`;
-document.addEventListener("click",e=>{ if(e.target.closest("#sessGo")) sessNext(); });
+document.addEventListener("click",e=>{ if(e.target.closest("#sessGo")) sessNext(true); });
 function todayBlock(){
   if(sess) return `<div class="block today"><p class="eyebrow">Heute</p><h2>Einheit läuft</h2><p class="small muted">Schritt ${sess.i+1} von ${sess.steps.length}: ${esc(sess.steps[sess.i]?sess.steps[sess.i].t:"")}</p><button class="btn" id="goSess">Fortsetzen</button></div>`;
   const S=planToday(); if(!S.length) return "";
@@ -3336,7 +3620,8 @@ function todayBlock(){
     <ol class="plan">${S.map(x=>`<li><b>${esc(x.t)}</b><span>${inl(x.d)}</span></li>`).join("")}</ol>
     <button class="btn" id="goSess">${done?"Noch eine Runde":"Starten"}</button></div>`;
 }
-function bindToday(){ const b=$("#goSess"); if(b) b.onclick=()=>{ if(sess) runStep(); else startSession(); }; }
+function bindToday(){ const b=$("#goSess"); if(b) b.onclick=()=>{ if(sess) runStep(); else startSession(); };
+  const td=$(".block.today"); if(td&&b) td.onclick=e=>{ if(e.target.closest("a,button,abbr")) return; b.click(); }; }
 
 /* ===== Termine und Schwachstellen (Statistik) ===== */
 const isoTs=iso=>{ const [y,m,d]=iso.split("-").map(Number); return new Date(y,m-1,d).getTime(); };
@@ -3567,7 +3852,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="2396a76293ea", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="d55a4ad1eab6", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }
