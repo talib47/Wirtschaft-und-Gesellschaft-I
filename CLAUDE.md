@@ -143,6 +143,7 @@ Stand der Recherche vom 04.11.2026. Jede App folgt diesen Regeln. Wer davon abwe
 
 Neueste oben. Format: `- JJJJ-MM-TT · App(s) · Chat · Was · Warum`. Der Block „Claude-Brücke“ in der App zeigt die letzten Einträge, die die App betreffen.
 
+- 2026-12-25 · BiWi II · Projekt BiWi II · PDFs schärfer: feste TrueType-Schnitte in `tools/schrift/` statt System- und variabler Schrift (sonst bettet Chromium Type 3 ein), genaue Buchstabenabstände (`--font-render-hinting=none`), Dateien kleiner; `tools/pdf.py` warnt bei Type 3 · Talib: Auflösung wirkte nicht gut
 - 2026-12-25 · BiWi II · Projekt BiWi II · Dezentes Download-Symbol rechts neben jedem Kapitel im Lernpfad: öffnet ein Blatt mit Paukzettel, Ausführlich und Text für NotebookLM (`showExportSheet` in `src/export.js`, dieselbe Liste wie im Kapitel) · Talib will direkt von der Startseite herunterladen
 - 2026-12-25 · BiWi II · Projekt BiWi II · Paukzettel mit Farbe und Luft: je Thema eine Farbe (Register am Rand, Nummern, Schlüsselwörter, Namen), feste Abstände (17 pt zwischen Themen, 11 pt zwischen Zeilen, 2 pt in Listen; `PCSS` in `tools/pdf.py`) · Talib: mehr Farbe, mehr auf Abstände achten
 - 2026-12-25 · BiWi II · Projekt BiWi II · Paukzettel nach festen Mustern (Form verrät die Art der Antwort: `seq`, `stair`, `set`, `dir`, `pair` in `src/pauk.js`), Seite ganz genutzt, Namen wie Bloom und Weinert dezent farbig, Eselsbrücke unter dem Stichwort · Talib: Platz sinnvoller nutzen, Schritte untereinander, gehirnschonend, Namen hervorheben
