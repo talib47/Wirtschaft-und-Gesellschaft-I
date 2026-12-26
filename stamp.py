@@ -17,7 +17,7 @@ try:
     m=re.match(r'^- (\d{4}-\d\d-\d\d) · (.+?) · (.+?) · (.+?) · (.+)$',l.strip())
     if m and ('W&G I' in m.group(2) or m.group(2)=='alle'): log.append({'d':m.group(1),'a':m.group(2),'w':m.group(4),'y':m.group(5)})
 except Exception as e: print('Brücke:',e)
-s=re.sub(r'/\*BRUECKE\*/.*?/\*BRUECKE-ENDE\*/', lambda _: '/*BRUECKE*/'+json.dumps(log[:6],ensure_ascii=False)+'/*BRUECKE-ENDE*/', s, flags=re.S)
+s=re.sub(r'/\*BRUECKE\*/.*?/\*BRUECKE-ENDE\*/', lambda _: '/*BRUECKE*/'+json.dumps(log[:14],ensure_ascii=False)+'/*BRUECKE-ENDE*/', s, flags=re.S)
 ver=hashlib.sha1(s.encode('utf-8')).hexdigest()[:12]
 s=s.replace('__APPVER__',ver)
 open(p,'w',encoding='utf-8').write(s)
