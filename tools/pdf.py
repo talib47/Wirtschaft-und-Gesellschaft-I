@@ -76,10 +76,10 @@ def antwort(r):
     if t=='pair': return f'<div class="pair"><span>{a[0]}</span><span>{a[1]}</span></div>'
     sys.exit('Unbekanntes Muster: '+t)
 
-JS="""()=>PDF_S.map(s=>{ const K=n=>BASE_SOZ.karten.find(c=>c.id===`soz${s}-k${String(n).padStart(2,'0')}`), used=new Set(THEO[s].g.flatMap(g=>g[2]));
+JS="""()=>PDF_S.map(s=>{ const I=n=>typeof n==='string'?n:`soz${s}-k${String(n).padStart(2,'0')}`, K=n=>BASE_SOZ.karten.find(c=>c.id===I(n)), used=new Set(THEO[s].g.flatMap(g=>g[2]).map(I));
   const Q=BASE_SOZ.fragen.filter(q=>q.s==s&&(!q.typ||q.typ==='sc')&&!q.fix&&q.e&&!/klausurrelevant|Literatur/.test(q.q)), st=Q.length/8;
   return {no:s,t:sitName(s),i:THEO[s].i,pauk:paukName(s),aus:pdfName(s),
-   offen:BASE_SOZ.karten.filter(c=>c.s==s&&!used.has(+c.id.split('-k')[1])).map(c=>c.id+' '+c.f), fehlt:[...used].filter(n=>!K(n)),
+   offen:BASE_SOZ.karten.filter(c=>c.s==s&&!used.has(c.id)).map(c=>c.id+' '+c.f), fehlt:[...used].filter(n=>!K(n)),
    g:THEO[s].g.map(([t,p,L])=>[t,p,L.map(K).filter(Boolean).map(c=>({f:inl(c.f),erg:/^Ergänzung/.test(c.ctx),b:richText(c.b),i:infoHTML(c.i)}))]),
    q:[...Array(8)].map((_,i)=>Q[Math.floor(i*st)]).map(q=>({q:inl(q.q),a:inl(q.o[q.a||0]),e:/(^|\\n)\\$ /.test(q.e)?richText(q.e):inl(q.e)})),
    P:PAUK[s].map(([t,R])=>[t,R.map(r=>({...r,c:inl(r.c),a:Array.isArray(r.a)?r.a.map(inl):inl(r.a)}))])}; })"""
