@@ -526,6 +526,18 @@ body.fbon .etop{top:calc(52px + env(safe-area-inset-top,0px))}
 .upl .upl-how{margin:14px 0 0}
 .upl .upl-go{margin:12px 0 0;width:100%}
 /*DESIGN-ENDE*/
+/* Verdreht: Bild mit Richtung und Trick (aus BiWi II) */
+.drh p.drt,.kzwhy .drh p.drt{margin:14px 0 10px}
+.ctop+.swipewrap{margin-top:12px}
+/* Vergleich zweier Begriffe: auch auf dem Handy echte Spalten, damit die Titel nicht in jeder Zeile stehen (wie cb-tbl in BiWi II) */
+@media (max-width:520px){ .cmp.duo{font-size:.9rem}.cmp.duo th,.cmp.duo td{padding:9px 10px 9px 0}.cmp.duo tr>*:last-child{padding-right:0}.cmp.duo tbody th{font-size:.8rem;font-weight:500;color:var(--muted)}.cmp.duo thead th{font-size:.92rem;color:var(--ink,inherit)} }
+.drh{margin-top:16px;max-width:62ch}.drh>p{margin:12px 0 0}
+.drr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.drb{flex:1 1 9rem;display:flex;flex-direction:column;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.drb b{font-size:1.05rem}.drb i{font-style:normal;color:var(--muted);font-size:.92rem}
+.dra{color:var(--accent);font-weight:650;font-size:.92rem;max-width:8rem;text-align:center}
+@media (max-width:520px){ .drr{flex-direction:column;align-items:stretch}.drb{flex:none}.dra{max-width:none} }
+
 </style>
 <style>
 /* W&G I: Anpassungen der älteren Einzeldatei an das gemeinsame Design */
@@ -2377,7 +2389,7 @@ const BASE_SOZ = {
     {id:"soz1-k04",s:1,ctx:"Wie man in der Sozialstrukturanalyse argumentiert",f:"Goldene Regel",b:"Keine Argumentation mit Einzelfällen!\n> Unzulässig: „Raucher sterben nicht früher“, weil Helmut Schmidt (ca. 40 Zigaretten am Tag) 96 wurde.\n> Zulässig: Überlebensraten britischer Ärzte, Raucher vs. Nichtraucher (Doll et al. 2004)."},
     {id:"soz1-k05",s:1,ctx:"Was meint „Sozialstruktur“?",f:"Wie entsteht Sozialstruktur? Die fünf Merkmale",b:"- von Menschen gemacht: Grundlage **und** Ergebnis menschlichen Handelns\n- entsteht durch bewusst oder unbewusst geschaffene, dauerhafte, durchsetzbare Regeln\n- Regeln steuern, ordnen und stabilisieren soziale Prozesse\n- begrenzte Reichweite, historisch und kulturell wandelbar\n- Bestand und Wandel hängen von der Verteilung von Ressourcen (Macht) ab"},
     {id:"soz1-k06",s:1,ctx:"Faktor 1 von 3",f:"Restriktionen",b:"Beschränkungen des individuellen Handlungsspielraums.\n- können enger oder weiter sein\nNatürlich: z. B. Schwerkraft, Klima\nSozial: soziale Regeln, also Normen und Gesetze",i:"Restriktion: von lateinisch restringere, „zurückbinden, einschränken“."},
-    {id:"soz1-k07",s:1,ctx:"Faktor 2 von 3",f:"Ressourcen",b:"- mehr (weniger) Ressourcen = mehr (weniger) Macht\n- Restriktionen wirken **in Kombination** mit Ressourcen auf den Handlungsspielraum"},
+    {id:"soz1-k07",s:1,ctx:"Faktor 2 von 3",f:"Ressourcen",b:"- mehr (weniger) Ressourcen = mehr (weniger) Macht\n- Restriktionen wirken **in Kombination** mit Ressourcen auf den Handlungsspielraum\nBeispiel: Die gleiche Mieterhöhung trifft alle (Restriktion). Wer viel verdient, bleibt wohnen, wer wenig hat, muss umziehen (Ressource)."},
     {id:"soz1-k08",s:1,ctx:"Faktor 3 von 3",f:"Lebensverlaufsansatz: drei Wechselwirkungen",b:"1. Zwischen Lebensbereichen: Berufliche Entscheidungen fallen im Kontext familialer Entscheidungen.\n2. Vorher-nachher: Frühere Erfahrungen strukturieren aktuelles Verhalten (frühere Arbeitslosigkeit → Angst vor Jobverlust).\n3. Mit dem Verhalten anderer („linked lives“): Eine Partnerschaft besteht nur, wenn beide zustimmen.",i:"Interdependenz: wechselseitige Abhängigkeit.\nLinked lives: englisch für „verbundene Leben“."},
     {id:"soz1-k09",s:1,ctx:"Die drei generellen Faktoren",f:"Drei Faktoren der Sozialstrukturanalyse",b:"1. Restriktionen\n2. Ressourcen\n3. Lebensverlauf",i:"Eselsbrücke: „R-R-L“: Was darf ich? Was habe ich? Was habe ich schon erlebt?"},
     {id:"soz1-k10",s:1,ctx:"Was meint „Sozialordnung“?",f:"Sozialordnung",b:"Gesellschaften müssen festlegen:\n- Verhaltensregeln („Spielregeln“)\n- Kriterien der Ressourcenverteilung\nDie Sozialordnung soll sorgen für:\nEffizienz: keine Ressourcen verschwenden\nGerechtigkeit: Ressourcen gerecht verteilen"},
@@ -2388,11 +2400,11 @@ const BASE_SOZ = {
     {id:"soz1-k15",s:1,ctx:"Deutschland im 19. Jahrhundert",f:"Voraussetzungen der Industrialisierung",b:"- Aufhebung feudaler Abhängigkeiten („Bauernbefreiung“)\n- Berufs- und Niederlassungsfreiheit, mehr Mobilität\n- Bevölkerungswachstum\n- steigender Bildungsstand\n- Trennung von Arbeits- und Wohnort, Wandel der Familie\n- (späte) Nationalstaatsgründung bzw. Zollunion\n- (späte) Demokratisierung, Sozialversicherungen"},
     {id:"soz1-k16",s:1,ctx:"Ursprung der Sozialstrukturanalyse",f:"Modernisierung",b:"1. (vormoderne) Agrargesellschaft\n2. (moderne) Industriegesellschaft\n3. (postmoderne?) Dienstleistungsgesellschaft (?)\nSpätestens seit dem 19. Jh. ändert sich die Sozialstruktur grundlegend.\nOffene Frage: Wie beschreibt man die (post-)moderne Gesellschaft am besten?"},
     {id:"soz1-k17",s:1,ctx:"Traditionelle Sozialstrukturanalyse",f:"Karl Marx (1818–1883): Klassengesellschaft",b:"Hintergrund: Industrialisierung, wenige wohlhabende Fabrikanten, viele arme Arbeiter.\n- **eine** Ungleichheitsdimension: Besitz von Produktionsmitteln („Kapital“)\n- zwei Klassen: Bourgeoisie vs. Proletariat\n- Arbeiter müssen ihre Arbeitskraft verkaufen, werden ausgebeutet, sind fremdbestimmt\n- Klassen stehen sich antagonistisch gegenüber (Klassenkonflikt)",i:"Bourgeoisie: französisch „Bürgertum“.\nProletariat: von lateinisch proles, „Nachkommen“; die Ärmsten besaßen nur ihre Kinder.\nAntagonistisch: unversöhnlich gegensätzlich."},
-    {id:"soz1-k18",s:1,ctx:"Traditionelle Sozialstrukturanalyse",f:"Max Weber (1864–1920)",b:"**Drei** Ungleichheitsdimensionen:\nKlasse: Besitz von Kapital und Wissen\nStand: Grad des sozialen Prestiges (Ansehen)\nPartei: Potenzial, Gruppeninteressen zu organisieren (soziale Konfliktfähigkeit)",i:"Eselsbrücke: Marx zählt eins, Weber zählt drei."},
+    {id:"soz1-k18",s:1,ctx:"Traditionelle Sozialstrukturanalyse",f:"Max Weber (1864–1920)",b:"**Drei** Ungleichheitsdimensionen:\nKlasse: Besitz von Kapital und Wissen\nStand: Grad des sozialen Prestiges (Ansehen)\nPartei: Potenzial, Gruppeninteressen zu organisieren (soziale Konfliktfähigkeit)\nBeispiel: Ein Pfarrer verdient wenig (Klasse), ist aber angesehen (Stand). Streikende Lokführer setzen gemeinsam etwas durch (Partei).",i:"Eselsbrücke: Marx zählt eins, Weber zählt drei."},
     {id:"soz1-k19",s:1,ctx:"Traditionelle Sozialstrukturanalyse",f:"Schichtmodelle",b:"| Modell | Bezug\n| Bolte-Zwiebel (Bolte/Kappe/Neidhardt 1967) | Westdeutschland, 1960er\n| Haus-Modell von Dahrendorf (1965) | Westdeutschland, 1960er\n| Haus-Modell (Geißler 2008) | Deutschland, 2000"},
-    {id:"soz1-k20",s:1,ctx:"Traditionelle Sozialstrukturanalyse",f:"Grenzen von Klassen- und Schichtmodellen",b:"- nur **vertikale** Ungleichheit: Beruf, Qualifikation, ökonomische Lage\n- **horizontale** Ungleichheit fehlt: Geschlecht, Alter, Generation, Region\n- Mentalitäten und Lebensstile innerhalb von Klassen/Schichten kaum berücksichtigt\nDaher seit den 1970er/80er Jahren: Lebenslage – Lebensstil – Milieu.",i:"Vertikal: oben und unten. Horizontal: nebeneinander, ohne Rangfolge."},
-    {id:"soz1-k21",s:1,ctx:"Zwei Strömungen der Sozialstrukturanalyse",f:"Traditionelle vs. Neue Sozialstrukturanalyse",b:"| | Traditionell | Neu\n| Zentral | Großgruppen (Klassen, Schichten, Lebenslagen) | Indikatoren (Alter, Bildung, Geschlecht), die individuelles Handeln strukturieren\n| Prämisse | Handeln ist Produkt gesellschaftlicher Strukturen | gesellschaftliches Handeln ist Produkt strukturierten individuellen Handelns",i:"Prämisse: Grundannahme, von der man ausgeht."},
-    {id:"soz1-k22",s:1,ctx:"Handlungstheoretische Kontroverse",f:"Homo sociologicus vs. Homo oeconomicus",b:"| | Homo sociologicus | Homo oeconomicus\n| Bild | „Rädchen im Getriebe“ | „seines Glückes Schmied“\n| Mensch | Spielball sozialer Gegebenheiten | vollkommen rationaler Akteur\n| Position | durch Rollenerwartungen | durch Talent und Präferenzen\n| Sozialstruktur | reproduziert sich selbst bzw. wird von Eliten bestimmt | ergibt sich aus freien Handlungen\nBeide sind Pole eines **idealtypischen Kontinuums**.",i:"Idealtypisch: gedanklich zugespitzt, in Reinform kommt das in der Wirklichkeit nicht vor."},
+    {id:"soz1-k20",s:1,ctx:"Traditionelle Sozialstrukturanalyse",f:"Grenzen von Klassen- und Schichtmodellen",b:"- nur **vertikale** Ungleichheit: Beruf, Qualifikation, ökonomische Lage\n- **horizontale** Ungleichheit fehlt: Geschlecht, Alter, Generation, Region\n- Mentalitäten und Lebensstile innerhalb von Klassen/Schichten kaum berücksichtigt\nDaher seit den 1970er/80er Jahren: Lebenslage – Lebensstil – Milieu.\nBeispiel: Zwei Lehrkräfte, gleiche Schicht. Dass die eine auf dem Land lebt und die andere in Duisburg, sieht das Modell nicht.",i:"Vertikal: oben und unten. Horizontal: nebeneinander, ohne Rangfolge."},
+    {id:"soz1-k21",s:1,ctx:"Zwei Strömungen der Sozialstrukturanalyse",f:"Traditionelle vs. Neue Sozialstrukturanalyse",b:"| | Traditionell | Neu\n| Zentral | Großgruppen (Klassen, Schichten, Lebenslagen) | Indikatoren (Alter, Bildung, Geschlecht), die individuelles Handeln strukturieren\n| Prämisse | Handeln ist Produkt gesellschaftlicher Strukturen | gesellschaftliches Handeln ist Produkt strukturierten individuellen Handelns\nBeispiel traditionell: Arbeiterkinder studieren seltener, weil sie zur Arbeiterschicht gehören.\nBeispiel neu: Wer wenig Geld und keine studierten Eltern hat, schätzt ein Studium riskanter ein und entscheidet sich öfter dagegen.",i:"Prämisse: Grundannahme, von der man ausgeht."},
+    {id:"soz1-k22",s:1,ctx:"Handlungstheoretische Kontroverse",f:"Homo sociologicus vs. Homo oeconomicus",b:"| | Homo sociologicus | Homo oeconomicus\n| Bild | „Rädchen im Getriebe“ | „seines Glückes Schmied“\n| Mensch | Spielball sozialer Gegebenheiten | vollkommen rationaler Akteur\n| Position | durch Rollenerwartungen | durch Talent und Präferenzen\n| Sozialstruktur | reproduziert sich selbst bzw. wird von Eliten bestimmt | ergibt sich aus freien Handlungen\nBeide sind Pole eines **idealtypischen Kontinuums**.\nBeispiel Homo sociologicus: Sie wird Ärztin, weil die Familie es erwartet.\nBeispiel Homo oeconomicus: Sie wird Ärztin, weil es sich für sie am meisten lohnt.",i:"Idealtypisch: gedanklich zugespitzt, in Reinform kommt das in der Wirklichkeit nicht vor."},
     {id:"soz1-k23",s:1,ctx:"Handlungstheoretische Kontroverse",f:"Einordnung auf dem Kontinuum",b:"Von gruppenzentriert nach akteurszentriert:\n1. Traditionelle Sozialstrukturanalyse (Klasse, Schicht, Lebenslage, Lebensstil, Milieu)\n2. Neue Sozialstrukturanalyse\n3. Neoklassische bzw. neoliberale Ökonomie"},
     {id:"soz1-k24",s:1,ctx:"Organisatorisches",f:"Was ist klausurrelevant?",b:"Vor allem die Ausführungen in der Vorlesung und die Folien.\nDringend empfohlen: parallel das Lehrbuch Erlinghagen & Hank (2018), Neue Sozialstrukturanalyse (zu Sitzung 1: Kapitel 1, S. 13–28)."},
     {id:"soz2-k01",s:2,ctx:"Handlungstheoretische Grundlagen",f:"Menschenbild in Handlungstheorien",b:"Jede Handlungstheorie hat basale Grundannahmen, z. B. ihr Menschenbild.\nIdealtypisch zwei konkurrierende Menschenbilder an den Enden eines Kontinuums:\n| | Homo Sociologicus | Homo Oeconomicus\n| Bild | „Rädchen im Getriebe“ | „seines Glückes Schmied“"},
@@ -2543,7 +2555,7 @@ const BASE_SOZ = {
     {id:"soz8-k03",s:8,ctx:"Wanderungen: Grundlagen",f:"Drei Ressourcen bei der Wanderungsentscheidung",b:"Ökonomisches Kapital: Geld für **Umzugskosten** und Überbrückung bis zur neuen Stelle\nHumankapital: Wissen über **Zuwanderungsgesetze** und Zielregionen\nSozialkapital: Verwandte und Bekannte am Herkunfts- oder Zielort"},
     {id:"soz8-k04",s:8,ctx:"Wanderungen: Grundlagen",f:"Kettenmigration",b:"Was: Frühere Migranten ziehen weitere Verwandte und Bekannte nach\nWarum: **Sozialkapital** am Zielort hilft emotional und praktisch\nBeispiel: Der Onkel in Duisburg besorgt Wohnung und erste Arbeit, die Familie folgt."},
     {id:"soz8-k05",s:8,ctx:"Wanderungen: Grundlagen",f:"Vier Restriktionen bei der Wanderungsentscheidung",b:"1. **Soziale**: familiale Verpflichtungen, Arbeitsmarktlage\n2. **Physische**: Entfernung\n3. **Rechtliche**: Zuwanderungsgesetze, Abwanderungsverbote\n4. **Infrastruktur**: Transporttechnologie, Schlepperbanden"},
-    {id:"soz8-k06",s:8,ctx:"Wanderungen: Grundlagen",f:"Push- und Pull-Faktoren",b:"| | Push (drückt weg) | Pull (zieht an)\n| wo | Herkunftsland | Zielland\n| z. B. | Arbeitslosigkeit, niedrige Löhne, Krieg, Vertreibung, Diskriminierung | Arbeitsplätze, höhere Löhne, Familienzusammenführung",i:"Zusatz der Folie: Oft entscheiden Familien bzw. Haushalte gemeinsam."},
+    {id:"soz8-k06",s:8,ctx:"Wanderungen: Grundlagen",f:"Push- und Pull-Faktoren",b:"| | Push (drückt weg) | Pull (zieht an)\n| wo | Herkunftsland | Zielland\n| Beispiele | Arbeitslosigkeit, niedrige Löhne, Krieg, Vertreibung, Diskriminierung | Arbeitsplätze, höhere Löhne, Familienzusammenführung",i:"Zusatz der Folie: Oft entscheiden Familien bzw. Haushalte gemeinsam."},
     {id:"soz8-k07",s:8,ctx:"Wanderungen: Grundlagen",f:"Modell des Migrationsprozesses",b:"1. Entscheidung: **Auswanderung** oder Verbleib\n2. Entscheidung nach der Auswanderung: **Rückwanderung, Weiterwanderung** oder **Verbleib**\nEinfluss auf beide: **Kontext, Lebensverlauf, Ressourcen**\nKern: Migration ist ein fortlaufender Prozess, jede Entscheidung kann neu fallen."},
     {id:"soz8-k08",s:8,ctx:"Wanderungen: Grundlagen",f:"Folgen von Abwanderung für die Herkunftsregion",b:"Entlastung: z. B. wenn Arbeitslose abwandern\nStärkung: **Rücküberweisungen** der Migranten\nBelastung: Abfluss von Ressourcen, z. B. junge Fachkräfte (**brain drain**)"},
     {id:"soz8-k09",s:8,ctx:"Wanderungen: Grundlagen",f:"Folgen von Zuwanderung für die Aufnahmeregion",b:"Stärkung: Zuzug junger Fachkräfte (**brain gain**)\nBelastung: Zuzug Hilfsbedürftiger und **Integrationsleistung** für Zuwanderer **und** Einheimische"},
@@ -2810,44 +2822,83 @@ async function pull(){
   if(!ghToken) return null;
   const r = await fetch(GH.api+"?ref="+GH.branch+"&_="+Date.now(), {headers:ghHeaders(), cache:"no-store"});
   if(r.status===404){ remoteSha=null; return {}; }
-  if(r.status===401){ syncStatus="schluessel"; return null; }
+  if(r.status===401||r.status===403){ syncStatus=r.status===401?"abgelaufen":"schluessel"; return null; }
   if(!r.ok) throw new Error(r.status);
   const d = await r.json(); remoteSha = d.sha;
   return JSON.parse(b64dec(d.content));
+}
+/* ===== Zusammenführen statt Überschreiben (Muster BiWi II, 26.12.2026) =====
+   synced = Zeitstempel des Stands, den Gerät und GitHub zuletzt gemeinsam hatten (nur auf diesem Gerät).
+   Hat sich seitdem nur eine Seite geändert, gilt diese. Haben beide weitergelernt, wird je Karte, Frage und Tag zusammengeführt.
+   state.at[id] = Zeitpunkt der letzten Bewertung. resetAt[fach]: Zurücksetzen gilt je Fach für alle Geräte. */
+const SYNCED="od-synced", syncedAt=()=>+lsGet(SYNCED)||0, setSynced=t=>lsSet(SYNCED,String(t||0));
+const courseOfId=id=>/^soz/.test(id)?"soz":"od";
+function stripCourse(S,c){
+  for(const f of ["box","due","err","at"]) if(S[f]) S[f]=Object.fromEntries(Object.entries(S[f]).filter(([id])=>courseOfId(id)!==c));
+  if(S.unclear) S.unclear=Object.fromEntries(Object.entries(S.unclear).filter(([k])=>!k.startsWith(c+":")));
+  if(c==="soz") S.dreh={};
+  S.quizzes=(S.quizzes||[]).filter(z=>(/^k/.test(z.scope)?"soz":"od")!==c); return S;
+}
+function mergeStates(a,b){
+  a=Object.assign({},a); b=Object.assign({},b);
+  const ra=a.resetAt||{}, rb=b.resetAt||{}, resetAt={};
+  for(const c of ["od","soz"]){ const x=ra[c]||0, y=rb[c]||0; if(x!==y) stripCourse(x<y?a:b,c); if(x||y) resetAt[c]=Math.max(x,y); }
+  const N=(a.updated||0)>=(b.updated||0)?a:b, O=N===a?b:a, out=Object.assign({},O,N,{resetAt});
+  const union=(o,n,f)=>{ o=o||{}; n=n||{}; const m={}; for(const id of new Set([...Object.keys(o),...Object.keys(n)])) m[id]=!(id in n)?o[id]:!(id in o)?n[id]:f(o[id],n[id]); return m; };
+  const num=(x,y)=>Math.max(+x||0,+y||0), nums=(x,y)=>x&&y&&typeof x==="object"?(Array.isArray(x)?x.map((v,i)=>nums(v,y[i]||0)):union(x,y,nums)):num(x,y);
+  for(const k of ["lapses","sessions"]) out[k]=union(O[k],N[k],num);
+  for(const k of ["who","dreh"]) out[k]=union(O[k],N[k],(x,y)=>(x.n||0)>(y.n||0)?x:y);
+  for(const k of ["unclear","todo","dates","quizPts","entwurf","schreiben"]) out[k]=union(O[k],N[k],(x,y)=>y);
+  /* Lerntage: je Tag und Fach der größere Wert; alte Tage vorher auf die Fächer verteilen */
+  const day=L=>Object.assign({},L,{c:L.c||splitDay(L)}); out.log=union(O.log,N.log,(x,y)=>nums(day(x),day(y)));
+  for(const k of ["hours","hoursC"]) if(O[k]&&N[k]) out[k]=nums(O[k],N[k]);
+  /* Karten und Fragen: Fach, Termin und Fehler gehören zusammen; es zählt die spätere Bewertung (ohne Zeitpunkt: der spätere Termin) */
+  const g=(S,f,id)=>(S[f]||{})[id], T=(S,id)=>g(S,"at",id)||0, box={}, due={}, err={}, at={};
+  for(const id of new Set([...Object.keys(O.box||{}),...Object.keys(N.box||{})])){
+    const o=g(O,"box",id)!=null, n=g(N,"box",id)!=null, S=!n?O:!o?N:T(O,id)!==T(N,id)?(T(O,id)>T(N,id)?O:N):(g(O,"due",id)||0)>(g(N,"due",id)||0)?O:N;
+    box[id]=S.box[id]; if(g(S,"due",id)!=null) due[id]=S.due[id]; if(g(S,"err",id)) err[id]=S.err[id]; if(T(S,id)) at[id]=T(S,id); }
+  Object.assign(out,{box,due,err,at});
+  out.quizzes=[...new Map([...(O.quizzes||[]),...(N.quizzes||[])].map(z=>[z.date,z])).values()].sort((x,y)=>x.date-y.date);
+  out.updated=Date.now(); return out;
+}
+function setState(s){ state=Object.assign({custom:{sitzungen:{},fragen:[],karten:[]}, soz:{sitzungen:{},karten:[]}, box:{}, quizzes:[], filter:"alle", sozFilter:"alle", course:state.course},s,{course:state.course}); norm(); lsSet(KEY,JSON.stringify(state)); }
+/* Holt den Stand von GitHub herein; true = die Anzeige hat sich geändert */
+function absorb(remote){
+  const r=remote.updated||0, l=state.updated||0, s=syncedAt();
+  if(!r||r===l||(s&&r===s)) return false;            // GitHub hat nichts Neues
+  if(!l||(s&&l===s)) setState(remote); else setState(mergeStates(state,remote));
+  return true;
 }
 async function push(){
   if(!ghToken) return;
   if(pushing){ pushAgain=true; return; }
   pushing=true;
   try{
-    for(let attempt=0; attempt<2; attempt++){
-      const body={message:"Lernstand", branch:GH.branch, content:b64enc(JSON.stringify(state))};
+    for(let attempt=0; attempt<3; attempt++){
+      const sent=state.updated||0, body={message:"Lernstand", branch:GH.branch, content:b64enc(JSON.stringify(state))};
       if(remoteSha) body.sha=remoteSha;
       const r = await fetch(GH.api, {method:"PUT", headers:ghHeaders(), body:JSON.stringify(body)});
-      if(r.ok){ const d=await r.json(); remoteSha=d.content.sha; syncStatus="ok"; lastSync=new Date(); break; }
-      if(r.status===401){ syncStatus="schluessel"; break; }
-      if(r.status===409||r.status===422){ await pull(); continue; }  // veraltete Version: neu holen und nochmal
+      if(r.ok){ const d=await r.json(); remoteSha=d.content.sha; setSynced(sent); syncStatus="ok"; lastSync=new Date(); break; }
+      if(r.status===401||r.status===403){ syncStatus=r.status===401?"abgelaufen":"schluessel"; break; }
+      if(r.status===409||r.status===422){ const rem=await pull(); if(!rem) break; absorb(rem); continue; }  // anderes Gerät war schneller: holen, zusammenführen, nochmal
       syncStatus="fehler"; break;
     }
   }catch(e){ syncStatus="fehler"; }
   pushing=false;
   if(pushAgain){ pushAgain=false; push(); }
 }
-function schedulePush(){ if(!ghToken) return; clearTimeout(pushTimer); pushTimer=setTimeout(push, 1500); }
+function schedulePush(){ if(!ghToken) return; clearTimeout(pushTimer); pushTimer=setTimeout(()=>{ pushTimer=null; push(); }, 1500); }
 function flushPush(){ if(pushTimer){ clearTimeout(pushTimer); pushTimer=null; push(); } }
 
-/* Neuerer Stand gewinnt: Vergleich über den Zeitstempel "updated" */
 async function syncFromRemote(){
   if(!ghToken) return false;
   try{
     const remote = await pull();
     if(remote===null) return false;
-    if(remote.updated && remote.updated > (state.updated||0)){
-      state = Object.assign(state, remote); lsSet(KEY, JSON.stringify(state));
-      syncStatus="ok"; lastSync=new Date(); return true;
-    }
-    if((state.updated||0) > (remote.updated||0)) await push();
-    else { syncStatus="ok"; lastSync=new Date(); }
+    const neu=absorb(remote);
+    if((state.updated||0)!==(remote.updated||0)) await push();
+    else { setSynced(state.updated); syncStatus="ok"; lastSync=new Date(); }
+    return neu;
   }catch(e){ syncStatus="fehler"; }
   return false;
 }
@@ -2885,11 +2936,12 @@ function storeNote(){
     <button class="btn" id="tkGo" style="margin-top:8px">Gerät verbinden</button></div>`;
   const msg = {ok:`Dieses Gerät ist verbunden. Dein Fortschritt wird automatisch mit deinen anderen Geräten abgeglichen${lastSync?", zuletzt um "+lastSync.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}):""}.`,
     fehler:"Abgleich gerade nicht möglich, z. B. ohne Internet. Dein Fortschritt bleibt auf diesem Gerät und wird später abgeglichen.",
-    schluessel:"Der Schlüssel funktioniert nicht mehr. Trenne das Gerät und verbinde es mit einem neuen Schlüssel.",
+    schluessel:"Der Schlüssel hat keinen Schreibzugriff auf diese App. Auf GitHub unter Settings → Developer settings → Fine-grained tokens beim Schlüssel „Wirtschaft-und-Gesellschaft-I“ hinzufügen (Contents: Read and write), dann „Jetzt abgleichen“.",
+    abgelaufen:"Der Schlüssel ist abgelaufen oder ungültig. Auf GitHub unter Settings → Developer settings → Fine-grained tokens erneuern, dann hier „Gerät trennen“ und mit dem neuen Schlüssel verbinden. Dein Stand bleibt auf diesem Gerät.",
     aus:"Wird abgeglichen …"}[syncStatus];
   return `<div class="block"><h3>Geräte-Abgleich</h3>
     <p class="small ${syncStatus==="ok"?"muted":""}" ${syncStatus==="ok"?"":'style="color:var(--bad)"'}>${msg}</p>
-    <button class="btn ghost small" id="syOff" style="padding:6px 10px">Gerät trennen</button></div>`;
+    <div class="row"><button class="btn ghost small" id="syNow">Jetzt abgleichen</button><button class="btn ghost small" id="syOff">Gerät trennen</button></div></div>`;
 }
 function bindBackup(){
   const go=$("#tkGo");
@@ -2927,8 +2979,9 @@ const inl=s=>quietParens(nb(String(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")));
 const TERM=/^([^:=⇒?|]{1,42}): (.+)$/;
 function cmpTable(rows){
   const h=rows[0], body=rows.slice(1);
-  const tight=rows.every(r=>r.every(c=>String(c).replace(/\*\*/g,"").length<=18));
-  return `<table class="cmp${tight?" tight":""}"><thead><tr>${h.map(x=>`<th>${inl(x)}</th>`).join("")}</tr></thead><tbody>${body.map(r=>`<tr><th scope="row">${inl(r[0])}</th>${r.slice(1).map((c,j)=>`<td data-l="${esc(String(h[j+1]||"").replace(/\*\*/g,""))}"><span>${inl(c)}</span></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const len=c=>String(c).replace(/\*\*/g,"").length, duo=rows.every(r=>r.length===3)&&rows.every(r=>len(r[0])<=16&&r.every(c=>len(c)<=75));
+  const tight=duo||rows.every(r=>r.every(c=>len(c)<=18));
+  return `<table class="cmp${tight?" tight":""}${duo?" duo":""}"><thead><tr>${h.map(x=>`<th>${inl(x)}</th>`).join("")}</tr></thead><tbody>${body.map(r=>`<tr><th scope="row">${inl(r[0])}</th>${r.slice(1).map((c,j)=>`<td data-l="${esc(String(h[j+1]||"").replace(/\*\*/g,""))}"><span>${inl(c)}</span></td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 function termInline(x){ const m=x.match(TERM); return m?`<b>${inl(m[1])}:</b> ${inl(m[2])}`:inl(x); }
 /* Beispielzeilen abgesetzt mit Etikett (wie BiWi II), damit „drei Merkmale + Beispiel“ nicht wie vier Merkmale wirkt */
@@ -2997,7 +3050,7 @@ function norm(){
   if(!state.soz) state.soz={sitzungen:{},karten:[]};
   /* Übernahme der alten Leitner-Fächer: Karten ohne Termin bekommen einen Termin passend zu ihrem Fach,
      gerechnet ab dem letzten Lerntag. Nichts wird gelöscht. */
-  for(const k of ["lapses","who","dates","quizPts","sessions","todo"]) if(!state[k]||typeof state[k]!=="object") state[k]={};
+  for(const k of ["at","resetAt","dreh","lapses","who","dates","quizPts","sessions","todo"]) if(!state[k]||typeof state[k]!=="object") state[k]={};
   const base=dayStart(state.updated||Date.now());
   allCardsBoth().concat(allQ()).forEach(c=>{ const b=state.box[c.id]; if(b && state.due[c.id]==null) state.due[c.id]=base+INTERVAL[Math.min(b,5)]*864e5; });
 }
@@ -3012,12 +3065,14 @@ function gradeCard(c,lv,free){
   const nd= lv===2? dayStart()+spaceDays(b0===5?35:INTERVAL[b1],wgExamTs(c.s))*864e5 : lv===1? dayStart()+864e5 : Date.now();
   if(!free || !b0){ state.box[c.id]=b1; state.due[c.id]=nd; }
   else if(lv<2){ state.box[c.id]=Math.min(b0,b1); state.due[c.id]=Math.min(old||nd,nd); }
+  state.at[c.id]=Date.now();
   if(lv===0) state.lapses[c.id]=(state.lapses[c.id]||0)+1;
 }
 const whenText=t=>{ const d=Math.round((dayStart(t)-dayStart())/864e5); return d<=0?"heute":d===1?"morgen":"in "+d+" Tagen"; };
 /* Fragen: richtig = nächstes Fach und längerer Abstand, falsch = Fach 1 und morgen wieder.
    free (freiwillig, noch nicht fällig): Richtige verlängern den Abstand nicht. */
 function grade(id, ok, free){
+  state.at[id]=Date.now();
   const b=boxOf(id), b1= ok ? Math.min(5, Math.max(b,1)+1) : 1;
   if(ok && free && b){ if(b1>=4) delete state.err[id]; return; }
   state.box[id]=b1;
@@ -3026,7 +3081,7 @@ function grade(id, ok, free){
   if(!ok){ state.err[id]=1; state.lapses[id]=(state.lapses[id]||0)+1; } else if(b1>=4) delete state.err[id];
 }
 /* „Weiß ich nicht“: keine Strafe. Fach bleibt (mindestens 1), kein Fehler, kommt in der Runde und morgen wieder. */
-function gradeIdk(id){ state.box[id]=Math.max(1,boxOf(id)); state.due[id]=dayStart()+864e5; }
+function gradeIdk(id){ state.at[id]=Date.now(); state.box[id]=Math.max(1,boxOf(id)); state.due[id]=dayStart()+864e5; }
 function dueQ(items){ return (items||allQ()).filter(x=>isDue(x.id)).sort((a,b)=>(state.due[a.id]||0)-(state.due[b.id]||0)); }
 function weightedPick(items, avoidId){
   const pool = items.length>1 ? items.filter(x=>x.id!==avoidId) : items;
@@ -3316,7 +3371,7 @@ function sessionRow(k, title, items){
     <div class="bar" style="position:relative;margin-top:6px"><i style="position:absolute;width:${right/n*100}%;opacity:.35"></i><i style="position:absolute;width:${sure/n*100}%"></i></div>
     <p class="small muted" style="margin:4px 0 0">${right} von ${items.length} schon richtig, ${sure} sicher</p>
     <div class="unc">${u?`<button class="btn ghost small" data-ucopy="${k}">Prompt nochmal kopieren</button><button class="btn small" data-uok="${k}">Jetzt verstanden</button>`
-      :`<button class="btn ghost small" data-uset="${k}">Verstehe ich nicht</button>`}</div><div id="ubox${k}"></div></div>`;
+      :`<button class="btn ghost small" data-uset="${k}">Verstehe ich nicht</button>`}${isSoz()&&PAUK[k]?`<button class="btn ghost small" data-pauk="${k}">Paukzettel (PDF)</button>`:""}</div><div id="ubox${k}"></div></div>`;
 }
 function bindSessionRows(again){
   document.querySelectorAll("[data-uset]").forEach(b=>b.onclick=()=>{ const k=b.dataset.uset; state.unclear[uKey(k)]=Date.now(); save(); again(); copyText(unclearPrompt(k),"#ubox"+k); });
@@ -3412,10 +3467,7 @@ function renderHome(){
 function resetBlock(){ return `<div class="block"><h3>Fortschritt zurücksetzen</h3>
   <p class="small muted">Löscht Lernstand, Wiederholungen und ${isSoz()?"Probeklausuren":"Simulationen"} in ${COURSE_NAME[state.course]}, auch auf den verbundenen Geräten. Das andere Fach, die Fragen und die Karten bleiben.</p>
   <button class="btn warn" id="reset">${resetArmed?"Wirklich zurücksetzen":"Zurücksetzen"}</button></div>`; }
-function bindReset(again){ $("#reset").onclick=()=>{ if(!resetArmed){resetArmed=true;again();return;} const soz=isSoz(), mine=new Set(allQ().concat(allK()).map(x=>x.id));
-  for(const f of ["box","due","err"]) for(const id of Object.keys(state[f])) if(mine.has(id)) delete state[f][id];
-  for(const k of Object.keys(state.unclear)) if(k.startsWith(state.course+":")) delete state.unclear[k];
-  state.quizzes=state.quizzes.filter(z=>/^k/.test(z.scope)!==soz); resetArmed=false; save(); toast("Fortschritt zurückgesetzt"); again(); }; }
+function bindReset(again){ $("#reset").onclick=()=>{ if(!resetArmed){resetArmed=true;again();return;} stripCourse(state,state.course); state.resetAt[state.course]=Date.now(); resetArmed=false; save(); toast("Fortschritt zurückgesetzt"); again(); }; }
 
 /* ===== Bereitschaft pro Quiz ===== */
 function readiness(z){
@@ -3549,6 +3601,9 @@ const ROUND=10;
 /* Erst abrufen: bei Einfach- und Mehrfachauswahl. Nicht bei Richtig/Falsch, Zuordnung, Zahl (dort ist die Antwort schon frei)
    und nicht bei „NICHT“-Fragen, weil man ein fehlendes Element ohne Auswahl nicht sinnvoll abrufen kann. */
 function recallFirst(q){ const t=qType(q); return (t==="sc"||t==="multi") && !q.fix && !/\b(NICHT|KEINE?N?)\b/.test(q.q); }
+/* Roter Faden (Muster BiWi II): Gemischt wird nur aus begonnenen Sitzungen, solange keine Sitzung ausgewählt ist */
+const begunSet=()=>{ const S=new Set(allK().concat(allQ()).filter(x=>isSeen(x.id)).map(x=>String(x.s))); if(!S.size) S.add(Object.keys(sessions()).sort((a,b)=>a-b)[0]); return S; };
+const begunOnly=L=>{ if(!isSoz()||getF()!=="alle") return L; const S=begunSet(); return L.filter(x=>S.has(String(x.s))); };
 const newQ=items=>items.filter(x=>!isSeen(x.id));
 function qStatus(q){ return !isSeen(q.id)?"neu" : state.err[q.id]?"zuletzt falsch" : isDue(q.id)?"fällig":"wiederholen"; }
 function startRound(kind, list){
@@ -3557,7 +3612,7 @@ function startRound(kind, list){
   if(!L){
     if(kind==="due"){ const d=dueQ(all), n=newQ(all); L=d.slice(0,20).concat(n.slice(0,Math.max(0,ROUND-d.length))); }
     else if(kind==="err") L=shuffle(all.filter(x=>state.err[x.id]&&boxOf(x.id)<4)).slice(0,ROUND);
-    else { const pool=all.slice(); L=[]; while(L.length<Math.min(ROUND,pool.length)){ const x=weightedPick(pool); L.push(x); pool.splice(pool.indexOf(x),1); } }
+    else { const pool=begunOnly(all).slice(); L=[]; while(L.length<Math.min(ROUND,pool.length)){ const x=weightedPick(pool); L.push(x); pool.splice(pool.indexOf(x),1); } }
   }
   practice={kind, list:L.map(q=>Object.assign(prepQ(q),{st:qStatus(q)})), i:0, ans:null, shown:false, done:false, idk:false, right:0, n:0, idks:0, req:{},
     before:{x:all.filter(x=>boxOf(x.id)>=2).length, y:all.length}};
@@ -3596,6 +3651,7 @@ function renderPractice(){
   } else $("#nextQ").onclick=()=>{ P.i++; P.ans=null; P.shown=false; P.done=false; P.idk=false; renderPractice(); window.scrollTo(0,0); };
 }
 function renderRoundEnd(){
+  if(practice.dr) return drehEnd();
   const P=practice, all=allQ().filter(inFilter), left=dueQ(all).length+newQ(all).length;
   $("#app").innerHTML=`<h1>${P.list.length?"Runde geschafft":"Nichts fällig"}</h1><div class="block">
     ${P.n||P.idks?`<p>${P.right} von ${P.n} Antworten richtig${P.idks?`, ${P.idks}× „Weiß ich nicht“`:""}.</p>`:`<p>Gerade ist hier keine Frage fällig.</p>`}
@@ -3614,6 +3670,7 @@ function renderPracticeHub(){
       <button class="mode" id="mErr"${e?"":" disabled"}><span class="t">Meine Fehler</span><span class="n">${e}</span><span class="d">Fragen, die du falsch hattest und die noch nicht sicher sitzen.</span></button>`;
   }
   modes+=`<button class="mode" id="mWho"${wn?"":" disabled"}><span class="t">Wer sagt das?</span><span class="n">${wn} Aussagen</span><span class="d">Sinngemäße Aussagen aus den Folien ${isSoz()?"Theorien, Ansätzen und Menschenbildern":"den antiken Autoren"} zuordnen, mit Begründung.</span></button>`;
+  if(isSoz()) modes+=`<button class="mode" id="mDreh"><span class="t">Verdrehte Aussagen</span><span class="n">${drehSafe()}/${DREH.length} sicher</span><span class="d">Derselbe Inhalt, mal richtig, mal vertauscht. Mit Trick, woran du es erkennst. Bisher Sitzung 1.</span></button>`;
   modes+=`<button class="mode" id="mFree"><span class="t">Frei üben</span><span class="n">${allQ().filter(inFilter).length} Fragen</span><span class="d">Gemischt, Schwieriges öfter. Verlängert keine Abstände.</span></button>`;
   modes+=`<button class="mode" id="mLex"><span class="t">Lexikon</span><span class="n">${ks.length} Begriffe</span><span class="d">Alle Karten zum Nachschlagen, mit Suche.</span></button>`;
   $("#app").innerHTML=`<div class="row"><h1 class="grow">Üben</h1>${filterSelect()}</div><div class="block"><div class="modes">${modes}</div></div>`;
@@ -3621,6 +3678,7 @@ function renderPracticeHub(){
   if($("#mDue")) $("#mDue").onclick=()=>startRound("due");
   if($("#mErr")) $("#mErr").onclick=()=>startRound("err");
   if($("#mFree")) $("#mFree").onclick=()=>startRound("free");
+  if($("#mDreh")) $("#mDreh").onclick=()=>openDreh();
   $("#mWho").onclick=()=>openWho(8);
   $("#mLex").onclick=()=>{ view="lex"; render(); window.scrollTo(0,0); };
 }
@@ -3636,7 +3694,7 @@ function werOptions(x){
   return shuffle([x.a].concat(same.concat(other).slice(0,3)));
 }
 function werPick(n,ignoreFilter,sit){
-  const pool=werAll(ignoreFilter).filter(x=>!sit||sit.includes(String(x.s))), w=pool.map(x=>{ const h=state.who[x.id]; return !h?3 : h.last?1:4; }), out=[];
+  const pool=(sit?werAll(ignoreFilter).filter(x=>sit.includes(String(x.s))):begunOnly(werAll(ignoreFilter))), w=pool.map(x=>{ const h=state.who[x.id]; return !h?3 : h.last?1:4; }), out=[];
   while(out.length<Math.min(n,pool.length)){ let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<pool.length;i++){ r-=w[i]; if(r<=0) break; } i=Math.min(i,pool.length-1); out.push(pool.splice(i,1)[0]); w.splice(i,1); }
   return out;
 }
@@ -3706,7 +3764,7 @@ function bindPad(id,strokes){ const c=$("#"+id); if(!c) return; const sf=drawSur
 let cStrokes=[];
 function buildDeck(free){
   const items=allK().filter(inFilter);
-  if(free){ const pool=items.slice(), deck=[]; while(deck.length<Math.min(10,pool.length)){ const x=weightedPick(pool); deck.push(x); pool.splice(pool.indexOf(x),1); } return deck; }
+  if(free){ const pool=begunOnly(items).slice(), deck=[]; while(deck.length<Math.min(10,pool.length)){ const x=weightedPick(pool); deck.push(x); pool.splice(pool.indexOf(x),1); } return deck; }
   const due=dueCards(items), fresh=items.filter(x=>!isSeen(x.id));
   return due.concat(fresh).slice(0,Math.max(10,Math.min(due.length,30)));
 }
@@ -3901,18 +3959,21 @@ function renderPracticeQC(P,p,requeue){
   const front=!done&&!P.shown&&recallFirst(q);
   const rt=inl(correctText(p));
   qcRender({
-    eye:`${sess?"Frage":`Frage ${P.i+1} von ${P.list.length}`}${p.st==="nochmal"?" · nochmal":seen?lvlDots(st):` <span class="lvnew">neu</span>`}`,
+    eye:P.dr?`Verdreht? ${P.i+1} von ${P.list.length} · ${P.dr.t}`:`${sess?"Frage":`Frage ${P.i+1} von ${P.list.length}`}${p.st==="nochmal"?" · nochmal":seen?lvlDots(st):` <span class="lvnew">neu</span>`}`,
     ctx:`Sitzung ${esc(q.s)}${ses?": "+esc(ses):""}`, front:inl(q.q),
     phase:done?"done":front?"front":"open", idk:true, binary:tf,
     opts:tf?[{k:String(q.o.indexOf("Falsch")),l:"falsch"},{k:String(q.o.indexOf("Richtig")),l:"richtig"}]:p.order.map(i=>({k:String(i),l:q.o[i]})),
     ok:!done?undefined:P.idk?null:ok,
-    verdict:!done?null:ok?{t:"Richtig.",s:[rt]}
+    verdict:!done?null:P.dr?{t:P.idk?"Nicht gewusst.":ok?"Richtig erkannt.":"Leider nicht.",s:[q.a?"Der Satz stimmt so.":"Der Satz ist vertauscht."]}:ok?{t:"Richtig.",s:[rt]}
       :P.idk?{t:"Nicht gewusst.",s:[`Richtig ist: ${rt}`,"Die Frage kommt gleich noch einmal."]}
       :{t:"Falsch.",s:[`Du: ${inl(q.o[a])}`,`Richtig: ${rt}`]},
-    why:done?`${!ok&&!P.idk&&w[a]?`<p><b>Warum nicht:</b> ${inl(w[a])}</p>`:""}${q.e?`<p>${inl(q.e)}</p>`:""}`:"",
+    why:done?`${!ok&&!P.idk&&w[a]?`<p><b>Warum nicht:</b> ${inl(w[a])}</p>`:""}${q.e?`<p>${P.dr?q.e:inl(q.e)}</p>`:""}${!ok&&(P.dr||(isSoz()&&drehLink(q.id)))?drehRule(P.dr||drehLink(q.id)):""}`:"",
     next:P.i<P.list.length-1?"Weiter":"Auswertung",
     reveal:()=>{ P.shown=true; renderPractice(); }, hide:recallFirst(q)?()=>{ P.shown=false; renderPractice(); }:null,
     pick:k=>{ if(P.done) return;
+      if(P.dr){ P.done=true; P.idk=k==="__idk"; P.ans=P.idk?null:+k; const r=!P.idk&&isRight(p,P.ans); if(P.idk) P.idks++; else P.n++; if(r) P.right++;
+        else if(P.twins<2&&!q.twin){ P.twins++; P.list.push(Object.assign(prepQ(Object.assign(drehQ(P.dr,q.di,!q.w0),{twin:true})),{st:""})); }   // der Zwilling kommt am Ende
+        if(P.idk){ track(state.course); countIdk(); } else track(state.course,r); save(); renderPractice(); if(!r&&!P.idk) wgBuzz(); return; }
       if(k==="__idk"){ P.done=true; P.idk=true; P.ans=null; P.idks++; gradeIdk(q.id); requeue(q); track(state.course); countIdk(); save(); renderPractice(); return; }
       P.ans=+k; P.done=true; P.n++; const r=isRight(p,P.ans);
       grade(q.id, r, P.kind==="free" && isSeen(q.id) && !isDue(q.id)); track(state.course, r);
@@ -3993,6 +4054,119 @@ document.addEventListener("keydown",e=>{ const a=e.target.closest&&e.target.clos
   new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; abbrMark(app); }); }).observe(app,{childList:true,subtree:true}); abbrMark(app); })();
 
 /* ===== Tägliche Einheit „Heute“: mischt Wiederholung, Neues, Zuordnen und Prüfungsformat (Spacing und Interleaving) ===== */
+/* ================= Verdreht: Training gegen vertauschte Aussagen (Muster aus BiWi II, 26.12.2026) =================
+   In der Klausur stehen Aussagen, die nur an einer Stelle vertauscht sind. Je Begriffspaar: rule (Bild), trick (woran man es erkennt),
+   pool = Zwillinge [wahre Fassung, warum, verdrehte Fassung, warum]. Jede Runde nimmt von jedem Zwilling zufällig eine Seite;
+   nach einem Fehler kommt die andere Seite am Ende (höchstens zwei). links = Fragen, bei deren Fehler Bild und Trick erscheinen.
+   Stand in state.dreh. IDs nie ändern. Bisher Sitzung 1, weitere nach Freigabe. */
+const DREH=[
+ {id:"soz-d1-1", s:1, t:"Marx oder Weber", links:["soz1-f29","soz1-f30","soz1-f32"],
+  rule:[["Marx","eine Dimension","Besitz von Produktionsmitteln"],"≠",["Weber","drei Dimensionen","Klasse, Stand, Partei"]],
+  trick:"<b>Marx zählt eins, Weber zählt drei.</b> Geht es nur um Besitz und zwei Lager, ist es Marx. Kommen Ansehen oder Interessengruppen dazu, ist es Weber.",
+  pool:[
+   ["Marx bestimmt die soziale Position anhand einer einzigen Ungleichheitsdimension.","Es zählt nur der Besitz von Produktionsmitteln.","Weber bestimmt die soziale Position anhand einer einzigen Ungleichheitsdimension.","Das ist <b>Marx</b>. Weber hat drei: Klasse, Stand, Partei."],
+   ["Weber berücksichtigt neben dem Besitz auch das soziale Prestige.","Das ist bei ihm der Stand.","Marx berücksichtigt neben dem Besitz auch das soziale Prestige.","Prestige (Stand) gibt es bei <b>Weber</b>. Bei Marx zählt nur der Besitz."],
+   ["Bei Marx zerfällt die Gesellschaft in Bourgeoisie und Proletariat.","Wer Produktionsmittel hat und wer nicht.","Bei Weber zerfällt die Gesellschaft in Bourgeoisie und Proletariat.","Zwei Lager, die sich gegenüberstehen: Das ist <b>Marx</b>."],
+   ["Ein angesehener, aber armer Pfarrer lässt sich mit Weber besser beschreiben als mit Marx.","Weber trennt Klasse (Besitz) und Stand (Ansehen).","Ein angesehener, aber armer Pfarrer lässt sich mit Marx besser beschreiben als mit Weber.","Marx sieht nur den Besitz. Das Ansehen erfasst erst <b>Weber</b>."],
+   ["Der Klassenkonflikt zwischen zwei Lagern steht bei Marx im Zentrum.","Die Klassen stehen sich antagonistisch gegenüber.","Der Klassenkonflikt zwischen zwei Lagern steht bei Weber im Zentrum.","Der antagonistische Gegensatz gehört zu <b>Marx</b>."]]},
+ {id:"soz-d1-2", s:1, t:"Klasse, Stand oder Partei (Weber)", links:["soz1-f33","soz1-f34"],
+  rule:[["Klasse","was du hast","Kapital und Wissen"],"|",["Stand","wie du angesehen bist","Prestige"],"|",["Partei","was ihr durchsetzen könnt","Interessen organisieren"]],
+  trick:"Haben: <b>Klasse</b>. Ansehen: <b>Stand</b>. Sich zusammentun: <b>Partei</b>. Bei Weber gehört auch Wissen zur Klasse, das wird gern übersehen.",
+  pool:[
+   ["Klasse meint bei Weber den Besitz von Kapital und Wissen.","Beides sind Dinge, die man hat.","Stand meint bei Weber den Besitz von Kapital und Wissen.","Besitz ist <b>Klasse</b>. Stand ist das Ansehen."],
+   ["Stand meint bei Weber den Grad des sozialen Prestiges.","Prestige heißt Ansehen.","Partei meint bei Weber den Grad des sozialen Prestiges.","Ansehen ist <b>Stand</b>."],
+   ["Partei meint bei Weber das Potenzial, Gruppeninteressen zu organisieren.","Also soziale Konfliktfähigkeit.","Klasse meint bei Weber das Potenzial, Gruppeninteressen zu organisieren.","Sich organisieren gehört zur <b>Partei</b>."],
+   ["Beschäftigte, die gemeinsam streiken können, haben bei Weber Macht in der Dimension Partei.","Sie organisieren ihre Interessen.","Beschäftigte, die gemeinsam streiken können, haben bei Weber Macht in der Dimension Stand.","Beim Stand geht es um Ansehen. Organisieren ist <b>Partei</b>."],
+   ["Ein hohes Ansehen des Arztberufs gehört bei Weber zur Dimension Stand.","Ansehen ist Prestige.","Ein hohes Ansehen des Arztberufs gehört bei Weber zur Dimension Klasse.","Einkommen und Studium wären Klasse, das <b>Ansehen</b> ist Stand."]]},
+ {id:"soz-d1-3", s:1, t:"Vertikale oder horizontale Ungleichheit", links:["soz1-f37","soz1-f38","soz1-f47"],
+  rule:[["vertikal","oben und unten","Beruf, Qualifikation, Einkommen"],"≠",["horizontal","nebeneinander","Geschlecht, Alter, Region"]],
+  trick:"Kannst du es als Leiter malen (mehr oder weniger)? <b>Vertikal.</b> Stehen die Gruppen nebeneinander wie am <b>Horizont</b>? Horizontal.",
+  pool:[
+   ["Klassen- und Schichtmodelle erfassen vor allem vertikale Ungleichheit.","Oben und unten.","Klassen- und Schichtmodelle erfassen vor allem horizontale Ungleichheit.","Gerade die horizontale fehlt ihnen. Sie erfassen die <b>vertikale</b>."],
+   ["Geschlecht ist eine horizontale Dimension sozialer Ungleichheit.","Die Gruppen stehen nebeneinander.","Geschlecht ist eine vertikale Dimension sozialer Ungleichheit.","Geschlecht hat kein Oben und Unten, also <b>horizontal</b>."],
+   ["Berufliche Qualifikation ist eine vertikale Dimension sozialer Ungleichheit.","Man kann mehr oder weniger davon haben.","Berufliche Qualifikation ist eine horizontale Dimension sozialer Ungleichheit.","Mehr oder weniger Qualifikation ist eine Leiter, also <b>vertikal</b>."],
+   ["Unterschiede zwischen Regionen zählen zur horizontalen Ungleichheit.","Regionen liegen nebeneinander.","Unterschiede zwischen Regionen zählen zur vertikalen Ungleichheit.","Region gehört zu den <b>horizontalen</b> Dimensionen."],
+   ["An Schichtmodellen wird kritisiert, dass horizontale Ungleichheiten unberücksichtigt bleiben.","Geschlecht, Alter, Generation und Region fehlen.","An Schichtmodellen wird kritisiert, dass vertikale Ungleichheiten unberücksichtigt bleiben.","Vertikal ist gerade ihre Stärke. Es fehlt die <b>horizontale</b> Seite."]]},
+ {id:"soz-d1-4", s:1, t:"Traditionelle oder Neue Sozialstrukturanalyse", links:["soz1-f40","soz1-f41","soz1-f44"],
+  rule:[["traditionell","schaut auf Großgruppen","Klassen, Schichten, Milieus"],"≠",["neu","schaut auf den Einzelnen und seine Merkmale","Alter, Bildung, Geschlecht"]],
+  trick:"Frag: Womit fängt die Erklärung an? Mit der <b>Gruppe</b>: traditionell. Mit dem <b>handelnden Menschen</b>: neu.",
+  pool:[
+   ["Die traditionelle Sozialstrukturanalyse identifiziert gesellschaftlich relevante Großgruppen.","Klassen, Schichten, Lebenslagen.","Die Neue Sozialstrukturanalyse identifiziert gesellschaftlich relevante Großgruppen.","Großgruppen sucht die <b>traditionelle</b>. Die neue sucht Indikatoren."],
+   ["Die Neue Sozialstrukturanalyse sucht Indikatoren, die individuelles Handeln strukturieren.","Zum Beispiel Alter, Bildung und Geschlecht.","Die traditionelle Sozialstrukturanalyse sucht Indikatoren, die individuelles Handeln strukturieren.","Indikatoren und individuelles Handeln gehören zur <b>Neuen</b>."],
+   ["Für die Neue Sozialstrukturanalyse ist gesellschaftliches Handeln ein Produkt strukturierten individuellen Handelns.","Vom Einzelnen zum Ganzen.","Für die Neue Sozialstrukturanalyse ist gesellschaftliches Handeln ein Produkt gesellschaftlicher Strukturen.","Diese Prämisse hat die <b>traditionelle</b>."],
+   ["Milieu- und Lebensstilansätze zählen in der Vorlesung zur traditionellen Sozialstrukturanalyse.","Sie sind neuer, bilden aber weiter Großgruppen.","Milieu- und Lebensstilansätze zählen in der Vorlesung zur Neuen Sozialstrukturanalyse.","Falle: Sie sind jünger, denken aber in Gruppen, also <b>traditionell</b>."],
+   ["Die Neue Sozialstrukturanalyse ist stärker akteurszentriert als die traditionelle.","Akteur heißt handelnder Mensch.","Die Neue Sozialstrukturanalyse ist stärker gruppenzentriert als die traditionelle.","Gruppenzentriert ist die <b>traditionelle</b>."]]},
+ {id:"soz-d1-5", s:1, t:"Homo sociologicus oder Homo oeconomicus", links:["soz1-f42","soz1-f43"],
+  rule:[["Homo sociologicus","folgt Rollenerwartungen","Rädchen im Getriebe"],"≠",["Homo oeconomicus","entscheidet rational","seines Glückes Schmied"]],
+  trick:"<b>Socio</b> wie Gesellschaft: Die anderen bestimmen. <b>Oeconomicus</b> wie Ökonomie: Er rechnet selbst.",
+  pool:[
+   ["Der Homo sociologicus ist ein „Rädchen im Getriebe“.","Er ist Spielball sozialer Gegebenheiten.","Der Homo oeconomicus ist ein „Rädchen im Getriebe“.","Er ist „seines Glückes Schmied“. Das Rädchen ist der <b>Homo sociologicus</b>."],
+   ["Beim Homo oeconomicus bestimmen Talent und Präferenzen die soziale Position.","Alles hängt am Einzelnen.","Beim Homo sociologicus bestimmen Talent und Präferenzen die soziale Position.","Bei ihm sind es die <b>Rollenerwartungen</b>."],
+   ["Der Homo sociologicus richtet sich nach vorgegebenen Rollenerwartungen.","Die Gesellschaft gibt vor, was er tut.","Der Homo oeconomicus richtet sich nach vorgegebenen Rollenerwartungen.","Er entscheidet rational nach eigenem Nutzen. Rollen gehören zum <b>Homo sociologicus</b>."],
+   ["Beim Homo oeconomicus ergibt sich die Sozialstruktur aus den freien Handlungen der Individuen.","Viele eigene Entscheidungen ergeben das Ganze.","Beim Homo sociologicus ergibt sich die Sozialstruktur aus den freien Handlungen der Individuen.","Bei ihm reproduziert sie sich selbst oder wird von Eliten bestimmt. Freie Handlungen: <b>Homo oeconomicus</b>."],
+   ["„Er studiert Jura, weil alle in seiner Familie das erwarten.“ Das passt zum Homo sociologicus.","Er folgt einer Erwartung.","„Er studiert Jura, weil alle in seiner Familie das erwarten.“ Das passt zum Homo oeconomicus.","Er rechnet nicht, er folgt Erwartungen: <b>Homo sociologicus</b>."]]},
+ {id:"soz-d1-6", s:1, t:"Restriktion oder Ressource", links:["soz1-f11","soz1-f12","soz1-f13","soz1-f14"],
+  rule:[["Restriktion","begrenzt dich von außen","Gesetz, Norm, Klima"],"≠",["Ressource","hast du selbst","Geld, Wissen, Beziehungen"]],
+  trick:"<b>Restriktion</b> ist der Zaun, <b>Ressource</b> ist die Leiter. Wie hoch der Zaun für dich ist, hängt davon ab, welche Leiter du hast: Beide wirken zusammen.",
+  pool:[
+   ["Gesetze und Normen sind soziale Restriktionen.","Sie begrenzen den Handlungsspielraum.","Gesetze und Normen sind soziale Ressourcen.","Sie begrenzen dich von außen, also <b>Restriktionen</b>."],
+   ["Mehr Ressourcen bedeuten mehr Macht.","So steht es auf der Folie.","Mehr Restriktionen bedeuten mehr Macht.","Restriktionen engen ein. Macht kommt aus <b>Ressourcen</b>."],
+   ["Restriktionen können natürlicher oder sozialer Art sein.","Schwerkraft und Klima, aber auch Normen und Gesetze.","Restriktionen sind immer sozialer Art.","Das Wort „immer“ macht es falsch: Auch <b>Schwerkraft und Klima</b> sind Restriktionen."],
+   ["Restriktionen wirken in Kombination mit Ressourcen.","Dieselbe Regel trifft Reiche und Arme verschieden.","Restriktionen wirken unabhängig von Ressourcen.","Laut Vorlesung wirken sie <b>in Kombination</b>."],
+   ["Beziehungen, die bei der Jobsuche helfen, sind eine Ressource.","Man hat sie und kann sie nutzen.","Beziehungen, die bei der Jobsuche helfen, sind eine Restriktion.","Sie erweitern den Spielraum, also eine <b>Ressource</b>."]]}
+];
+const drehLink=id=>DREH.find(d=>d.links.includes(id));
+function drehRule(D){ return `<div class="drh"><div class="drr">${D.rule.map(r=>typeof r==="string"?(r==="|"?"":`<span class="dra">${r==="≠"?"≠":r+" →"}</span>`):`<span class="drb"><b>${r[0]}</b><span>${r[1]}</span><i>${r[2]}</i></span>`).join("")}</div><p class="drt">${D.trick}</p></div>`; }
+const drehQ=(D,i,w)=>({id:D.id+":"+i+(w?"r":"f"), s:D.s, fix:true, o:["Falsch","Richtig"], a:w?1:0, q:D.pool[i][w?0:2], e:D.pool[i][w?1:3], dreh:D, di:i, w0:w});
+const drehStat=id=>(state.dreh||{})[id], drehSafe=()=>DREH.filter(d=>(drehStat(d.id)||{}).lv>=1).length;
+/* Reihenfolge: Paare, bei deren Fragen ein Fehler offen ist, dann fällige, dann neue */
+function drehList(){ const now=Date.now(); return begunOnly(DREH).map((d,i)=>{ const s=drehStat(d.id), miss=d.links.some(l=>state.err[l]);
+  return {d, r:(s?(s.due<=now?1:9):miss?0:2)+i/100}; }).sort((a,b)=>a.r-b.r); }
+function openDreh(D){ D=D||(drehList()[0]||{d:DREH[0]}).d;
+  const P=shuffle(D.pool.map((_,i)=>i)), w=P.map(()=>Math.random()<.5); if(w.every(x=>x===w[0])) w[Math.floor(Math.random()*w.length)]=!w[0];
+  practice={kind:"dreh", dr:D, twins:0, list:P.map((i,k)=>Object.assign(prepQ(drehQ(D,i,w[k])),{st:""})), i:0, ans:null, shown:false, done:false, idk:false, right:0, n:0, idks:0, req:{}, before:{x:0,y:0}};
+  view="practice"; render(); window.scrollTo(0,0); }
+function drehEnd(){ const P=practice, D=P.dr, all=P.n>0&&P.right===P.n&&!P.idks, nx=drehList().find(x=>x.d.id!==D.id&&x.r<9);
+  if(!P.saved){ P.saved=true; const o=drehStat(D.id)||{n:0,lv:0}, lv=all?Math.min(4,o.lv+1):0; state.dreh[D.id]={n:o.n+1, lv, due:dayStart()+spaceDays([1,3,7,16,16][lv],wgExamTs(D.s))*864e5}; save(); }
+  $("#app").innerHTML=`<h1>${all?"Sitzt":"Runde geschafft"}</h1><div class="block"><p>${P.right} von ${P.n+P.idks} richtig</p><h3>${D.t}</h3>${drehRule(D)}
+    <p class="small muted">${all?"Das Paar kommt später mit anderen Sätzen wieder.":"Das Paar kommt morgen mit anderen Sätzen wieder."}</p>
+    <div class="row">${sess?sessBtn():`${nx?`<button class="btn" id="drN">Nächstes Paar</button>`:""}<button class="btn ghost" id="drA">Noch eine Runde</button><button class="btn ghost" id="drO">Zur Auswahl</button>`}</div></div>`;
+  if($("#drN")) $("#drN").onclick=()=>openDreh(nx.d); if($("#drA")) $("#drA").onclick=()=>openDreh(D);
+  if($("#drO")) $("#drO").onclick=()=>{ practice=null; renderPractice(); }; }
+
+/* ================= Paukzettel: das Nötigste je Sitzung auf einer A4-Seite (Muster aus BiWi II) =================
+   PAUK[Sitzung] = Gruppen [Titel, [Zeile, …]], Muster wie in BiWi II src/pauk.js (seq, stair, set, tab, list, dir, pair).
+   PDF: python3 tools/pdf.py nach pdf/. Bisher Sitzung 1, weitere nach Freigabe. */
+const PAUK={1:[
+ ["Grundbegriffe",[
+  {c:"Struktur, [[Glatzer]]", a:"Einheiten **nicht zufällig** angeordnet, Muster"},
+  {c:"Sozialstruktur", a:"Muster im Verhalten, sichtbares Ergebnis **sozialer Regeln**"},
+  {c:"Goldene Regel", a:"nie mit **Einzelfällen** argumentieren", h:"Helmut Schmidt rauchte und wurde 96."},
+  {c:"Soziale Regeln", t:"list", a:["von Menschen gemacht","dauerhaft, durchsetzbar","begrenzte Reichweite","wandelbar","hängen von Macht ab"]}]],
+ ["Drei Faktoren",[
+  {c:"Was prägt Handeln?", t:"set", a:["Restriktionen|was darf ich?","Ressourcen|was habe ich?","Lebensverlauf|was war vorher?"]},
+  {c:"Lebensverlauf, 3 Wechselwirkungen", t:"tab", a:["Lebensbereiche|Beruf und Familie","vorher, nachher|Arbeitslosigkeit → Angst um den Job","andere Menschen|„linked lives“"]},
+  {c:"Sozialordnung, 2 Ziele", t:"set", a:["Effizienz|nichts verschwenden","Gerechtigkeit|gerecht verteilen"]}]],
+ ["Ursprung",[
+  {c:"Stände", a:"Status durch **Herkunft**, rechtlich abgesichert"},
+  {c:"Modernisierung", t:"seq", a:["Agrargesellschaft|vormodern","Industriegesellschaft|modern, ab 19. Jh.","Dienstleistung (?)|postmodern"]}]],
+ ["Modelle",[
+  {c:"[[Marx]]", a:"**eine** Dimension: Produktionsmittel → Bourgeoisie, Proletariat"},
+  {c:"[[Weber]]", t:"set", a:["Klasse|Kapital, Wissen","Stand|Prestige","Partei|Interessen"]},
+  {c:"Schichtmodelle", t:"tab", a:["Bolte|Zwiebel, 1960er|dicker Bauch in der Mitte","Dahrendorf|Haus, 1960er|Arbeiter am größten","Geißler|Haus, 2000|Dienstleistung wächst"]},
+  {c:"Grenze der Modelle", a:"nur vertikal; danach Lebenslage, Lebensstil, Milieu"}]],
+ ["Nicht verwechseln",[
+  {c:"vertikal ↔ horizontal", t:"pair", a:["Beruf, Qualifikation","Geschlecht, Alter, Region"]},
+  {c:"traditionell ↔ neu", t:"pair", a:["Großgruppen","Einzelne und ihre Merkmale"]},
+  {c:"sociologicus<br>↔ oeconomicus", t:"pair", a:["Rollen, „Rädchen“","rational, „Schmied“"]}]]
+]};
+const paukName=s=>`Sozialstruktur_${String(s).padStart(2,"0")}_Paukzettel.pdf`;
+async function openPauk(s){ const name=paukName(s), touch=matchMedia("(pointer:coarse)").matches; let file=openPauk[name];
+  try{ if(!file){ const r=await fetch("pdf/"+name); if(!r.ok) throw 0; file=openPauk[name]=new File([await r.blob()],name,{type:"application/pdf"}); } }catch(e){ toast("PDF nicht erreichbar. Bist du online?"); return; }
+  if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file]}); return; }catch(e){ if(e.name==="AbortError") return; if(e.name==="NotAllowedError"){ toast("PDF ist geladen. Bitte noch einmal tippen."); return; } } }
+  const a=document.createElement("a"), u=URL.createObjectURL(file); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),6e4); toast("PDF gespeichert"); }
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-pauk]"); if(b) openPauk(b.dataset.pauk); });
+
 const sessKey=()=>dayKey(Date.now())+":"+state.course;
 function nextNewSession(){ const s=sessions();
   for(const k of Object.keys(s).sort((a,b)=>a-b)){ if(allK().some(x=>String(x.s)===k&&!isSeen(x.id)) || allQ().some(x=>String(x.s)===k&&!isSeen(x.id))) return k; } return null; }
@@ -4016,14 +4190,18 @@ function sozPace(){
 const sitTxt=L=>{ const u=[...new Set(L.map(x=>+x.s))]; return u.length>1?`Sitzung ${u[0]} und ${u[u.length-1]}`:`Sitzung ${u[0]}`; };
 /* Sind mehr Inhalte fällig, als in einen Tag passen, kommen die unsicheren zuerst */
 const weakFirst=L=>isSoz()?L.slice().sort((a,b)=>boxOf(a.id)-boxOf(b.id)):L;
+/* Wiederholungen nach Sitzungen geordnet, nicht durcheinander */
+const byKap=L=>isSoz()?L.slice().sort((a,b)=>a.s-b.s):L;
 function planSoz(){
   const S=[], dc=dueCards().length, dq=dueQ().length, P=sozPace(), a=Math.min(dc,40), b=Math.min(dq,P.cap);
   if(a) S.push({k:"cards", n:40, t:"Karten wiederholen", d:`${a} fällige Karten`, min:Math.max(2,Math.round(a*.25))});
   if(b) S.push({k:"recall", n:P.cap, t:"Fragen wiederholen", d:`${b} fällige Fragen: erst abrufen, dann Auswahl`, min:Math.max(2,Math.round(b*.4))});
-  if(P.k.length) S.push({k:"newcards", ids:P.k.map(x=>x.id), t:`Neu: Karten zu ${sitTxt(P.k)}`, d:`${P.k.length} neue Karten: ${sessions()[P.k[0].s]}`, min:Math.max(2,Math.round(P.k.length*.5))});
+  if(P.k.length) S.push({k:"newcards", ids:P.k.map(x=>x.id), t:allK().concat(allQ()).some(x=>isSeen(x.id)&&String(x.s)===String(P.k[P.k.length-1].s))?`Neu: Karten zu ${sitTxt(P.k)}`:`Sitzung ${P.k[P.k.length-1].s} beginnt`, d:`${P.k.length} neue Karten: ${sessions()[P.k[0].s]}`, min:Math.max(2,Math.round(P.k.length*.5))});
   if(P.q.length) S.push({k:"newq", ids:P.q.map(x=>x.id), t:`Neu: Fragen zu ${sitTxt(P.q)}`, d:`${P.q.length} neue Klausurfragen`, min:Math.max(2,Math.round(P.q.length*.6))});
   const seen=new Set(allK().filter(x=>isSeen(x.id)).concat(P.k).map(x=>String(x.s)));
-  if(werAll(true).some(x=>seen.has(String(x.s)))) S.push({k:"who", sit:[...seen], t:"Wer sagt das?", d:"5 Aussagen zuordnen", min:3});
+  const dr=drehList().find(x=>x.r<9);
+  if(dr) S.push({k:"dreh", id:dr.d.id, t:"Verdrehte Aussagen", d:`${dr.d.t}: 5 kurze Sätze, richtig oder vertauscht?`, min:2});
+  else if(werAll(true).some(x=>seen.has(String(x.s)))) S.push({k:"who", sit:[...seen], t:"Wer sagt das?", d:"5 Aussagen zuordnen", min:3});
   S.push({k:"mini", t:"Mini-Klausur im Prüfungstempo", d:"10 Fragen in 8:34 Minuten, wie 70 Fragen in 60 Minuten", min:9});
   return S;
 }
@@ -4048,11 +4226,12 @@ function startSession(){ sess={steps:planToday(), i:0, t0:Date.now(), course:sta
 function runStep(){
   if(!sess) return; const s=sess.steps[sess.i];
   if(!s) return finishSession();
-  ({cards:()=>openCards(weakFirst(dueCards()).slice(0,s.n||20)),
-    recall:()=>startRound("due", weakFirst(dueQ()).slice(0,s.n||8)),
+  ({cards:()=>openCards(byKap(weakFirst(dueCards()).slice(0,s.n||20))),
+    recall:()=>startRound("due", byKap(weakFirst(dueQ()).slice(0,s.n||8))),
     newcards:()=>openCards(s.ids?allK().filter(x=>s.ids.includes(x.id)&&!isSeen(x.id)):allK().filter(x=>String(x.s)===s.s&&!isSeen(x.id)).slice(0,5)),
     newq:()=>startRound("due", s.ids?allQ().filter(x=>s.ids.includes(x.id)&&!isSeen(x.id)):allQ().filter(x=>String(x.s)===s.s&&!isSeen(x.id)).slice(0,5)),
     who:()=>openWho(5, werPick(5,true,s.sit)),
+    dreh:()=>openDreh(DREH.find(d=>d.id===s.id)),
     write:()=>{ write={id:s.id, phase:"schreiben", checks:[], prev:wRes()[s.id]||null}; view="write"; render(); window.scrollTo(0,0); },
     mini:()=>startMini()})[s.k]();
 }
@@ -4207,7 +4386,7 @@ new MutationObserver(()=>focusBar()).observe(document.getElementById("app"),{chi
 document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!document.body.classList.contains("fbon")) return;
   const a=document.activeElement; if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; const x=document.getElementById("fx"); if(x){ e.preventDefault(); x.click(); } });
 
-const BRUECKE=/*BRUECKE*/[{"d": "2026-12-26", "a": "W&G I", "w": "Tageseinheit Sozialstruktur im Tempo bis zur Klausur (`sozPace`, `planSoz`): neue Karten und Fragen verteilt bis 7 Tage vor dem Termin, Ferientage (bis 06.01.) doppelt, der Reihe nach durch die Sitzungen, bis zu 40 fällige Karten und 40 Fragen je Tag (Fragen in den Ferien und in der letzten Woche 60), Unsicheres zuerst, die Mini-Klausur nimmt zuerst fällige Fragen, „Wer sagt das?“ nur aus begonnenen Sitzungen", "y": "Talib: will das Fach in den Ferien durchziehen; mit fest 5 + 5 wären die Fragen erst nach 14 Wochen durch"}, {"d": "2026-12-26", "a": "W&G I", "w": "Fächer in Statistik und Übersicht ganz getrennt: Lernzeit, Aktionen, Serie, Uhrzeiten, Termine, „Was bevorsteht“, Brücke und Zurücksetzen gelten nur noch für das gewählte Fach (`dayC`, `hoursOf`, `log[Tag].c`, `hoursC`); Termine stehen nur noch beim eigenen Fach; „Was bevorsteht“ nennt das nötige Tagespensum bis zum Termin", "y": "Talib: will in einem Fach nichts vom anderen sehen"}, {"d": "2026-12-24", "a": "W&G I", "w": "Update Sozialstruktur Sitzung 8 „Migration & Integration“ (55 Fragen, 26 Karten, 11 Wer sagt das?), 9 „Bildung & Humankapital“ (57 Fragen, 27 Karten, 11 Wer) und 10 „Soziale Beziehungen & Sozialkapital“ (51 Fragen, 22 Karten, 10 Wer); alle Grafikfolien gedeutet und als Ergänzung markiert, Rechenfragen zu Wanderungssaldo, Humankapitalinvestition und Übergangsquoten, Zuordnen-Fragen, je Sitzung „Alle genannten“ bzw. Kombinationsfragen und Verbindungsfragen zu Sitzung 6–10; richtige Antwort bei keiner neuen Auswahlfrage die längste; neue `werListe`-Gruppen `wanderung`, `integration`, `herkunft`, `bildfunktion`, `bindung`, `tragf`, `zeiteffekt`; fünf neue Kürzel (ISEI, BAMF, GERPS, IGLU, NC); Sitzung 5–7 waren schon drin", "y": "Talib hat die Folien 5–10 ins Projekt geladen („Update“)"}, {"d": "2026-12-03", "a": "W&G I", "w": "Kennenlernen neuer Karten in W&G I abgeschaltet (`WG_INTRO=false`, Abweichung von Lernprinzip 4): jede Karte kommt sofort mit grün/roter Tönung beim Wischen und Sicher/Nicht sicher; Umschalter der Hälften während Karten ausgeblendet", "y": "Talib: in W&G I hatte er noch keine Karte bewertet, dadurch war jede Karte „neu · kennenlernen“ ohne Farbe und ohne Sicher/Nicht sicher; er will es wie in BiWi II"}, {"d": "2026-12-03", "a": "W&G I", "w": "Kartenansicht noch näher an BiWi II: kein Titel „Karten“ über der Karte, Sitzungsauswahl nur vor der ersten Karte einer freien Runde, Vorderseite senkrecht mittig, Seitenbreite 42rem wie in den anderen Apps", "y": "Talib: W&G I wirkte auf dem iPad noch anders als BiWi II"}, {"d": "2026-12-03", "a": "W&G I", "w": "Übernommen aus BiWi II (Muster in W&G I gezeigt und freigegeben): Karten-Bedienung (Tippen dreht auch neben der Karte, Wischen bewertet nur aufgedeckt, auch neben der Karte, Schwung, rotes Kopfschütteln, auf Touch ohne Knöpfe, keine Hinweistexte, Link „Tippen“ weg), ruhige Ansicht (Karte auf dem iPad mittig, Lernstand als Punkte `lvlDots`, Etikett „neu“, „Zurück“ als Wort, i-Symbol als SVG), Beispielzeilen abgesetzt (`EXRE`/`exHTML` in `richText`), Auswahlkarten (`qcRender`, `renderPracticeQC`) für Single-Choice-Fragen (richtig/falsch mit Wischen) und Wer sagt das? (Mehrfachauswahl, Zuordnen, Rechnen und Probeklausur unverändert), Abkürzungen zum Antippen (33 Kürzel wie GKV, GRV, FTV, EPL, ZZ/FZ), Tageseinheit ehrlich (`sessNext(done)`, „Nächster Schritt“ oben nur als Text), Platte „Heute“ ganz antippbar; Karten nach Lernprinzip 10: die 38 längsten geprüft, 14 in Leitwort-Zeilen oder mit Anzahl vorne, soz2-k07 geteilt (neu soz2-k25), 7 Beispielzeilen; Alles aufschreiben passt nicht (Single Choice)", "y": "Talib: die neuen Funktionen der drei anderen Apps fehlten in W&G I"}, {"d": "2026-12-03", "a": "W&G I", "w": "Update Sozialstruktur Sitzung 5 „Industrielle Beziehungen“ (45 Fragen, 23 Karten, 10 Wer sagt das?), 6 „Fertilität & Familie“ (45 Fragen, 21 Karten, 10 Wer) und 7 „Mortalität & Gesundheit“ (38 Fragen, 17 Karten, 8 Wer); alle Grafikfolien gedeutet und als Ergänzung markiert, Rechenfragen zu Lohnstückkosten, Grundformel und Lebenserwartung, Zuordnen-Fragen, je Sitzung „Alle genannten“ und Verbindungsfragen zu Sitzung 4–6; richtige Antwort bei keiner der 119 Auswahlfragen die längste; neue `werListe`-Gruppen `tarif`, `funktion`, `begriff`, `these`, `faktor`; Sitzung 4 war schon drin", "y": "Talib hat die Folien von Sitzung 4–7 geschickt"}, {"d": "2026-12-03", "a": "W&G I", "w": "Seitentitel „Lern-App Wirtschaft & Gesellschaft I“ → „W&G I“ (wie Symbolname und Manifest), damit der Browser-Tab so kurz heißt wie bei den anderen Apps", "y": "Talib: Tab hieß „Lern-A…“, die anderen zeigen den Fachnamen"}, {"d": "2026-12-03", "a": "Politik I, Wirtschaft II, W&G I", "w": "Übernommen aus BiWi II: „Runde gedeckelt“ (je Karte höchstens zweimal, insgesamt höchstens die Hälfte der Runde, Zähler wächst nicht) und „Lernen im Spiel“ (neue Karten erst kennenlernen ohne Bewertung, dann Abfrage; „Mehr dazu in der Lektion“ als Blatt; neue Karten auch ohne gelesene Lektion der Reihe nach, in Politik I bleiben Fragen, Gliederung und Alles aufschreiben bei begonnenen Sitzungen); W&G I ohne „Mehr dazu“ (keine Lektionen), Abfrage und Wiederholung dort vier Karten später wie bisher; Muster in BiWi II freigegeben", "y": "Talib: „passt“, beide Muster in alle Apps"}, {"d": "2026-11-17", "a": "W&G I", "w": "Sozialstruktur auf das Klausurformat geschärft: 66 Fragen mit erfundenen oder zu leichten falschen Antworten auf „knapp daneben“ umgeschrieben (IDs gleich), 33 neue Fragen (je Sitzung „Alle/Keine der genannten“ als richtige Antwort, Kombinationsfragen wie Beispielfrage 4, Verbindungsfragen, Deutung von Grafiken und Bildfolien), 10 Karten zu vermutlich mündlichen Inhalten als „Ergänzung“ markiert, soz2-k09 (Frameselektion) erstmals mit Inhalt; Unterlagen nach Vorlesungsplan (`SOZ_PLAN`)", "y": "Talib kann die Vorlesung nicht besuchen; „Alle/Keine“ war fast nie richtig, viele Ablenker verrieten sich"}, {"d": "2026-11-17", "a": "W&G I", "w": "Sozialstruktur Sitzung 3 „Soziale Ungleichheit und Sozialpolitik“ (42 Klausurfragen, 25 Karten, 11 Wer sagt das?) und Sitzung 4 „Sozialversicherungen“ (48 Klausurfragen, 24 Karten, 12 Wer sagt das?) eingebaut; Sitzung 4 aus der korrigierten Fassung (Bemessungsgrenzen 2026), neue `werListe`-Gruppen `ordnung`, `regime`, `prinzip`, `zweig`; Antwortlängen ausgeglichen", "y": "Folien lagen seit 10.11. im Projekt, Sitzung 4 wurde korrigiert neu hochgeladen"}, {"d": "2026-11-16", "a": "W&G I", "w": "Ökonomisches Denken ohne Lernen (`OD_KI` in der `index.html`): keine Tageseinheit, Übersicht zeigt nur Quiz-Stand mit Punkten und den Ablauf mit Claude, App startet auf Sozialstruktur; Karten und Fragen bleiben unter Üben", "y": "KI ist bei den Quizzen laut Talib erlaubt, der Stoff kommt in keiner Klausur vor (Erlinghagen prüft nur seine Vorlesung); Quiz 1 mit Claude 12/12"}, {"d": "2026-11-10", "a": "alle", "w": "`design.css`: Im Lernmodus sind Tableiste und „Aa“ jetzt auch für VoiceOver und Tastatur verborgen (`visibility:hidden` nach der Animation), sichtbar ändert sich nichts", "y": "Prüfauftrag Politik I: unsichtbare Leiste war noch fokussierbar und wurde als Kontrastfehler gemessen"}, {"d": "2026-11-10", "a": "alle", "w": "Knopf „Projekt öffnen“ wieder entfernt, Hinweis zeigt den Weg in der Claude-App", "y": "Aus der Web-App öffnet iOS einen Browser, in dem Talib nicht angemeldet ist"}]/*BRUECKE-ENDE*/;
+const BRUECKE=/*BRUECKE*/[{"d": "2026-12-26", "a": "W&G I", "w": "Aus BiWi II übernommen, von Talib für W&G I freigegeben: Geräte-Abgleich führt zusammen (`mergeStates`, `absorb`; mit nachgebautem GitHub und zwei Geräten getestet), roter Faden (Freies Üben, Karten, Wer sagt das? und Mini-Klausur nur aus begonnenen Sitzungen, Wiederholungen nach Sitzung geordnet, Schritt „Sitzung x beginnt“), Verdrehte Aussagen und Paukzettel für Sitzung 1 als Muster (übrige Sitzungen nach Freigabe), Vergleichskarten auf dem Handy mit echten Spalten (`.cmp.duo`), Beispiele mit zugeordnetem Begriff auf fünf Karten der Sitzung 1; beim Verdreht-Training heißt das Urteil „Der Satz stimmt so“ bzw. „Der Satz ist vertauscht“ statt „Richtig: Richtig“", "y": "Talib: alle Optimierungen aus Psychologie übernehmen"}, {"d": "2026-12-26", "a": "W&G I", "w": "Tageseinheit Sozialstruktur im Tempo bis zur Klausur (`sozPace`, `planSoz`): neue Karten und Fragen verteilt bis 7 Tage vor dem Termin, Ferientage (bis 06.01.) doppelt, der Reihe nach durch die Sitzungen, bis zu 40 fällige Karten und 40 Fragen je Tag (Fragen in den Ferien und in der letzten Woche 60), Unsicheres zuerst, die Mini-Klausur nimmt zuerst fällige Fragen, „Wer sagt das?“ nur aus begonnenen Sitzungen", "y": "Talib: will das Fach in den Ferien durchziehen; mit fest 5 + 5 wären die Fragen erst nach 14 Wochen durch"}, {"d": "2026-12-26", "a": "W&G I", "w": "Fächer in Statistik und Übersicht ganz getrennt: Lernzeit, Aktionen, Serie, Uhrzeiten, Termine, „Was bevorsteht“, Brücke und Zurücksetzen gelten nur noch für das gewählte Fach (`dayC`, `hoursOf`, `log[Tag].c`, `hoursC`); Termine stehen nur noch beim eigenen Fach; „Was bevorsteht“ nennt das nötige Tagespensum bis zum Termin", "y": "Talib: will in einem Fach nichts vom anderen sehen"}, {"d": "2026-12-24", "a": "W&G I", "w": "Update Sozialstruktur Sitzung 8 „Migration & Integration“ (55 Fragen, 26 Karten, 11 Wer sagt das?), 9 „Bildung & Humankapital“ (57 Fragen, 27 Karten, 11 Wer) und 10 „Soziale Beziehungen & Sozialkapital“ (51 Fragen, 22 Karten, 10 Wer); alle Grafikfolien gedeutet und als Ergänzung markiert, Rechenfragen zu Wanderungssaldo, Humankapitalinvestition und Übergangsquoten, Zuordnen-Fragen, je Sitzung „Alle genannten“ bzw. Kombinationsfragen und Verbindungsfragen zu Sitzung 6–10; richtige Antwort bei keiner neuen Auswahlfrage die längste; neue `werListe`-Gruppen `wanderung`, `integration`, `herkunft`, `bildfunktion`, `bindung`, `tragf`, `zeiteffekt`; fünf neue Kürzel (ISEI, BAMF, GERPS, IGLU, NC); Sitzung 5–7 waren schon drin", "y": "Talib hat die Folien 5–10 ins Projekt geladen („Update“)"}, {"d": "2026-12-03", "a": "W&G I", "w": "Kennenlernen neuer Karten in W&G I abgeschaltet (`WG_INTRO=false`, Abweichung von Lernprinzip 4): jede Karte kommt sofort mit grün/roter Tönung beim Wischen und Sicher/Nicht sicher; Umschalter der Hälften während Karten ausgeblendet", "y": "Talib: in W&G I hatte er noch keine Karte bewertet, dadurch war jede Karte „neu · kennenlernen“ ohne Farbe und ohne Sicher/Nicht sicher; er will es wie in BiWi II"}, {"d": "2026-12-03", "a": "W&G I", "w": "Kartenansicht noch näher an BiWi II: kein Titel „Karten“ über der Karte, Sitzungsauswahl nur vor der ersten Karte einer freien Runde, Vorderseite senkrecht mittig, Seitenbreite 42rem wie in den anderen Apps", "y": "Talib: W&G I wirkte auf dem iPad noch anders als BiWi II"}, {"d": "2026-12-03", "a": "W&G I", "w": "Übernommen aus BiWi II (Muster in W&G I gezeigt und freigegeben): Karten-Bedienung (Tippen dreht auch neben der Karte, Wischen bewertet nur aufgedeckt, auch neben der Karte, Schwung, rotes Kopfschütteln, auf Touch ohne Knöpfe, keine Hinweistexte, Link „Tippen“ weg), ruhige Ansicht (Karte auf dem iPad mittig, Lernstand als Punkte `lvlDots`, Etikett „neu“, „Zurück“ als Wort, i-Symbol als SVG), Beispielzeilen abgesetzt (`EXRE`/`exHTML` in `richText`), Auswahlkarten (`qcRender`, `renderPracticeQC`) für Single-Choice-Fragen (richtig/falsch mit Wischen) und Wer sagt das? (Mehrfachauswahl, Zuordnen, Rechnen und Probeklausur unverändert), Abkürzungen zum Antippen (33 Kürzel wie GKV, GRV, FTV, EPL, ZZ/FZ), Tageseinheit ehrlich (`sessNext(done)`, „Nächster Schritt“ oben nur als Text), Platte „Heute“ ganz antippbar; Karten nach Lernprinzip 10: die 38 längsten geprüft, 14 in Leitwort-Zeilen oder mit Anzahl vorne, soz2-k07 geteilt (neu soz2-k25), 7 Beispielzeilen; Alles aufschreiben passt nicht (Single Choice)", "y": "Talib: die neuen Funktionen der drei anderen Apps fehlten in W&G I"}, {"d": "2026-12-03", "a": "W&G I", "w": "Update Sozialstruktur Sitzung 5 „Industrielle Beziehungen“ (45 Fragen, 23 Karten, 10 Wer sagt das?), 6 „Fertilität & Familie“ (45 Fragen, 21 Karten, 10 Wer) und 7 „Mortalität & Gesundheit“ (38 Fragen, 17 Karten, 8 Wer); alle Grafikfolien gedeutet und als Ergänzung markiert, Rechenfragen zu Lohnstückkosten, Grundformel und Lebenserwartung, Zuordnen-Fragen, je Sitzung „Alle genannten“ und Verbindungsfragen zu Sitzung 4–6; richtige Antwort bei keiner der 119 Auswahlfragen die längste; neue `werListe`-Gruppen `tarif`, `funktion`, `begriff`, `these`, `faktor`; Sitzung 4 war schon drin", "y": "Talib hat die Folien von Sitzung 4–7 geschickt"}, {"d": "2026-12-03", "a": "W&G I", "w": "Seitentitel „Lern-App Wirtschaft & Gesellschaft I“ → „W&G I“ (wie Symbolname und Manifest), damit der Browser-Tab so kurz heißt wie bei den anderen Apps", "y": "Talib: Tab hieß „Lern-A…“, die anderen zeigen den Fachnamen"}, {"d": "2026-12-03", "a": "Politik I, Wirtschaft II, W&G I", "w": "Übernommen aus BiWi II: „Runde gedeckelt“ (je Karte höchstens zweimal, insgesamt höchstens die Hälfte der Runde, Zähler wächst nicht) und „Lernen im Spiel“ (neue Karten erst kennenlernen ohne Bewertung, dann Abfrage; „Mehr dazu in der Lektion“ als Blatt; neue Karten auch ohne gelesene Lektion der Reihe nach, in Politik I bleiben Fragen, Gliederung und Alles aufschreiben bei begonnenen Sitzungen); W&G I ohne „Mehr dazu“ (keine Lektionen), Abfrage und Wiederholung dort vier Karten später wie bisher; Muster in BiWi II freigegeben", "y": "Talib: „passt“, beide Muster in alle Apps"}, {"d": "2026-11-17", "a": "W&G I", "w": "Sozialstruktur auf das Klausurformat geschärft: 66 Fragen mit erfundenen oder zu leichten falschen Antworten auf „knapp daneben“ umgeschrieben (IDs gleich), 33 neue Fragen (je Sitzung „Alle/Keine der genannten“ als richtige Antwort, Kombinationsfragen wie Beispielfrage 4, Verbindungsfragen, Deutung von Grafiken und Bildfolien), 10 Karten zu vermutlich mündlichen Inhalten als „Ergänzung“ markiert, soz2-k09 (Frameselektion) erstmals mit Inhalt; Unterlagen nach Vorlesungsplan (`SOZ_PLAN`)", "y": "Talib kann die Vorlesung nicht besuchen; „Alle/Keine“ war fast nie richtig, viele Ablenker verrieten sich"}, {"d": "2026-11-17", "a": "W&G I", "w": "Sozialstruktur Sitzung 3 „Soziale Ungleichheit und Sozialpolitik“ (42 Klausurfragen, 25 Karten, 11 Wer sagt das?) und Sitzung 4 „Sozialversicherungen“ (48 Klausurfragen, 24 Karten, 12 Wer sagt das?) eingebaut; Sitzung 4 aus der korrigierten Fassung (Bemessungsgrenzen 2026), neue `werListe`-Gruppen `ordnung`, `regime`, `prinzip`, `zweig`; Antwortlängen ausgeglichen", "y": "Folien lagen seit 10.11. im Projekt, Sitzung 4 wurde korrigiert neu hochgeladen"}, {"d": "2026-11-16", "a": "W&G I", "w": "Ökonomisches Denken ohne Lernen (`OD_KI` in der `index.html`): keine Tageseinheit, Übersicht zeigt nur Quiz-Stand mit Punkten und den Ablauf mit Claude, App startet auf Sozialstruktur; Karten und Fragen bleiben unter Üben", "y": "KI ist bei den Quizzen laut Talib erlaubt, der Stoff kommt in keiner Klausur vor (Erlinghagen prüft nur seine Vorlesung); Quiz 1 mit Claude 12/12"}, {"d": "2026-11-10", "a": "alle", "w": "`design.css`: Im Lernmodus sind Tableiste und „Aa“ jetzt auch für VoiceOver und Tastatur verborgen (`visibility:hidden` nach der Animation), sichtbar ändert sich nichts", "y": "Prüfauftrag Politik I: unsichtbare Leiste war noch fokussierbar und wurde als Kontrastfehler gemessen"}]/*BRUECKE-ENDE*/;
 function bridgeBlock(){
   /* Einträge, die nur das andere Fach betreffen, bleiben dort */
   const other=isSoz()?"Ökonomisches Denken":"Sozialstruktur", own=COURSE_NAME[state.course];
@@ -4383,7 +4562,7 @@ function renderQuiz(){
 function startQuiz(){ const b=state.quizBlock; beginQuiz(shuffle(quizPool(b)).slice(0,12), 15*60*1000, b==="alle"?"alle":"q"+b); }
 /* Mini-Quiz für „Heute“: 6 Fragen in 7:30 Minuten (gleiches Tempo wie Moodle), bevorzugt schon gelernte Fragen */
 function startMini(){ const n=isSoz()?10:6, seen=shuffle(allQ().filter(x=>isSeen(x.id))); let L=(isSoz()?shuffle(dueQ()).concat(seen.filter(x=>!isDue(x.id))):seen).slice(0,n);   // Sozialstruktur: Fälliges zuerst
-  if(L.length<n) L=L.concat(shuffle(allQ().filter(x=>!L.includes(x))).slice(0,n-L.length));
+  if(L.length<n){ const R=allQ().filter(x=>!L.includes(x)); L=L.concat((isSoz()?R.sort((a,b)=>a.s-b.s):shuffle(R)).slice(0,n-L.length)); }
   beginQuiz(L, isSoz()?klMs(L.length):450000, isSoz()?"kmini":"mini"); }
 function beginQuiz(list, ms, sc){
   const prev=state.quizzes.filter(z=>z.scope===sc).slice(-1)[0]||null;
@@ -4497,7 +4676,7 @@ function renderKlausurResult(){
 })();
 
 /* ===== Start ===== */
-load().then(()=>{ if(OD_KI) state.course="soz"; render(); });
+load().then(()=>{ if(OD_KI) state.course="soz"; render(); if(["schluessel","abgelaufen"].includes(syncStatus)) toast("Geräte-Abgleich klappt nicht. Mehr dazu unter Statistik."); });
 /* Offline-Modus: App-Dateien im Gerät zwischenspeichern (sw.js). Der Lernstand liegt sowieso im Gerät. */
 if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }
 </script>
@@ -4506,7 +4685,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="0773537e7e97", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="9b8cd1e70324", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }
