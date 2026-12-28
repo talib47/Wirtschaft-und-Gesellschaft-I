@@ -11,10 +11,10 @@ Der Abschnitt **Gemeinsam** ist in allen vier Repos wortgleich. Der Abschnitt **
 
 | App | Repo | Veranstaltungen (Hälften) | Prüfung |
 |---|---|---|---|
-| BiWi II | talib47/BiWi-II | Psychologie im Lehramt (Heine), vier Schwerpunkte | Klausur am PC, 17.02.2027 |
-| Politik I | talib47/Politik-I | Vorlesung Schwanholz · Seminar Schwarz | Essay 60 Min. 04.02. 14 Uhr · Essayklausur 04.02. 8 Uhr |
-| Wirtschaft II | talib47/Wirtschaft-II | Makroökonomik (Bank), alle 8 Kapitel fertig | Klausur, Termin offen: Stichtag 31.01.2027 angenommen |
-| W&G I | talib47/Wirtschaft-und-Gesellschaft-I | Ökonomisches Denken (Becker) · Sozialstruktur (Erlinghagen) | 4 Moodle-Quizze mit Claude, keine Lern-Einheit (ab 16.11., 07.12., 25.01., 07.02., Abgabe bis 21.02.; Quiz 1: 12/12) · Klausur am PC (Single Choice), Termin offen: Stichtag 31.01.2027 angenommen |
+| BiWi II | talib47/BiWi-II | Psychologie im Lehramt (Heine), vier Schwerpunkte | Klausur am PC, 17.02.2027, zwischen 10:00 und 18:30 (Uhrzeit etwa eine Woche vorher) |
+| Politik I | talib47/Politik-I | Vorlesung Schwanholz · Seminar Schwarz | Essay 60 Min. 04.02. 15–16 Uhr · Essayklausur 04.02. 8 Uhr (Verlaufsplan) |
+| Wirtschaft II | talib47/Wirtschaft-II | Makroökonomik (Bank), alle 8 Kapitel fertig | Klausur 12.02.2027, 12:30–14:00 (angemeldet) · 2. Termin 18.03.2027, 12:30–14:00, von Talib bevorzugt, Klärung mit dem Prüfungswesen offen |
+| W&G I | talib47/Wirtschaft-und-Gesellschaft-I | Ökonomisches Denken (Becker) · Sozialstruktur (Erlinghagen) | 4 Moodle-Quizze mit Claude, keine Lern-Einheit (ab 16.11., 07.12., 25.01., 07.02., Abgabe bis 21.02.; Quiz 1: 12/12) · Klausur am PC (Single Choice), 11.02.2027, 10:30–11:30, A-003 und A-009 |
 
 Live jeweils unter `https://talib47.github.io/<Repo>/`.
 
@@ -31,7 +31,7 @@ Live jeweils unter `https://talib47.github.io/<Repo>/`.
 5. **Bauen und prüfen:** `python3 build.py` (W&G I: `python3 stamp.py`), `version.txt` immer mitcommitten. Vor dem Push `node --check`, doppelte IDs prüfen, Headless-Browser bei 360 px hell und dunkel ohne Fehler und ohne Überlauf. Commit als `Claude <noreply@anthropic.com>` auf `main`.
 6. **Inhalte:** Grundlage sind nur Talibs Unterlagen (Folien, Texte, Moodle-Screenshots). Alles darüber hinaus wird markiert (`erg`/`ergbox`, Lektüre `lit`/`litbox`). Widerspricht etwas den Unterlagen, gilt die Unterlage.
 7. **Unterlagen pflegen, Muster selbst herleiten:** Jede eingebaute Sitzung bzw. jeder Block bekommt einen `UPLOADS`-Eintrag mit Einzeldateien und dem Einbaudatum `added`. Was als Nächstes kommt, steht in `APP.expect` (Block „Unterlagen“ zeigt daraus, was fehlt). Claude leitet das Muster selbst aus den bisherigen Uploads und Unterlagen her, nie durch Nachfragen bei Talib: Art der Dateien, Rhythmus, ob jede Woche eine neue Datei kommt oder eine Datei wächst (`weeklyAfter` in `status.js`), oder ein bekannter Plan (Verlaufsplan, Vorlesungsplan). Ist das unsicher, zeigt die App „vermutlich“ und bittet um einen Moodle-Screenshot. Was ein Screenshot oder eine Antwort klärt (Muster, ausgefallene Sitzung, Wochentag), trägt Claude in `APP.expect` und in „Nur diese App“ ein, damit kein Chat noch einmal fragt. `known:true` nur, wenn der Umfang aus Moodle-Screenshot, Verlaufsplan oder Folie bekannt ist.
-8. **Prüfungstermine:** nur aus den Unterlagen (Folie, Verlaufsplan, Moodle). Steht ein Termin nicht sicher fest, gilt der **Stichtag 31.01.** des Semesters: Bis dahin soll alles sitzen. Die App zeigt das als Annahme („Stichtag“) und rechnet Abstände und Probeklausuren danach. Trägt Talib einen Termin ein, gilt seiner. Sobald ein Termin in Unterlagen auftaucht, als Standard eintragen und die Tabelle oben anpassen.
+8. **Prüfungstermine:** nur aus den Unterlagen (HISinOne, Folie, Verlaufsplan, Moodle); bei Widerspruch gilt HISinOne. Alle Termine des WiSe 26/27 sind seit 28.12. bekannt (Tabelle oben). Steht ein Termin nicht sicher fest, gilt der **Stichtag 31.01.** des Semesters: Bis dahin soll alles sitzen. Die App zeigt das als Annahme („Stichtag“) und rechnet Abstände und Probeklausuren danach. Trägt Talib einen Termin ein, gilt seiner. Sobald ein Termin in Unterlagen auftaucht, als Standard eintragen und die Tabelle oben anpassen.
 9. **Ton:** Deutsch, kurz, fürs Handy. Nachname immer „Gündoğdu“.
 10. **Prüfauftrag:** Schreibt Talib „Prüfauftrag“ (mit App und Umfang), gilt `PRUEFAUFTRAG.md` im Repo, wortgleich in allen vier Repos.
 11. **„Update“:** Schickt Talib im Projekt eines Fachs Dateien (mit oder ohne Text) oder schreibt er „Update“, gilt `UPDATE.md` im Repo, wortgleich in allen vier Repos: Neues im Projekt finden, ganz lesen, so gründlich einbauen wie die bisherigen Sitzungen, prüfen, Brücke pflegen, pushen, ohne Rückfrage. Pro Update-Runde ein neuer Chat im Projekt des Fachs, denn lange Chats kosten mehr Kontingent. Die App sieht das Projekt nicht selbst; erst das Update bringt neue Dateien hinein.
@@ -106,7 +106,7 @@ Stand der Recherche vom 04.11.2026. Jede App folgt diesen Regeln. Wer davon abwe
 | Geräte-Abgleich unter Statistik | ✓ | ✓ | ✓ | ✓ |
 | Hochgeladen-Übersicht je Hälfte, nach Sitzung/Block | ✓ | ✓ | ✓ | ✓ |
 | Unterlagen: was fehlt und wie hochladen (`uploadsTodo`, `weeklyAfter` in `status.js`, `APP.expect` in `appcfg.js`); kein Knopf ins Projekt, weil die Web-App dafür einen Browser ohne Anmeldung öffnet | ✓ | ✓ | ✓ | ✓ |
-| Erledigt-Liste unter Statistik | ✓ | ✓ | ✓ | ✓ |
+| Erledigt-Liste unter Statistik (`auto`: belegte Punkte sind fest abgehakt, ohne den Lernstand zu ändern) | ✓ | ✓ | ✓ | ✓ |
 | Motivationssatz unter der Wochenübersicht | ✓ | ✓ | ✓ | ✓ |
 | Claude-Brücke (diese Datei + Block unter Statistik) | ✓ | ✓ | ✓ | ✓ |
 | Statistik in der festen Reihenfolge | ✓ | ✓ | ✓ | ✓ |
@@ -124,7 +124,7 @@ Stand der Recherche vom 04.11.2026. Jede App folgt diesen Regeln. Wer davon abwe
 | Lernmodus ohne Ablenkung (Leiste weg, oben Schließen und Fortschritt, Esc; `focusBar` in `status.js`, `APP.focus` in `appcfg.js`) | ✓ | ✓ | ✓ | ✓ |
 | Tageseinheit sparsam: Begriffe nur Begriff → Erklärung (Gegenrichtung unter Üben), Probe-Essay am Plantag | ○ | ✓ | ✓ (am Plantag Probeklausur plus fällige Karten; Symbole bleiben unter Üben) | – |
 | Prüfskripte (`tools/pruefen/`: Inhalt, Oberfläche, Tageseinheit, Lernplan) | ○ | ✓ | ✓ | ○ |
-| Stichtag 31.01., wenn der Prüfungstermin unbekannt ist | – (Termin bekannt) | – (Termine bekannt) | ✓ | ✓ (Sozialstruktur) |
+| Stichtag 31.01., wenn der Prüfungstermin unbekannt ist | – (Termin bekannt) | – (Termine bekannt) | – (Termin seit 28.12. bekannt) | – (Termin seit 28.12. bekannt) |
 | Übungen nach dem Muster der Altklausur (Anteil wahr/richtig, „Alle/Keine“ nur wenn es dort vorkommt, Ablenker knapp daneben, richtige Antwort nicht die längste, Bild- und Grafikfolien als „Ergänzung“) | ✓ | – (Essays) | ✓ (Klausur 2024: Kurzfragen, Rechnen, Grafik, Essay, keine Auswahlfragen; Verständnisfragen: richtige Antwort nicht die längste, Ablenker knapp daneben; Tageseinheit gewichtet nach Punkten) | ✓ (Sozialstruktur) |
 | Karten-Bedienung (Tippen dreht, Wischen bewertet nur aufgedeckt, auf Touch ohne Knöpfe, Wischen auch neben der Karte, Schwung, rotes Kopfschütteln wenn zugedeckt, keine Hinweistexte; `views.js` und CSS in `head.html`) | ✓ | ✓ | ✓ | ✓ |
 | Ruhige Kartenansicht auf dem iPad (Karte mittig, Lernstand als fünf kleine Punkte `lvlDots` statt „Stufe x von 5“, neue Karten mit Etikett „neu“, nur ein gefüllter Knopf je Bildschirm) | ✓ | ✓ | ✓ | ✓ |
@@ -149,6 +149,7 @@ Stand der Recherche vom 04.11.2026. Jede App folgt diesen Regeln. Wer davon abwe
 
 Neueste oben. Format: `- JJJJ-MM-TT · App(s) · Chat · Was · Warum`. Der Block „Claude-Brücke“ in der App zeigt die letzten Einträge, die die App betreffen.
 
+- 2026-12-28 · alle · Projekt BiWi II · Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt · Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben
 - 2026-12-28 · Politik I · Projekt Politik I · Seminar Block V „Deutschland in der Europäischen Union“ (13 Lektionen, 32 Karten, 29 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 03.12., Schimmelfennig 2024 und den Empfehlungen Axt/Milososki/Schwarz 2007, Bulmer 2020, Große Hüttmann 2024, Rudzio 2019; Beispielfrage 3 von Schwarz (Führungsmacht oder Koordinator) als Probe-Essay mit eigener Lektion Fallwissen zum EU-Haushalt · Talib geht das Seminar Datum für Datum durch
 - 2026-12-28 · Politik I · Projekt Politik I · Seminar Block IV „Der Föderalismus“ (12 Lektionen, 29 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 26.11., von Beyme/Busch 2023 Kap. 10 und den Empfehlungen Broschek 2016, Benz 2005, K.-A. Schwarz 2019, Schmidt 2016; Beispielfrage 2 von Schwarz (Social Media und Jugendschutz) als Probe-Essay mit eigener Lektion Fallwissen · Talib geht das Seminar Datum für Datum durch
 - 2026-12-28 · Politik I · Projekt Politik I · Seminar Block III „Regierung und Parlament“ (10 Lektionen, 29 Karten, 25 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 19.11., Schuett-Wetschky 2005 und den Empfehlungen Schmidt 2016 (zwei Kapitel), von Beyme 2010, Decker 2018; aktueller Fall im Probe-Essay: Stromsteuer 2027 · Talib geht das Seminar Datum für Datum durch
