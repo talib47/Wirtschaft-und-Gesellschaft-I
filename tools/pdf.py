@@ -50,7 +50,7 @@ b{font-weight:600;color:var(--d)}
 .seq{display:grid;grid-template-columns:6mm 26mm 24mm 1fr;row-gap:2pt;align-items:baseline}
 .two{grid-template-columns:6mm minmax(26mm,max-content) 1fr} .two .an{padding-left:3mm}
 .tab{display:grid;grid-template-columns:max-content 1fr;column-gap:4mm;row-gap:2pt;align-items:baseline} .tab.drei{grid-template-columns:max-content max-content 1fr}
-.list{display:grid;grid-template-columns:1fr 1fr;row-gap:2pt} .list span::before{content:'';display:inline-block;width:3.5pt;height:3.5pt;border-radius:50%;background:var(--f);margin-right:6pt;vertical-align:middle;position:relative;top:-.6pt}
+.list{display:grid;grid-template-columns:1fr 1fr;row-gap:2pt} .list>span::before{content:'';display:inline-block;width:3.5pt;height:3.5pt;border-radius:50%;background:var(--f);margin-right:6pt;vertical-align:middle;position:relative;top:-.6pt}
 .no{font:600 11.5pt/1 Newsreader,serif;color:var(--f);font-variant-numeric:lining-nums}
 .stair{display:grid;row-gap:2pt} .stair>div{display:flex;align-items:baseline;gap:7pt} .stair .no{width:3mm}
 .dir{display:grid;grid-template-columns:1.2fr 1fr;row-gap:2pt} .dir i{font-style:normal;font-weight:600;color:var(--f);margin-right:5pt}
