@@ -47,7 +47,7 @@ Damit nichts wandert: Jede Funktion hat in allen Apps denselben Platz. Wer etwas
 
 **Lernpfad bzw. Übersicht, von oben nach unten:**
 1. Umschalter (falls zwei Hälften)
-2. Titel der Veranstaltung
+2. Titel der Veranstaltung, darunter der Countdown bis zur Prüfung (bisher nur BiWi II)
 3. Unterlagen (eine Zeile: was fehlt bzw. „alles da“; aufklappbar mit „Noch hochladen“, „So geht’s“ und „Schon drin“)
 4. Heute: Lerneinheit
 5. Nochmal anschauen (als unklar markiert)
@@ -107,6 +107,7 @@ Stand der Recherche vom 04.11.2026. Jede App folgt diesen Regeln. Wer davon abwe
 | Hochgeladen-Übersicht je Hälfte, nach Sitzung/Block | ✓ | ✓ | ✓ | ✓ |
 | Unterlagen: was fehlt und wie hochladen (`uploadsTodo`, `weeklyAfter` in `status.js`, `APP.expect` in `appcfg.js`); kein Knopf ins Projekt, weil die Web-App dafür einen Browser ohne Anmeldung öffnet | ✓ | ✓ | ✓ | ✓ |
 | Erledigt-Liste unter Statistik (`auto`: belegte Punkte sind fest abgehakt, ohne den Lernstand zu ändern) | ✓ | ✓ | ✓ | ✓ |
+| Countdown bis zur Prüfung unter dem Titel der Startseite (`countdownBlock` in `plan.js`); wartet auf Freigabe | ✓ | ○ | ○ | ○ |
 | Motivationssatz unter der Wochenübersicht | ✓ | ✓ | ✓ | ✓ |
 | Claude-Brücke (diese Datei + Block unter Statistik) | ✓ | ✓ | ✓ | ✓ |
 | Statistik in der festen Reihenfolge | ✓ | ✓ | ✓ | ✓ |
@@ -149,6 +150,7 @@ Stand der Recherche vom 04.11.2026. Jede App folgt diesen Regeln. Wer davon abwe
 
 Neueste oben. Format: `- JJJJ-MM-TT · App(s) · Chat · Was · Warum`. Der Block „Claude-Brücke“ in der App zeigt die letzten Einträge, die die App betreffen.
 
+- 2026-12-28 · BiWi II · Projekt BiWi II · Countdown bis zur Klausur oben auf der Startseite: große Zahl, Datum und Lineal mit einem Strich je Tag (`countdownBlock` in `plan.js`, CSS `.count` in `head.html`) · Wunsch von Talib; Muster, wartet auf Freigabe für die anderen Apps
 - 2026-12-28 · alle · Projekt BiWi II · Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt · Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben
 - 2026-12-28 · Politik I · Projekt Politik I · Seminar Block V „Deutschland in der Europäischen Union“ (13 Lektionen, 32 Karten, 29 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 03.12., Schimmelfennig 2024 und den Empfehlungen Axt/Milososki/Schwarz 2007, Bulmer 2020, Große Hüttmann 2024, Rudzio 2019; Beispielfrage 3 von Schwarz (Führungsmacht oder Koordinator) als Probe-Essay mit eigener Lektion Fallwissen zum EU-Haushalt · Talib geht das Seminar Datum für Datum durch
 - 2026-12-28 · Politik I · Projekt Politik I · Seminar Block IV „Der Föderalismus“ (12 Lektionen, 29 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 26.11., von Beyme/Busch 2023 Kap. 10 und den Empfehlungen Broschek 2016, Benz 2005, K.-A. Schwarz 2019, Schmidt 2016; Beispielfrage 2 von Schwarz (Social Media und Jugendschutz) als Probe-Essay mit eigener Lektion Fallwissen · Talib geht das Seminar Datum für Datum durch
