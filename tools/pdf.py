@@ -80,7 +80,7 @@ JS="""()=>PDF_S.map(s=>{ const I=n=>typeof n==='string'?n:`soz${s}-k${String(n).
   const Q=BASE_SOZ.fragen.filter(q=>q.s==s&&(!q.typ||q.typ==='sc')&&!q.fix&&q.e&&!/klausurrelevant|Literatur/.test(q.q)), st=Q.length/8;
   return {no:s,t:sitName(s),i:THEO[s].i,pauk:paukName(s),aus:pdfName(s),
    offen:BASE_SOZ.karten.filter(c=>c.s==s&&!used.has(c.id)).map(c=>c.id+' '+c.f), fehlt:[...used].filter(n=>!K(n)),
-   g:THEO[s].g.map(([t,p,L])=>[t,p,L.map(K).filter(Boolean).map(c=>({f:inl(c.f),erg:/^Ergänzung/.test(c.ctx),b:richText(c.b),i:infoHTML(c.i)}))]),
+   g:THEO[s].g.map(([t,p,L])=>[t,p,L.map(K).filter(Boolean).map(c=>({f:inl(c.f),erg:/^Ergänzung/.test(c.ctx),b:satzHTML(richText(c.b)),i:infoHTML(c.i)}))]),
    q:[...Array(8)].map((_,i)=>Q[Math.floor(i*st)]).map(q=>({q:inl(q.q),a:inl(q.o[q.a||0]),e:/(^|\\n)\\$ /.test(q.e)?richText(q.e):inl(q.e)})),
    P:PAUK[s].map(([t,R])=>[t,R.map(r=>({...r,c:inl(r.c),a:Array.isArray(r.a)?r.a.map(inl):inl(r.a)}))])}; })"""
 def main():

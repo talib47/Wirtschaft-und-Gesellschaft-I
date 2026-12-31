@@ -7,6 +7,10 @@ s=re.sub(r'var V="[0-9a-f_A-Z]*"','var V="__APPVER__"',s)
 # Gemeinsames Design (design.css, wortgleich mit src/design.css der anderen Apps) einsetzen
 design=open(os.path.join(root,'design.css'),encoding='utf-8').read().strip()
 s=re.sub(r'/\*DESIGN\*/.*?/\*DESIGN-ENDE\*/', lambda _: '/*DESIGN*/\n'+design+'\n/*DESIGN-ENDE*/', s, flags=re.S)
+# Ruhige Ansicht (ansicht.css, wortgleich mit src/ansicht.css der anderen Apps) und Schaubilder (fig.js) einsetzen
+for n,f in (('ANSICHT','ansicht.css'),('FIG','fig.js')):
+  x=open(os.path.join(root,f),encoding='utf-8').read().strip()
+  s=re.sub(r'/\*%s\*/.*?/\*%s-ENDE\*/'%(n,n), lambda _: '/*%s*/\n%s\n/*%s-ENDE*/'%(n,x,n), s, flags=re.S)
 # Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md in die App übernehmen
 import json
 log=[]
