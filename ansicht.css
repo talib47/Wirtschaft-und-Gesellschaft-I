@@ -212,3 +212,4 @@ html:not(.gross) #app :is(h1,h2,h3,.front,.kvq td,.kvq th,.dlist>b,.dlist>span,.
 .cmp.gestapelt td::before,.cmp.gestapelt tbody th[data-l]::before{display:block;content:attr(data-l);color:var(--muted);font:500 .8125rem/1.35 var(--sans)}
 .card .back>.def+:is(p,ul,ol,.dlist,.klist,.eq,.paar){margin-top:12px}
 .card .back>.eq+:is(p,.dlist,.klist){margin-top:12px}
+.card .quelle{margin:14px 0 0;font-size:.8rem;color:var(--muted)}

@@ -911,6 +911,7 @@ html:not(.gross) #app :is(h1,h2,h3,.front,.kvq td,.kvq th,.dlist>b,.dlist>span,.
 .cmp.gestapelt td::before,.cmp.gestapelt tbody th[data-l]::before{display:block;content:attr(data-l);color:var(--muted);font:500 .8125rem/1.35 var(--sans)}
 .card .back>.def+:is(p,ul,ol,.dlist,.klist,.eq,.paar){margin-top:12px}
 .card .back>.eq+:is(p,.dlist,.klist){margin-top:12px}
+.card .quelle{margin:14px 0 0;font-size:.8rem;color:var(--muted)}
 /*ANSICHT-ENDE*/
 </style>
 </head>
@@ -5686,7 +5687,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="cdc069a13056", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="5ab11c03b72b", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }
