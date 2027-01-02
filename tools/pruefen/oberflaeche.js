@@ -21,6 +21,7 @@ const VIEWS=[
  ['zuordnen', ()=>{ state.course='soz'; openWho(4); who.a=who.list[0].o.find(k=>k!==who.list[0].x.a); render(); }],
  ['lexikon', ()=>{ state.course='soz'; go('lex'); document.querySelectorAll('.lexitem').forEach((d,i)=>{ if(i<12) d.open=true; }); }],
  ['klausur', ()=>{ state.course='soz'; go('quiz'); }],
+ ['merken', ()=>{ openCards(allK().slice(0,3),true); }, async p=>{ await p.waitForTimeout(120); await p.click('#focusbar .mkl'); await p.waitForTimeout(120); }],
 ];
 const CFG=[
  {n:'iphone-hell', vp:{width:390,height:844}, cs:'light'},

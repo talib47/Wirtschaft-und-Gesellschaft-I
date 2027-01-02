@@ -1,0 +1,29 @@
+/* ===== Merken und Stapel (stapel.js) ===== */
+.mk{display:grid;place-items:center;border:0;background:transparent;color:var(--muted);padding:0;-webkit-tap-highlight-color:transparent;transition:color .2s,transform .14s}
+.mk svg path{fill:currentColor;fill-opacity:0;transition:fill-opacity .2s}
+.mk.on{color:var(--accent)} .mk.on svg path{fill-opacity:1}
+.mk:active{transform:scale(.88)}
+#merk{--nb:max(10px,calc(env(safe-area-inset-bottom,0px) - 4px)); --nh:62px; --zw:62px; --gap:8px;position:fixed;z-index:6;right:calc(12px + var(--zw) + var(--gap));bottom:var(--nb);width:52px;height:var(--nh);display:grid;place-items:center;border-radius:999px;background:var(--glass);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);box-shadow:var(--float),inset 0 0 0 .5px var(--glass-line);transition:transform .38s cubic-bezier(.3,.7,.3,1),opacity .25s,visibility 0s}
+#merk .mk{width:52px;height:52px;border-radius:50%}
+nav{right:calc(12px + var(--zw) + var(--gap) + 52px + var(--gap))}
+@media (min-width:700px){
+  #merk{--nh:56px; --zw:56px; --navw:30rem;right:auto;left:calc(50% - (var(--navw) + var(--zw) + var(--gap)) / 2 + var(--navw) - 56px);width:56px}
+  nav{right:auto;width:calc(var(--navw) - 56px - var(--gap))}
+}
+body.focus #merk{transform:translateY(calc(100% + 48px));opacity:0;pointer-events:none;visibility:hidden;transition:transform .38s cubic-bezier(.3,.7,.3,1),opacity .25s,visibility 0s .38s}
+.mkl{flex:none;width:44px;height:44px;border-radius:50%}
+#focusbar .mkl{margin:0 -10px 0 -8px} #sessbar .mkl{margin:-4px -4px -4px 0}
+#spz{position:fixed;z-index:12;left:12px;right:12px;bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 74px);max-width:25rem;margin:0 auto;padding:14px 16px 12px;border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:var(--float),0 0 0 .5px var(--line)}
+body.focus #spz{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 66px)}
+@media (min-width:700px){ body.focus #spz{left:auto;right:max(16px,calc(50% - 21rem))} }
+#spz .spk{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;font-size:.9375rem} #spz .spk span{color:var(--muted);font-size:.8125rem}
+#spz .spg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#spz .spg button{min-height:44px;padding:6px 13px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);font-size:.875rem;font-weight:550}
+#spz .spg button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+#spz input{width:100%;min-height:44px;padding:8px 13px;border:0;border-radius:13px;background:var(--fill);color:var(--ink);font:inherit;font-size:1rem}
+#spz .spf{display:flex;justify-content:space-between;margin:6px -8px -6px} #spz .spf button{min-height:44px;padding:0 8px;border:0;background:none;color:var(--accent);font-size:.9375rem;font-weight:600} #spz #spw{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){ #spz{animation:spein .22s cubic-bezier(.2,.9,.3,1.1)} @keyframes spein{from{opacity:0;transform:translateY(8px) scale(.98)}} }
+@media (prefers-reduced-transparency:reduce){ #merk{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none} }
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){ #merk{background:var(--surface)} }
+@media (max-width:420px){ #sessbar .sbin{gap:2px} #sessbar #sbNext{padding-inline:6px;font-size:.84rem} #sessbar .mkl{width:40px;margin-right:-6px} }
